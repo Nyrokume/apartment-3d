@@ -1,0 +1,320 @@
+{
+ "fm:oak_light": {
+  "id": "fm:oak_light",
+  "name": "Дуб светлый",
+  "kind": "procedural",
+  "pattern": "planks",
+  "color": "#d6b78c",
+  "color2": "#d6b78c",
+  "roughness": 0.6
+ },
+ "fm:oak": {
+  "id": "fm:oak",
+  "name": "Дуб натуральный",
+  "kind": "procedural",
+  "pattern": "planks",
+  "color": "#b68757",
+  "color2": "#b68757",
+  "roughness": 0.6
+ },
+ "fm:walnut": {
+  "id": "fm:walnut",
+  "name": "Орех",
+  "kind": "procedural",
+  "pattern": "planks",
+  "color": "#6b4630",
+  "color2": "#6b4630",
+  "roughness": 0.55
+ },
+ "fm:black": {
+  "id": "fm:black",
+  "name": "Чёрный матовый",
+  "kind": "paint",
+  "color": "#1e1e20",
+  "roughness": 0.55
+ },
+ "fm:graphite": {
+  "id": "fm:graphite",
+  "name": "Графит",
+  "kind": "paint",
+  "color": "#3d3e41",
+  "roughness": 0.6
+ },
+ "fm:white": {
+  "id": "fm:white",
+  "name": "Белый матовый",
+  "kind": "paint",
+  "color": "#efede8",
+  "roughness": 0.7
+ },
+ "fm:cashmere": {
+  "id": "fm:cashmere",
+  "name": "Кашемир",
+  "kind": "paint",
+  "color": "#d9cfc1",
+  "roughness": 0.75
+ },
+ "fm:fabric_beige": {
+  "id": "fm:fabric_beige",
+  "name": "Ткань бежевая (букле)",
+  "kind": "paint",
+  "color": "#d8ccba",
+  "roughness": 0.95
+ },
+ "fm:fabric_grey": {
+  "id": "fm:fabric_grey",
+  "name": "Ткань серая",
+  "kind": "paint",
+  "color": "#97938d",
+  "roughness": 0.95
+ },
+ "fm:fabric_graphite": {
+  "id": "fm:fabric_graphite",
+  "name": "Ткань графит",
+  "kind": "paint",
+  "color": "#4a4a4c",
+  "roughness": 0.95
+ },
+ "fm:fabric_sage": {
+  "id": "fm:fabric_sage",
+  "name": "Ткань шалфей",
+  "kind": "paint",
+  "color": "#9aa58f",
+  "roughness": 0.95
+ },
+ "fm:terracotta": {
+  "id": "fm:terracotta",
+  "name": "Терракота",
+  "kind": "paint",
+  "color": "#b66b4a",
+  "roughness": 0.9
+ },
+ "fm:cognac": {
+  "id": "fm:cognac",
+  "name": "Кожа коньяк",
+  "kind": "paint",
+  "color": "#8b5735",
+  "roughness": 0.55
+ },
+ "fm:linen": {
+  "id": "fm:linen",
+  "name": "Лён",
+  "kind": "paint",
+  "color": "#e9e2d4",
+  "roughness": 0.95
+ },
+ "fm:brass": {
+  "id": "fm:brass",
+  "name": "Латунь",
+  "kind": "paint",
+  "color": "#b9965c",
+  "roughness": 0.35
+ },
+ "fm:chrome": {
+  "id": "fm:chrome",
+  "name": "Хром",
+  "kind": "paint",
+  "color": "#d0d3d6",
+  "roughness": 0.15
+ },
+ "fm:ceramic": {
+  "id": "fm:ceramic",
+  "name": "Керамика",
+  "kind": "paint",
+  "color": "#f7f6f2",
+  "roughness": 0.18
+ },
+ "fm:marble": {
+  "id": "fm:marble",
+  "name": "Камень светлый",
+  "kind": "paint",
+  "color": "#e8e4dd",
+  "roughness": 0.3
+ },
+ "fm:concrete": {
+  "id": "fm:concrete",
+  "name": "Бетон",
+  "kind": "procedural",
+  "pattern": "microcement",
+  "color": "#a8a49e",
+  "color2": "#a8a49e",
+  "roughness": 0.9
+ },
+ "fm:green": {
+  "id": "fm:green",
+  "name": "Зелень",
+  "kind": "paint",
+  "color": "#5d7a4a",
+  "roughness": 0.85
+ },
+ "fl:oak_light": {
+  "kind": "procedural",
+  "pattern": "planks",
+  "color": "#cfa978",
+  "color2": "#cfa978",
+  "roughness": 0.6,
+  "id": "fl:oak_light",
+  "name": "Дуб светлый"
+ },
+ "fl:oak": {
+  "kind": "procedural",
+  "pattern": "planks",
+  "color": "#b98a5c",
+  "color2": "#b98a5c",
+  "roughness": 0.6,
+  "id": "fl:oak",
+  "name": "Дуб натуральный"
+ },
+ "fl:walnut": {
+  "kind": "procedural",
+  "pattern": "planks",
+  "color": "#6e4b33",
+  "color2": "#6e4b33",
+  "roughness": 0.6,
+  "id": "fl:walnut",
+  "name": "Орех"
+ },
+ "fl:herringbone_oak": {
+  "kind": "procedural",
+  "pattern": "herringbone",
+  "color": "#c9a273",
+  "color2": "#7a6044",
+  "roughness": 0.6,
+  "id": "fl:herringbone_oak",
+  "name": "Ёлочка дуб"
+ },
+ "fl:chevron_oak": {
+  "kind": "procedural",
+  "pattern": "chevron",
+  "color": "#c49c6c",
+  "color2": "#7a6044",
+  "roughness": 0.6,
+  "id": "fl:chevron_oak",
+  "name": "Шеврон дуб"
+ },
+ "fl:concrete": {
+  "kind": "procedural",
+  "pattern": "microcement",
+  "color": "#b4b0aa",
+  "color2": "#9a958e",
+  "roughness": 0.6,
+  "id": "fl:concrete",
+  "name": "Микроцемент"
+ },
+ "fl:tile_stone": {
+  "kind": "procedural",
+  "pattern": "tile",
+  "color": "#cfc9c0",
+  "color2": "#9d968c",
+  "roughness": 0.6,
+  "id": "fl:tile_stone",
+  "name": "Керамогранит 60×60"
+ },
+ "fl:tile_large": {
+  "kind": "procedural",
+  "pattern": "tile",
+  "color": "#d9d3ca",
+  "color2": "#a49d93",
+  "roughness": 0.6,
+  "id": "fl:tile_large",
+  "name": "Керамогранит 60×120"
+ },
+ "fl:tile_terrazzo": {
+  "kind": "procedural",
+  "pattern": "terrazzo",
+  "color": "#e3ddd4",
+  "color2": "#9a9087",
+  "roughness": 0.6,
+  "id": "fl:tile_terrazzo",
+  "name": "Терраццо"
+ },
+ "fl:tile_dark": {
+  "kind": "procedural",
+  "pattern": "tile",
+  "color": "#4a4a4c",
+  "color2": "#2b2b2d",
+  "roughness": 0.6,
+  "id": "fl:tile_dark",
+  "name": "Плитка графит"
+ },
+ "wl:paint_white": {
+  "kind": "paint",
+  "color": "#f1efea",
+  "roughness": 0.92,
+  "id": "wl:paint_white",
+  "name": "Белая краска"
+ },
+ "wl:paint_warm": {
+  "kind": "paint",
+  "color": "#ece4d8",
+  "roughness": 0.92,
+  "id": "wl:paint_warm",
+  "name": "Тёплый белый"
+ },
+ "wl:paint_greige": {
+  "kind": "paint",
+  "color": "#d6cdc0",
+  "roughness": 0.92,
+  "id": "wl:paint_greige",
+  "name": "Грейдж"
+ },
+ "wl:paint_sage": {
+  "kind": "paint",
+  "color": "#b8c0ad",
+  "roughness": 0.92,
+  "id": "wl:paint_sage",
+  "name": "Шалфей"
+ },
+ "wl:paint_graphite": {
+  "kind": "paint",
+  "color": "#4b4c4e",
+  "roughness": 0.92,
+  "id": "wl:paint_graphite",
+  "name": "Графит"
+ },
+ "wl:concrete": {
+  "kind": "procedural",
+  "pattern": "plaster",
+  "color": "#bdb9b2",
+  "color2": "#a6a199",
+  "roughness": 0.7,
+  "id": "wl:concrete",
+  "name": "Микроцемент"
+ },
+ "wl:tile_white": {
+  "kind": "procedural",
+  "pattern": "tile",
+  "color": "#f2f0ec",
+  "color2": "#c9c4bc",
+  "roughness": 0.7,
+  "id": "wl:tile_white",
+  "name": "Плитка белая 30×60"
+ },
+ "wl:slats_oak": {
+  "kind": "procedural",
+  "pattern": "slats",
+  "color": "#c39a68",
+  "color2": "#2e2823",
+  "roughness": 0.7,
+  "id": "wl:slats_oak",
+  "name": "Рейки дуб"
+ },
+ "wl:brick_white": {
+  "kind": "procedural",
+  "pattern": "brick",
+  "color": "#e9e4dc",
+  "color2": "#cfc8bd",
+  "roughness": 0.7,
+  "id": "wl:brick_white",
+  "name": "Кирпич белёный"
+ },
+ "wl:27307f95": {
+  "id": "wl:27307f95",
+  "name": "Своя отделка",
+  "kind": "procedural",
+  "pattern": "slats",
+  "color": "#c39a68",
+  "color2": "#2e2823",
+  "roughness": 0.6
+ }
+}

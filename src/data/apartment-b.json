@@ -1,0 +1,1402 @@
+{
+ "id": "B",
+ "name": "Вариант B",
+ "plan": {
+  "ceilingHeight": 2.7,
+  "corners": {
+   "c1": {
+    "id": "c1",
+    "x": -0.3,
+    "y": -0.15
+   },
+   "c2": {
+    "id": "c2",
+    "x": 6.6,
+    "y": -0.15
+   },
+   "c3": {
+    "id": "c3",
+    "x": -0.15,
+    "y": -0.3
+   },
+   "c4": {
+    "id": "c4",
+    "x": -0.15,
+    "y": 7.19
+   },
+   "c5": {
+    "id": "c5",
+    "x": 6.45,
+    "y": -0.3
+   },
+   "c6": {
+    "id": "c6",
+    "x": 6.45,
+    "y": 7.19
+   },
+   "c7": {
+    "id": "c7",
+    "x": -0.3,
+    "y": 7.04
+   },
+   "c8": {
+    "id": "c8",
+    "x": 6.6,
+    "y": 7.04
+   },
+   "c9": {
+    "id": "c9",
+    "x": 1.805,
+    "y": 0
+   },
+   "c10": {
+    "id": "c10",
+    "x": 1.805,
+    "y": 2.5
+   },
+   "c11": {
+    "id": "c11",
+    "x": 0,
+    "y": 2.5
+   },
+   "c12": {
+    "id": "c12",
+    "x": 3.2,
+    "y": 2.5
+   },
+   "c13": {
+    "id": "c13",
+    "x": 3.2,
+    "y": 1.72
+   },
+   "c14": {
+    "id": "c14",
+    "x": 3.2,
+    "y": 7.04
+   },
+   "c15": {
+    "id": "c15",
+    "x": 3.15,
+    "y": 1.72
+   },
+   "c16": {
+    "id": "c16",
+    "x": 3.93,
+    "y": 1.72
+   },
+   "c17": {
+    "id": "c17",
+    "x": 3.88,
+    "y": 0
+   },
+   "c18": {
+    "id": "c18",
+    "x": 3.88,
+    "y": 1.77
+   },
+   "c19": {
+    "id": "c19",
+    "x": 3.2,
+    "y": 5.62
+   },
+   "c20": {
+    "id": "c20",
+    "x": 6.45,
+    "y": 5.62
+   }
+  },
+  "walls": {
+   "w-north": {
+    "id": "w-north",
+    "a": "c1",
+    "b": "c2",
+    "thickness": 0.3,
+    "exterior": true
+   },
+   "w-west": {
+    "id": "w-west",
+    "a": "c3",
+    "b": "c4",
+    "thickness": 0.3,
+    "exterior": true
+   },
+   "w-east": {
+    "id": "w-east",
+    "a": "c5",
+    "b": "c6",
+    "thickness": 0.3,
+    "exterior": true
+   },
+   "w-south": {
+    "id": "w-south",
+    "a": "c7",
+    "b": "c8",
+    "thickness": 0.3,
+    "exterior": true
+   },
+   "w-bath-east": {
+    "id": "w-bath-east",
+    "a": "c9",
+    "b": "c10",
+    "thickness": 0.1,
+    "exterior": false
+   },
+   "w-kitchen-north": {
+    "id": "w-kitchen-north",
+    "a": "c11",
+    "b": "c12",
+    "thickness": 0.1,
+    "exterior": false
+   },
+   "w-partition": {
+    "id": "w-partition",
+    "a": "c13",
+    "b": "c14",
+    "thickness": 0.1,
+    "exterior": false
+   },
+   "w-hall-bay-south": {
+    "id": "w-hall-bay-south",
+    "a": "c15",
+    "b": "c16",
+    "thickness": 0.1,
+    "exterior": false
+   },
+   "w-hall-bay-east": {
+    "id": "w-hall-bay-east",
+    "a": "c17",
+    "b": "c18",
+    "thickness": 0.1,
+    "exterior": false
+   },
+   "w-loggia": {
+    "id": "w-loggia",
+    "a": "c19",
+    "b": "c20",
+    "thickness": 0.1,
+    "exterior": false
+   }
+  },
+  "openings": {
+   "w-north:0": {
+    "id": "w-north:0",
+    "wallId": "w-north",
+    "kind": "entrance",
+    "offset": 2.3,
+    "width": 1,
+    "height": 2.1,
+    "sill": 0,
+    "hinge": "start",
+    "swing": -1,
+    "openAngle": 90
+   },
+   "w-south:0": {
+    "id": "w-south:0",
+    "wallId": "w-south",
+    "kind": "window",
+    "offset": 0.75,
+    "width": 2.4,
+    "height": 1.75,
+    "sill": 0.75
+   },
+   "w-south:1": {
+    "id": "w-south:1",
+    "wallId": "w-south",
+    "kind": "window",
+    "offset": 3.65,
+    "width": 2.9,
+    "height": 1.5,
+    "sill": 0.9
+   },
+   "w-bath-east:0": {
+    "id": "w-bath-east:0",
+    "wallId": "w-bath-east",
+    "kind": "door",
+    "offset": 1.6,
+    "width": 0.7,
+    "height": 2.05,
+    "sill": 0,
+    "hinge": "end",
+    "swing": 1,
+    "openAngle": 90
+   },
+   "w-kitchen-north:0": {
+    "id": "w-kitchen-north:0",
+    "wallId": "w-kitchen-north",
+    "kind": "door",
+    "offset": 2.25,
+    "width": 0.85,
+    "height": 2.05,
+    "sill": 0,
+    "hinge": "end",
+    "swing": 1,
+    "openAngle": 90
+   },
+   "w-partition:0": {
+    "id": "w-partition:0",
+    "wallId": "w-partition",
+    "kind": "door",
+    "offset": 0.05,
+    "width": 0.72,
+    "height": 2.05,
+    "sill": 0,
+    "hinge": "start",
+    "swing": -1,
+    "openAngle": 90
+   },
+   "w-loggia:0": {
+    "id": "w-loggia:0",
+    "wallId": "w-loggia",
+    "kind": "door",
+    "offset": 0.2,
+    "width": 0.8,
+    "height": 2.1,
+    "sill": 0,
+    "hinge": "start",
+    "swing": 1,
+    "openAngle": 90,
+    "glazed": true
+   },
+   "w-loggia:1": {
+    "id": "w-loggia:1",
+    "wallId": "w-loggia",
+    "kind": "window",
+    "offset": 1.2,
+    "width": 1.85,
+    "height": 1.5,
+    "sill": 0.8
+   }
+  },
+  "rooms": {
+   "bath": {
+    "id": "bath",
+    "name": "Санузел совм.",
+    "polygonMode": "manual",
+    "polygon": [
+     [
+      0,
+      0
+     ],
+     [
+      1.755,
+      0
+     ],
+     [
+      1.755,
+      2.45
+     ],
+     [
+      0,
+      2.45
+     ]
+    ],
+    "holes": [],
+    "drawnArea": 4.3,
+    "floor": {
+     "materialId": "fl:tile_terrazzo",
+     "scale": 1,
+     "rotation": 0
+    },
+    "walls": {
+     "materialId": "wl:tile_white",
+     "scale": 1,
+     "rotation": 0,
+     "tile": [
+      0.3,
+      0.6
+     ]
+    },
+    "ceiling": {
+     "color": "#f4f2ee"
+    },
+    "faces": {}
+   },
+   "hall": {
+    "id": "hall",
+    "name": "Прихожая",
+    "polygonMode": "manual",
+    "polygon": [
+     [
+      1.855,
+      0
+     ],
+     [
+      3.83,
+      0
+     ],
+     [
+      3.83,
+      1.67
+     ],
+     [
+      3.15,
+      1.67
+     ],
+     [
+      3.15,
+      2.45
+     ],
+     [
+      1.855,
+      2.45
+     ]
+    ],
+    "holes": [
+     [
+      [
+       3.33,
+       0
+      ],
+      [
+       3.83,
+       0
+      ],
+      [
+       3.83,
+       0.3
+      ],
+      [
+       3.33,
+       0.3
+      ]
+     ]
+    ],
+    "drawnArea": 4.27,
+    "floor": {
+     "materialId": "fl:tile_stone",
+     "scale": 1,
+     "rotation": 0,
+     "tile": [
+      0.6,
+      0.6
+     ]
+    },
+    "walls": {
+     "materialId": "wl:paint_greige",
+     "scale": 1,
+     "rotation": 0,
+     "skirting": {
+      "height": 0.07,
+      "color": "#f1efea"
+     }
+    },
+    "ceiling": {
+     "color": "#f4f2ee"
+    },
+    "faces": {}
+   },
+   "loggia": {
+    "id": "loggia",
+    "name": "Лоджия",
+    "polygonMode": "manual",
+    "polygon": [
+     [
+      3.25,
+      5.67
+     ],
+     [
+      6.3,
+      5.67
+     ],
+     [
+      6.3,
+      6.89
+     ],
+     [
+      3.25,
+      6.89
+     ]
+    ],
+    "holes": [],
+    "drawnArea": 3.69,
+    "floor": {
+     "materialId": "fl:tile_stone",
+     "scale": 1,
+     "rotation": 0,
+     "tile": [
+      0.6,
+      0.6
+     ]
+    },
+    "walls": {
+     "materialId": "wl:paint_white",
+     "scale": 1,
+     "rotation": 0,
+     "skirting": {
+      "height": 0.07,
+      "color": "#f1efea"
+     }
+    },
+    "ceiling": {
+     "color": "#f4f2ee"
+    },
+    "faces": {}
+   },
+   "bedroom": {
+    "id": "bedroom",
+    "name": "Спальня-гостиная",
+    "polygonMode": "manual",
+    "polygon": [
+     [
+      0,
+      2.55
+     ],
+     [
+      3.15,
+      2.55
+     ],
+     [
+      3.15,
+      6.89
+     ],
+     [
+      0,
+      6.89
+     ]
+    ],
+    "holes": [],
+    "drawnArea": 13.67,
+    "floor": {
+     "materialId": "fl:herringbone_oak",
+     "scale": 1,
+     "rotation": 0
+    },
+    "walls": {
+     "materialId": "wl:paint_warm",
+     "scale": 1,
+     "rotation": 0,
+     "skirting": {
+      "height": 0.07,
+      "color": "#f1efea"
+     }
+    },
+    "ceiling": {
+     "color": "#f4f2ee"
+    },
+    "faces": {
+     "w-west|-1": {
+      "materialId": "wl:27307f95",
+      "scale": 1,
+      "rotation": 0
+     }
+    }
+   },
+   "kitchen": {
+    "id": "kitchen",
+    "name": "Кухня-гостиная",
+    "polygonMode": "manual",
+    "polygon": [
+     [
+      3.93,
+      0
+     ],
+     [
+      6.3,
+      0
+     ],
+     [
+      6.3,
+      5.57
+     ],
+     [
+      3.25,
+      5.57
+     ],
+     [
+      3.25,
+      1.77
+     ],
+     [
+      3.93,
+      1.77
+     ]
+    ],
+    "holes": [],
+    "drawnArea": 16.14,
+    "floor": {
+     "materialId": "fl:oak_light",
+     "scale": 1,
+     "rotation": 0
+    },
+    "walls": {
+     "materialId": "wl:paint_warm",
+     "scale": 1,
+     "rotation": 0,
+     "skirting": {
+      "height": 0.07,
+      "color": "#f1efea"
+     }
+    },
+    "ceiling": {
+     "color": "#f4f2ee"
+    },
+    "faces": {}
+   }
+  },
+  "fixtures": {
+   "f1": {
+    "id": "f1",
+    "kind": "shaft",
+    "x": 3.58,
+    "y": 0.15,
+    "w": 0.5,
+    "d": 0.3,
+    "h": 2.7,
+    "elevation": 0
+   },
+   "f2": {
+    "id": "f2",
+    "kind": "ac_basket",
+    "x": 0.2,
+    "y": 7.45,
+    "w": 0.7,
+    "d": 0.5,
+    "h": 0.6,
+    "elevation": 0.95
+   },
+   "f3": {
+    "id": "f3",
+    "kind": "ac_basket",
+    "x": 6.2,
+    "y": 7.45,
+    "w": 0.5,
+    "d": 0.5,
+    "h": 0.6,
+    "elevation": 0.95
+   }
+  }
+ },
+ "items": {
+  "i23": {
+   "id": "i23",
+   "catalogId": "bathtub",
+   "x": 0.875,
+   "y": 0.36,
+   "elevation": 0,
+   "rotation": 0,
+   "size": {
+    "w": 1.7,
+    "d": 0.72,
+    "h": 0.58
+   },
+   "materials": {}
+  },
+  "i24": {
+   "id": "i24",
+   "catalogId": "toilet",
+   "x": 0.3,
+   "y": 1.15,
+   "elevation": 0,
+   "rotation": 90,
+   "size": {
+    "w": 0.38,
+    "d": 0.6,
+    "h": 0.8
+   },
+   "materials": {}
+  },
+  "i25": {
+   "id": "i25",
+   "catalogId": "vanity",
+   "x": 0.23,
+   "y": 1.75,
+   "elevation": 0,
+   "rotation": 90,
+   "size": {
+    "w": 0.6,
+    "d": 0.46,
+    "h": 0.86
+   },
+   "materials": {}
+  },
+  "i26": {
+   "id": "i26",
+   "catalogId": "mirror",
+   "x": 0.015,
+   "y": 1.75,
+   "elevation": 1,
+   "rotation": 90,
+   "size": {
+    "w": 0.5,
+    "d": 0.03,
+    "h": 0.8
+   },
+   "materials": {}
+  },
+  "i27": {
+   "id": "i27",
+   "catalogId": "washer",
+   "x": 0.75,
+   "y": 2.17,
+   "elevation": 0,
+   "rotation": 180,
+   "size": {
+    "w": 0.6,
+    "d": 0.55,
+    "h": 0.85
+   },
+   "materials": {}
+  },
+  "i28": {
+   "id": "i28",
+   "catalogId": "towel_rail",
+   "x": 1.73,
+   "y": 0.95,
+   "elevation": 0.9,
+   "rotation": -90,
+   "size": {
+    "w": 0.5,
+    "d": 0.06,
+    "h": 0.8
+   },
+   "materials": {}
+  },
+  "i29": {
+   "id": "i29",
+   "catalogId": "ceiling_lamp",
+   "x": 0.9,
+   "y": 1.2,
+   "elevation": 2.62,
+   "rotation": 0,
+   "size": {
+    "w": 0.4,
+    "d": 0.4,
+    "h": 0.08
+   },
+   "materials": {}
+  },
+  "i30": {
+   "id": "i30",
+   "catalogId": "wardrobe",
+   "x": 3.555,
+   "y": 0.95,
+   "elevation": 0,
+   "rotation": -90,
+   "size": {
+    "w": 1.3,
+    "d": 0.55,
+    "h": 2.4
+   },
+   "materials": {}
+  },
+  "i31": {
+   "id": "i31",
+   "catalogId": "bench",
+   "x": 2.03,
+   "y": 0.9,
+   "elevation": 0,
+   "rotation": 90,
+   "size": {
+    "w": 0.7,
+    "d": 0.35,
+    "h": 0.46
+   },
+   "materials": {}
+  },
+  "i32": {
+   "id": "i32",
+   "catalogId": "coat_rack",
+   "x": 1.885,
+   "y": 0.9,
+   "elevation": 1.62,
+   "rotation": 90,
+   "size": {
+    "w": 0.6,
+    "d": 0.06,
+    "h": 0.12
+   },
+   "materials": {}
+  },
+  "i33": {
+   "id": "i33",
+   "catalogId": "mirror",
+   "x": 3.135,
+   "y": 2.05,
+   "elevation": 0.5,
+   "rotation": -90,
+   "size": {
+    "w": 0.5,
+    "d": 0.03,
+    "h": 1.2
+   },
+   "materials": {}
+  },
+  "i34": {
+   "id": "i34",
+   "catalogId": "rug",
+   "x": 2.5,
+   "y": 1.2,
+   "elevation": 0,
+   "rotation": 0,
+   "size": {
+    "w": 1.2,
+    "d": 0.8,
+    "h": 0.012
+   },
+   "materials": {}
+  },
+  "i35": {
+   "id": "i35",
+   "catalogId": "ceiling_lamp",
+   "x": 2.5,
+   "y": 0.8,
+   "elevation": 2.62,
+   "rotation": 0,
+   "size": {
+    "w": 0.4,
+    "d": 0.4,
+    "h": 0.08
+   },
+   "materials": {}
+  },
+  "i36": {
+   "id": "i36",
+   "catalogId": "ceiling_lamp",
+   "x": 2.5,
+   "y": 2,
+   "elevation": 2.62,
+   "rotation": 0,
+   "size": {
+    "w": 0.4,
+    "d": 0.4,
+    "h": 0.08
+   },
+   "materials": {}
+  },
+  "i57": {
+   "id": "i57",
+   "catalogId": "lounge_chair",
+   "x": 5.1,
+   "y": 6.3,
+   "elevation": 0,
+   "rotation": 200,
+   "size": {
+    "w": 0.75,
+    "d": 0.85,
+    "h": 0.82
+   },
+   "materials": {}
+  },
+  "i58": {
+   "id": "i58",
+   "catalogId": "side_table",
+   "x": 5.95,
+   "y": 6.4,
+   "elevation": 0,
+   "rotation": 0,
+   "size": {
+    "w": 0.4,
+    "d": 0.4,
+    "h": 0.5
+   },
+   "materials": {}
+  },
+  "i59": {
+   "id": "i59",
+   "catalogId": "plant",
+   "x": 6,
+   "y": 5.95,
+   "elevation": 0,
+   "rotation": 0,
+   "size": {
+    "w": 0.4,
+    "d": 0.4,
+    "h": 1.2
+   },
+   "materials": {}
+  },
+  "i60": {
+   "id": "i60",
+   "catalogId": "plant_small",
+   "x": 4.6,
+   "y": 6.7,
+   "elevation": 0,
+   "rotation": 0,
+   "size": {
+    "w": 0.2,
+    "d": 0.2,
+    "h": 0.35
+   },
+   "materials": {}
+  },
+  "i61": {
+   "id": "i61",
+   "catalogId": "wardrobe",
+   "x": 0.75,
+   "y": 2.85,
+   "elevation": 0,
+   "rotation": 0,
+   "size": {
+    "w": 1.4,
+    "d": 0.6,
+    "h": 2.4
+   },
+   "materials": {}
+  },
+  "i62": {
+   "id": "i62",
+   "catalogId": "bed",
+   "x": 1.05,
+   "y": 4.6,
+   "elevation": 0,
+   "rotation": 90,
+   "size": {
+    "w": 1.6,
+    "d": 2.1,
+    "h": 1
+   },
+   "materials": {}
+  },
+  "i63": {
+   "id": "i63",
+   "catalogId": "nightstand",
+   "x": 0.2,
+   "y": 3.55,
+   "elevation": 0,
+   "rotation": 90,
+   "size": {
+    "w": 0.45,
+    "d": 0.4,
+    "h": 0.5
+   },
+   "materials": {}
+  },
+  "i64": {
+   "id": "i64",
+   "catalogId": "nightstand",
+   "x": 0.2,
+   "y": 5.65,
+   "elevation": 0,
+   "rotation": 90,
+   "size": {
+    "w": 0.45,
+    "d": 0.4,
+    "h": 0.5
+   },
+   "materials": {}
+  },
+  "i65": {
+   "id": "i65",
+   "catalogId": "table_lamp",
+   "x": 0.2,
+   "y": 3.55,
+   "elevation": 0.5,
+   "rotation": 0,
+   "size": {
+    "w": 0.24,
+    "d": 0.24,
+    "h": 0.42
+   },
+   "materials": {}
+  },
+  "i66": {
+   "id": "i66",
+   "catalogId": "table_lamp",
+   "x": 0.2,
+   "y": 5.65,
+   "elevation": 0.5,
+   "rotation": 0,
+   "size": {
+    "w": 0.24,
+    "d": 0.24,
+    "h": 0.42
+   },
+   "materials": {}
+  },
+  "i67": {
+   "id": "i67",
+   "catalogId": "art",
+   "x": 0.015,
+   "y": 4.6,
+   "elevation": 1.25,
+   "rotation": 90,
+   "size": {
+    "w": 0.9,
+    "d": 0.03,
+    "h": 0.6
+   },
+   "materials": {}
+  },
+  "i68": {
+   "id": "i68",
+   "catalogId": "rug",
+   "x": 1.5,
+   "y": 4.6,
+   "elevation": 0,
+   "rotation": 90,
+   "size": {
+    "w": 1.8,
+    "d": 1.4,
+    "h": 0.012
+   },
+   "materials": {}
+  },
+  "i69": {
+   "id": "i69",
+   "catalogId": "tv_unit",
+   "x": 2.94,
+   "y": 4.4,
+   "elevation": 0,
+   "rotation": -90,
+   "size": {
+    "w": 1.2,
+    "d": 0.42,
+    "h": 0.5
+   },
+   "materials": {}
+  },
+  "i70": {
+   "id": "i70",
+   "catalogId": "tv",
+   "x": 3.125,
+   "y": 4.4,
+   "elevation": 1,
+   "rotation": -90,
+   "size": {
+    "w": 1.1,
+    "d": 0.05,
+    "h": 0.64
+   },
+   "materials": {}
+  },
+  "i71": {
+   "id": "i71",
+   "catalogId": "desk",
+   "x": 2.85,
+   "y": 6,
+   "elevation": 0,
+   "rotation": -90,
+   "size": {
+    "w": 1.2,
+    "d": 0.6,
+    "h": 0.75
+   },
+   "materials": {}
+  },
+  "i72": {
+   "id": "i72",
+   "catalogId": "office_chair",
+   "x": 2.2,
+   "y": 6,
+   "elevation": 0,
+   "rotation": 90,
+   "size": {
+    "w": 0.58,
+    "d": 0.58,
+    "h": 0.95
+   },
+   "materials": {}
+  },
+  "i73": {
+   "id": "i73",
+   "catalogId": "radiator",
+   "x": 1.45,
+   "y": 6.85,
+   "elevation": 0.15,
+   "rotation": 180,
+   "size": {
+    "w": 1,
+    "d": 0.08,
+    "h": 0.5
+   },
+   "materials": {}
+  },
+  "i74": {
+   "id": "i74",
+   "catalogId": "curtain",
+   "x": 1.45,
+   "y": 6.86,
+   "elevation": 0,
+   "rotation": 180,
+   "size": {
+    "w": 2,
+    "d": 0.08,
+    "h": 2.6
+   },
+   "materials": {}
+  },
+  "i75": {
+   "id": "i75",
+   "catalogId": "plant",
+   "x": 0.3,
+   "y": 6.55,
+   "elevation": 0,
+   "rotation": 0,
+   "size": {
+    "w": 0.4,
+    "d": 0.4,
+    "h": 1.1
+   },
+   "materials": {}
+  },
+  "i76": {
+   "id": "i76",
+   "catalogId": "ceiling_lamp",
+   "x": 1.4,
+   "y": 4.6,
+   "elevation": 2.62,
+   "rotation": 0,
+   "size": {
+    "w": 0.4,
+    "d": 0.4,
+    "h": 0.08
+   },
+   "materials": {}
+  },
+  "i77": {
+   "id": "i77",
+   "catalogId": "ceiling_lamp",
+   "x": 2.3,
+   "y": 6,
+   "elevation": 2.62,
+   "rotation": 0,
+   "size": {
+    "w": 0.4,
+    "d": 0.4,
+    "h": 0.08
+   },
+   "materials": {}
+  },
+  "i78": {
+   "id": "i78",
+   "catalogId": "k_sink",
+   "x": 3.55,
+   "y": 2.85,
+   "elevation": 0,
+   "rotation": 90,
+   "size": {
+    "w": 0.6,
+    "d": 0.6,
+    "h": 0.9
+   },
+   "materials": {}
+  },
+  "i79": {
+   "id": "i79",
+   "catalogId": "k_base",
+   "x": 3.55,
+   "y": 3.45,
+   "elevation": 0,
+   "rotation": 90,
+   "size": {
+    "w": 0.6,
+    "d": 0.6,
+    "h": 0.9
+   },
+   "materials": {}
+  },
+  "i80": {
+   "id": "i80",
+   "catalogId": "k_base",
+   "x": 3.55,
+   "y": 4,
+   "elevation": 0,
+   "rotation": 90,
+   "size": {
+    "w": 0.5,
+    "d": 0.6,
+    "h": 0.9
+   },
+   "materials": {}
+  },
+  "i81": {
+   "id": "i81",
+   "catalogId": "k_hob",
+   "x": 3.55,
+   "y": 4.55,
+   "elevation": 0,
+   "rotation": 90,
+   "size": {
+    "w": 0.6,
+    "d": 0.6,
+    "h": 0.9
+   },
+   "materials": {}
+  },
+  "i82": {
+   "id": "i82",
+   "catalogId": "k_tall",
+   "x": 3.56,
+   "y": 5.15,
+   "elevation": 0,
+   "rotation": 90,
+   "size": {
+    "w": 0.6,
+    "d": 0.62,
+    "h": 2.2
+   },
+   "materials": {}
+  },
+  "i83": {
+   "id": "i83",
+   "catalogId": "k_wall",
+   "x": 3.425,
+   "y": 2.85,
+   "elevation": 1.45,
+   "rotation": 90,
+   "size": {
+    "w": 0.6,
+    "d": 0.35,
+    "h": 0.72
+   },
+   "materials": {}
+  },
+  "i84": {
+   "id": "i84",
+   "catalogId": "k_wall",
+   "x": 3.425,
+   "y": 3.45,
+   "elevation": 1.45,
+   "rotation": 90,
+   "size": {
+    "w": 0.6,
+    "d": 0.35,
+    "h": 0.72
+   },
+   "materials": {}
+  },
+  "i85": {
+   "id": "i85",
+   "catalogId": "k_wall",
+   "x": 3.425,
+   "y": 4,
+   "elevation": 1.45,
+   "rotation": 90,
+   "size": {
+    "w": 0.5,
+    "d": 0.35,
+    "h": 0.72
+   },
+   "materials": {}
+  },
+  "i86": {
+   "id": "i86",
+   "catalogId": "k_hood",
+   "x": 3.475,
+   "y": 4.55,
+   "elevation": 1.6,
+   "rotation": 90,
+   "size": {
+    "w": 0.6,
+    "d": 0.45,
+    "h": 0.38
+   },
+   "materials": {}
+  },
+  "i87": {
+   "id": "i87",
+   "catalogId": "dining_table",
+   "x": 5.4,
+   "y": 3.6,
+   "elevation": 0,
+   "rotation": 90,
+   "size": {
+    "w": 1.1,
+    "d": 0.75,
+    "h": 0.75
+   },
+   "materials": {}
+  },
+  "i88": {
+   "id": "i88",
+   "catalogId": "chair",
+   "x": 4.75,
+   "y": 3.32,
+   "elevation": 0,
+   "rotation": 90,
+   "size": {
+    "w": 0.45,
+    "d": 0.48,
+    "h": 0.82
+   },
+   "materials": {}
+  },
+  "i89": {
+   "id": "i89",
+   "catalogId": "chair",
+   "x": 4.75,
+   "y": 3.88,
+   "elevation": 0,
+   "rotation": 90,
+   "size": {
+    "w": 0.45,
+    "d": 0.48,
+    "h": 0.82
+   },
+   "materials": {}
+  },
+  "i90": {
+   "id": "i90",
+   "catalogId": "chair",
+   "x": 6.05,
+   "y": 3.32,
+   "elevation": 0,
+   "rotation": -90,
+   "size": {
+    "w": 0.45,
+    "d": 0.48,
+    "h": 0.82
+   },
+   "materials": {}
+  },
+  "i91": {
+   "id": "i91",
+   "catalogId": "chair",
+   "x": 6.05,
+   "y": 3.88,
+   "elevation": 0,
+   "rotation": -90,
+   "size": {
+    "w": 0.45,
+    "d": 0.48,
+    "h": 0.82
+   },
+   "materials": {}
+  },
+  "i92": {
+   "id": "i92",
+   "catalogId": "pendant_linear",
+   "x": 5.4,
+   "y": 3.6,
+   "elevation": 1.6,
+   "rotation": 90,
+   "size": {
+    "w": 1,
+    "d": 0.06,
+    "h": 0.05
+   },
+   "materials": {}
+  },
+  "i93": {
+   "id": "i93",
+   "catalogId": "sofa",
+   "x": 5.1,
+   "y": 0.45,
+   "elevation": 0,
+   "rotation": 0,
+   "size": {
+    "w": 2,
+    "d": 0.9,
+    "h": 0.8
+   },
+   "materials": {}
+  },
+  "i94": {
+   "id": "i94",
+   "catalogId": "coffee_table",
+   "x": 5.1,
+   "y": 1.3,
+   "elevation": 0,
+   "rotation": 0,
+   "size": {
+    "w": 0.6,
+    "d": 0.6,
+    "h": 0.42
+   },
+   "materials": {}
+  },
+  "i95": {
+   "id": "i95",
+   "catalogId": "rug",
+   "x": 5.1,
+   "y": 1.1,
+   "elevation": 0,
+   "rotation": 0,
+   "size": {
+    "w": 1.8,
+    "d": 1.2,
+    "h": 0.012
+   },
+   "materials": {}
+  },
+  "i96": {
+   "id": "i96",
+   "catalogId": "floor_lamp",
+   "x": 6.1,
+   "y": 1.4,
+   "elevation": 0,
+   "rotation": 0,
+   "size": {
+    "w": 0.35,
+    "d": 0.35,
+    "h": 1.6
+   },
+   "materials": {}
+  },
+  "i97": {
+   "id": "i97",
+   "catalogId": "radiator",
+   "x": 5.3,
+   "y": 5.53,
+   "elevation": 0.15,
+   "rotation": 180,
+   "size": {
+    "w": 1.2,
+    "d": 0.08,
+    "h": 0.5
+   },
+   "materials": {}
+  },
+  "i98": {
+   "id": "i98",
+   "catalogId": "curtain",
+   "x": 5.3,
+   "y": 5.54,
+   "elevation": 0,
+   "rotation": 180,
+   "size": {
+    "w": 1.9,
+    "d": 0.08,
+    "h": 2.6
+   },
+   "materials": {}
+  },
+  "i99": {
+   "id": "i99",
+   "catalogId": "plant",
+   "x": 6,
+   "y": 5.2,
+   "elevation": 0,
+   "rotation": 0,
+   "size": {
+    "w": 0.4,
+    "d": 0.4,
+    "h": 1.1
+   },
+   "materials": {}
+  },
+  "i100": {
+   "id": "i100",
+   "catalogId": "ceiling_lamp",
+   "x": 5.1,
+   "y": 1,
+   "elevation": 2.62,
+   "rotation": 0,
+   "size": {
+    "w": 0.4,
+    "d": 0.4,
+    "h": 0.08
+   },
+   "materials": {}
+  },
+  "i101": {
+   "id": "i101",
+   "catalogId": "ceiling_lamp",
+   "x": 4.6,
+   "y": 2.6,
+   "elevation": 2.62,
+   "rotation": 0,
+   "size": {
+    "w": 0.4,
+    "d": 0.4,
+    "h": 0.08
+   },
+   "materials": {}
+  }
+ },
+ "walkStart": {
+  "x": 2.5,
+  "y": 0.7,
+  "yaw": 3.141592653589793
+ }
+}

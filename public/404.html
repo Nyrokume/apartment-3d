@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Такой комнаты нет — Конструктор интерьера</title>
+<link rel="icon" type="image/svg+xml" href="/apartment-3d/favicon.svg" />
+<style>
+  :root { color-scheme: light dark; --bg:#fafafa; --fg:#171717; --muted:#737373; --line:#e5e5e5; --acc:#ff5a1f }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0a0a0a; --fg:#fafafa; --muted:#a3a3a3; --line:#262626 } }
+  * { box-sizing: border-box }
+  body { margin:0; min-height:100dvh; display:grid; place-items:center; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding:24px }
+  main { max-width:420px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:16px }
+  svg { width:180px; color:var(--fg) }
+  .door { stroke:var(--acc) }
+  h1 { font-size:22px; margin:0; font-weight:600; letter-spacing:-.01em }
+  p { margin:0; color:var(--muted) }
+  a, button { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 18px; border-radius:8px; background:var(--fg); color:var(--bg); text-decoration:none; font:500 14px/1 inherit; border:0; cursor:pointer }
+  .line { stroke-dasharray:1; stroke-dashoffset:1; animation:draw 1.4s ease-out forwards }
+  @keyframes draw { to { stroke-dashoffset:0 } }
+  @media (prefers-reduced-motion: reduce) { .line { animation:none; stroke-dashoffset:0 } }
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true">
+    <path class="line" pathLength="1" d="M10 10 H110 V80 H10 Z M45 10 V45 H10 M45 45 H80 V80" />
+    <path class="door" d="M80 62 A18 18 0 0 0 62 80" stroke-dasharray="3 3" />
+  </svg>
+  <h1>Такой комнаты нет</h1>
+  <p>Ссылка ведёт мимо плана. Квартира на месте — откройте её с главной.</p>
+  <a href="/apartment-3d/">Вернуться к квартире</a>
+</main>
+</body>
+</html>

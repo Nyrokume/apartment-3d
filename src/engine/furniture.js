@@ -1,0 +1,494 @@
+// Каталог параметрической low-poly мебели.
+// Каждый предмет строится в локальной системе: центр footprint на полу (y=0 — низ предмета, с учётом elev),
+// лицевая сторона смотрит в +Z. Размеры w (ширина, X), d (глубина, Z), h (высота, Y) — в метрах.
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { mat, smat } from './textures.js';
+
+const geo = (w, h, d, r) => (r > 0 ? new RoundedBoxGeometry(w, h, d, 3, Math.max(0.001, Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001))) : new THREE.BoxGeometry(w, h, d));
+function box(g, m, w, h, d, x = 0, y = 0, z = 0, r = 0) {
+  const mesh = new THREE.Mesh(geo(w, h, d, r), m); mesh.position.set(x, y + h / 2, z); g.add(mesh); return mesh;
+}
+function cyl(g, m, rt, rb, h, x = 0, y = 0, z = 0, seg = 24) {
+  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), m); mesh.position.set(x, y + h / 2, z); g.add(mesh); return mesh;
+}
+function legs(g, m, w, d, h, inset = 0.05, r = 0.018) {
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) cyl(g, m, r, r * 0.8, h, sx * (w / 2 - inset), 0, sz * (d / 2 - inset), 10);
+}
+function lampLight(g, y, intensity = 0.6, dist = 3.5) {
+  const l = new THREE.PointLight(0xffd6a0, intensity, dist, 2); l.position.set(0, y, 0); l.userData.lamp = true; g.add(l); return l;
+}
+
+export const CATEGORIES = [
+  { id: 'living', name: 'Комната' },
+  { id: 'kitchen', name: 'Кухня' },
+  { id: 'hall', name: 'Прихожая' },
+  { id: 'bath', name: 'Санузел' },
+  { id: 'decor', name: 'Свет и декор' },
+];
+
+export const CATALOG = {
+  // ---------- Комната ----------
+  sofa: { cat: 'living', name: 'Диван', w: 2.0, d: 0.9, h: 0.8, mats: { main: 'fabric_beige', accent: 'black' }, slots: { main: 'Обивка', accent: 'Ножки' },
+    build(p, M) {
+      const g = new THREE.Group(), arm = 0.16, legH = 0.1;
+      legs(g, M('accent'), p.w, p.d, legH, 0.08, 0.02);
+      box(g, M('main'), p.w, 0.24, p.d, 0, legH, 0, 0.04);
+      const n = p.w > 1.7 ? 3 : 2, cw = (p.w - 2 * arm) / n;
+      for (let i = 0; i < n; i++) box(g, M('main'), cw - 0.01, 0.15, p.d - 0.26, -p.w / 2 + arm + cw * (i + 0.5), legH + 0.24, 0.1, 0.05);
+      box(g, M('main'), p.w - 2 * arm, p.h - legH - 0.24, 0.22, 0, legH + 0.24, -p.d / 2 + 0.11, 0.06);
+      for (const s of [-1, 1]) box(g, M('main'), arm, Math.min(0.62, p.h) - legH, p.d, s * (p.w / 2 - arm / 2), legH, 0, 0.06);
+      box(g, mat('terracotta'), 0.42, 0.4, 0.12, -p.w / 2 + arm + 0.3, legH + 0.36, -p.d / 2 + 0.3, 0.05).rotation.x = -0.25;
+      return g;
+    } },
+  armchair: { cat: 'living', name: 'Кресло', w: 0.82, d: 0.84, h: 0.78, mats: { main: 'fabric_sage', accent: 'oak' }, slots: { main: 'Обивка', accent: 'Ножки' },
+    build(p, M) {
+      const g = new THREE.Group();
+      legs(g, M('accent'), p.w, p.d, 0.14, 0.08, 0.022);
+      box(g, M('main'), p.w, 0.3, p.d, 0, 0.14, 0, 0.08);
+      box(g, M('main'), p.w, p.h - 0.14, 0.2, 0, 0.14, -p.d / 2 + 0.1, 0.08);
+      for (const s of [-1, 1]) box(g, M('main'), 0.14, 0.42, p.d, s * (p.w / 2 - 0.07), 0.14, 0, 0.06);
+      return g;
+    } },
+  lounge_chair: { cat: 'living', name: 'Лаунж-кресло', w: 0.75, d: 0.85, h: 0.82, mats: { main: 'fabric_beige', accent: 'oak' }, slots: { main: 'Обивка', accent: 'Каркас' },
+    build(p, M) {
+      const g = new THREE.Group();
+      for (const s of [-1, 1]) {
+        box(g, M('accent'), 0.04, 0.04, p.d, s * (p.w / 2 - 0.03), 0.0, 0, 0.01);
+        box(g, M('accent'), 0.04, 0.5, 0.04, s * (p.w / 2 - 0.03), 0.0, p.d / 2 - 0.1, 0.01);
+        box(g, M('accent'), 0.04, 0.04, p.d * 0.75, s * (p.w / 2 - 0.03), 0.5, 0.05, 0.01);
+      }
+      box(g, M('main'), p.w - 0.1, 0.12, p.d * 0.7, 0, 0.3, 0.06, 0.05).rotation.x = 0.08;
+      const back = box(g, M('main'), p.w - 0.1, p.h - 0.25, 0.12, 0, 0.32, -p.d / 2 + 0.16, 0.05);
+      back.rotation.x = -0.28;
+      return g;
+    } },
+  bed: { cat: 'living', name: 'Кровать двуспальная', w: 1.6, d: 2.1, h: 1.0, mats: { main: 'fabric_beige', accent: 'linen' }, slots: { main: 'Каркас', accent: 'Текстиль' },
+    build(p, M) {
+      const g = new THREE.Group();
+      legs(g, mat('black'), p.w, p.d, 0.08, 0.1, 0.025);
+      box(g, M('main'), p.w, 0.28, p.d - 0.08, 0, 0.08, 0.04, 0.04);
+      box(g, mat('white'), p.w - 0.08, 0.2, p.d - 0.2, 0, 0.36, 0.06, 0.06);
+      box(g, M('accent'), p.w - 0.02, 0.06, (p.d - 0.2) * 0.62, 0, 0.53, p.d / 2 - (p.d - 0.2) * 0.31 - 0.08, 0.03);
+      box(g, M('accent'), p.w + 0.02, 0.02, 0.4, 0, 0.555, p.d / 2 - 0.45, 0.01).material = mat('fabric_graphite');
+      const pw = (p.w - 0.2) / 2;
+      for (const s of [-1, 1]) box(g, mat('white'), pw, 0.14, 0.38, s * (pw / 2 + 0.03), 0.56, -p.d / 2 + 0.38, 0.06);
+      box(g, M('main'), p.w + 0.04, p.h - 0.04, 0.1, 0, 0.04, -p.d / 2 + 0.05, 0.05);
+      return g;
+    } },
+  bed_single: { cat: 'living', name: 'Кровать односпальная', w: 0.9, d: 2.05, h: 0.9, mats: { main: 'oak_light', accent: 'linen' }, slots: { main: 'Каркас', accent: 'Текстиль' },
+    build(p, M) { return CATALOG.bed.build(p, M); } },
+  nightstand: { cat: 'living', name: 'Прикроватная тумба', w: 0.45, d: 0.4, h: 0.5, mats: { main: 'oak_light', accent: 'black' }, slots: { main: 'Корпус', accent: 'Ножки' },
+    build(p, M) {
+      const g = new THREE.Group();
+      legs(g, M('accent'), p.w, p.d, 0.15, 0.04, 0.012);
+      box(g, M('main'), p.w, p.h - 0.15, p.d, 0, 0.15, 0, 0.01);
+      box(g, M('accent'), p.w * 0.4, 0.012, 0.01, 0, 0.15 + (p.h - 0.15) * 0.6, p.d / 2 + 0.003);
+      return g;
+    } },
+  wardrobe: { cat: 'living', name: 'Шкаф', w: 1.8, d: 0.6, h: 2.4, mats: { main: 'cashmere', accent: 'black' }, slots: { main: 'Фасады', accent: 'Ручки/цоколь' },
+    build(p, M) {
+      const g = new THREE.Group();
+      box(g, M('accent'), p.w - 0.04, 0.08, p.d - 0.06, 0, 0, -0.02);
+      box(g, M('main'), p.w, p.h - 0.08, p.d, 0, 0.08, 0);
+      const n = Math.max(1, Math.round(p.w / 0.5)), dw = p.w / n;
+      for (let i = 1; i < n; i++) box(g, mat('graphite'), 0.006, p.h - 0.1, 0.01, -p.w / 2 + dw * i, 0.09, p.d / 2);
+      for (let i = 0; i < n; i++) {
+        const left = i % 2 === 0; const x = -p.w / 2 + dw * i + (left ? dw - 0.05 : 0.05);
+        box(g, M('accent'), 0.015, 0.5, 0.02, x, 0.95, p.d / 2 + 0.01);
+      }
+      return g;
+    } },
+  tv_unit: { cat: 'living', name: 'ТВ-тумба', w: 1.6, d: 0.42, h: 0.5, mats: { main: 'oak_light', accent: 'black' }, slots: { main: 'Корпус', accent: 'Ножки' },
+    build(p, M) {
+      const g = new THREE.Group();
+      legs(g, M('accent'), p.w, p.d, 0.12, 0.06, 0.014);
+      box(g, M('main'), p.w, p.h - 0.12, p.d, 0, 0.12, 0, 0.01);
+      const n = Math.max(2, Math.round(p.w / 0.5));
+      for (let i = 1; i < n; i++) box(g, mat('graphite'), 0.005, p.h - 0.14, 0.01, -p.w / 2 + (p.w / n) * i, 0.13, p.d / 2);
+      return g;
+    } },
+  tv: { cat: 'living', name: 'Телевизор настенный', w: 1.1, d: 0.05, h: 0.64, elev: 1.0, mats: { main: 'black' }, slots: { main: 'Рамка' },
+    build(p, M) {
+      const g = new THREE.Group();
+      box(g, M('main'), p.w, p.h, p.d, 0, 0, 0, 0.005);
+      box(g, smat('screen'), p.w - 0.02, p.h - 0.02, 0.005, 0, 0.01, p.d / 2);
+      return g;
+    } },
+  coffee_table: { cat: 'living', name: 'Журнальный столик', w: 0.6, d: 0.6, h: 0.42, mats: { main: 'oak_light', accent: 'black' }, slots: { main: 'Столешница', accent: 'Опора' },
+    build(p, M) {
+      const g = new THREE.Group();
+      const top = cyl(g, M('main'), p.w / 2, p.w / 2, 0.035, 0, p.h - 0.035, 0, 40); top.scale.z = p.d / p.w;
+      cyl(g, M('accent'), 0.05, 0.05, p.h - 0.05, 0, 0.02, 0, 16);
+      cyl(g, M('accent'), p.w * 0.28, p.w * 0.3, 0.02, 0, 0, 0, 32);
+      return g;
+    } },
+  side_table: { cat: 'living', name: 'Приставной столик', w: 0.4, d: 0.4, h: 0.5, mats: { main: 'black', accent: 'oak' }, slots: { main: 'Каркас', accent: 'Столешница' },
+    build(p, M) {
+      const g = new THREE.Group();
+      cyl(g, M('accent'), p.w / 2, p.w / 2, 0.025, 0, p.h - 0.025, 0, 32);
+      cyl(g, M('main'), 0.015, 0.015, p.h - 0.03, 0, 0, 0, 8);
+      cyl(g, M('main'), p.w * 0.35, p.w * 0.35, 0.015, 0, 0, 0, 32);
+      return g;
+    } },
+  desk: { cat: 'living', name: 'Рабочий стол', w: 1.2, d: 0.6, h: 0.75, mats: { main: 'oak_light', accent: 'black' }, slots: { main: 'Столешница', accent: 'Опоры' },
+    build(p, M) {
+      const g = new THREE.Group();
+      box(g, M('main'), p.w, 0.03, p.d, 0, p.h - 0.03, 0, 0.005);
+      for (const s of [-1, 1]) {
+        box(g, M('accent'), 0.03, p.h - 0.03, 0.03, s * (p.w / 2 - 0.05), 0, p.d / 2 - 0.05);
+        box(g, M('accent'), 0.03, p.h - 0.03, 0.03, s * (p.w / 2 - 0.05), 0, -p.d / 2 + 0.05);
+        box(g, M('accent'), 0.03, 0.03, p.d - 0.1, s * (p.w / 2 - 0.05), p.h - 0.06, 0);
+      }
+      box(g, M('accent'), p.w - 0.1, 0.03, 0.03, 0, p.h - 0.06, -p.d / 2 + 0.05);
+      box(g, mat('graphite'), 0.5, 0.012, 0.25, 0.1, p.h, 0.05, 0.004);
+      return g;
+    } },
+  office_chair: { cat: 'living', name: 'Рабочее кресло', w: 0.58, d: 0.58, h: 0.95, mats: { main: 'fabric_graphite', accent: 'black' }, slots: { main: 'Обивка', accent: 'Каркас' },
+    build(p, M) {
+      const g = new THREE.Group();
+      for (let i = 0; i < 5; i++) {
+        const a = (i / 5) * Math.PI * 2, leg = box(g, M('accent'), 0.03, 0.03, p.w / 2 - 0.02, Math.sin(a) * p.w / 4, 0.03, Math.cos(a) * p.w / 4);
+        leg.rotation.y = a; cyl(g, M('accent'), 0.022, 0.022, 0.03, Math.sin(a) * (p.w / 2 - 0.03), 0, Math.cos(a) * (p.w / 2 - 0.03), 8);
+      }
+      cyl(g, mat('chrome'), 0.022, 0.022, 0.38, 0, 0.06, 0, 10);
+      box(g, M('main'), p.w - 0.08, 0.08, p.d - 0.1, 0, 0.44, 0.02, 0.035);
+      const b = box(g, M('main'), p.w - 0.1, p.h - 0.55, 0.06, 0, 0.55, -p.d / 2 + 0.06, 0.03); b.rotation.x = -0.1;
+      return g;
+    } },
+  bookshelf: { cat: 'living', name: 'Стеллаж', w: 1.1, d: 0.35, h: 1.6, mats: { main: 'oak_light', accent: 'black' }, slots: { main: 'Полки', accent: 'Каркас' },
+    build(p, M) {
+      const g = new THREE.Group(), n = Math.max(2, Math.round(p.h / 0.38));
+      for (const s of [-1, 1]) box(g, M('accent'), 0.025, p.h, p.d, s * (p.w / 2 - 0.0125), 0, 0);
+      for (let i = 0; i <= n; i++) {
+        const y = Math.min(p.h - 0.025, 0.05 + i * (p.h - 0.075) / n);
+        box(g, M('main'), p.w - 0.05, 0.025, p.d - 0.02, 0, y, 0);
+        if (i < n) {
+          let x = -p.w / 2 + 0.06 + (i % 2) * 0.2; const books = ['book1', 'book2', 'book3'];
+          for (let k = 0; k < 5 && x < p.w / 2 - 0.3; k++) {
+            const bh = 0.2 + ((i * 7 + k * 3) % 5) * 0.025; box(g, smat(books[(i + k) % 3]), 0.035, bh, p.d * 0.7, x, y + 0.025, 0); x += 0.04;
+          }
+          if (i % 2 === 0) box(g, mat('ceramic'), 0.12, 0.16, 0.12, p.w / 2 - 0.2, y + 0.025, 0, 0.04);
+        }
+      }
+      return g;
+    } },
+  curtain: { cat: 'living', name: 'Шторы', cutHide: true, w: 2.4, d: 0.08, h: 2.6, mats: { main: 'linen', accent: 'black' }, slots: { main: 'Ткань', accent: 'Карниз' },
+    build(p, M) {
+      const g = new THREE.Group();
+      box(g, M('accent'), p.w, 0.025, 0.025, 0, p.h - 0.03, 0);
+      const pw = p.w * 0.22, folds = 6;
+      for (const s of [-1, 1]) for (let i = 0; i < folds; i++) {
+        const x = s * (p.w / 2 - pw / 2 - pw / 2 + (i + 0.5) * pw / folds);
+        box(g, M('main'), pw / folds + 0.01, p.h - 0.06, 0.02, x, 0.02, (i % 2 ? 0.015 : -0.015));
+      }
+      return g;
+    } },
+  radiator: { cat: 'living', name: 'Радиатор', w: 1.4, d: 0.08, h: 0.5, elev: 0.15, mats: { main: 'white' }, slots: { main: 'Цвет' },
+    build(p, M) {
+      const g = new THREE.Group(), n = Math.round(p.w / 0.08);
+      for (let i = 0; i < n; i++) box(g, M('main'), 0.06, p.h, p.d, -p.w / 2 + 0.04 + i * (p.w - 0.08) / Math.max(1, n - 1), 0, 0, 0.01);
+      return g;
+    } },
+
+  // ---------- Кухня ----------
+  k_base: { cat: 'kitchen', name: 'Нижний модуль', w: 0.6, d: 0.6, h: 0.9, mats: { main: 'oak_light', accent: 'graphite' }, slots: { main: 'Фасады', accent: 'Столешница' },
+    build(p, M, opt = {}) {
+      const g = new THREE.Group();
+      box(g, mat('black'), p.w, 0.1, p.d - 0.08, 0, 0, -0.04);
+      box(g, M('main'), p.w - 0.004, p.h - 0.14, p.d - 0.02, 0, 0.1, -0.01);
+      box(g, M('accent'), p.w, 0.04, p.d + 0.02, 0, p.h - 0.04, 0);
+      if (!opt.noDrawers) for (const k of [0.33, 0.62]) box(g, mat('graphite'), p.w - 0.01, 0.004, 0.01, 0, 0.1 + (p.h - 0.14) * k, p.d / 2 - 0.015);
+      box(g, mat('black'), p.w * 0.5, 0.012, 0.012, 0, p.h - 0.08, p.d / 2 - 0.01);
+      return g;
+    } },
+  k_sink: { cat: 'kitchen', name: 'Модуль с мойкой', w: 0.8, d: 0.6, h: 0.9, mats: { main: 'oak_light', accent: 'graphite' }, slots: { main: 'Фасады', accent: 'Столешница' },
+    build(p, M) {
+      const g = CATALOG.k_base.build(p, M, { noDrawers: true });
+      box(g, mat('graphite'), 0.003, p.h - 0.16, 0.01, 0, 0.1, p.d / 2 - 0.015);
+      box(g, mat('black'), Math.min(0.55, p.w - 0.2), 0.01, 0.4, 0, p.h - 0.005, 0.02, 0.02);
+      cyl(g, mat('black'), 0.015, 0.02, 0.3, 0, p.h, -p.d / 2 + 0.1, 12);
+      const spout = box(g, mat('black'), 0.025, 0.025, 0.2, 0, p.h + 0.28, -p.d / 2 + 0.19); spout.rotation.x = 0.2;
+      return g;
+    } },
+  k_hob: { cat: 'kitchen', name: 'Модуль с варочной панелью', w: 0.8, d: 0.6, h: 0.9, mats: { main: 'oak_light', accent: 'graphite' }, slots: { main: 'Фасады', accent: 'Столешница' },
+    build(p, M) {
+      const g = CATALOG.k_base.build(p, M, { noDrawers: true });
+      box(g, smat('screen'), Math.min(0.6, p.w - 0.1), 0.008, 0.5, 0, p.h, 0.0, 0.01);
+      box(g, smat('screen'), p.w - 0.06, 0.45, 0.012, 0, 0.32, p.d / 2 - 0.01);
+      box(g, mat('graphite'), p.w - 0.06, 0.04, 0.01, 0, 0.8, p.d / 2 - 0.01);
+      return g;
+    } },
+  k_tall: { cat: 'kitchen', name: 'Пенал / холодильник', w: 0.6, d: 0.62, h: 2.2, mats: { main: 'oak_light', accent: 'black' }, slots: { main: 'Фасады', accent: 'Ручки' },
+    build(p, M) {
+      const g = new THREE.Group();
+      box(g, mat('black'), p.w, 0.1, p.d - 0.08, 0, 0, -0.04);
+      box(g, M('main'), p.w, p.h - 0.1, p.d, 0, 0.1, 0);
+      box(g, mat('graphite'), p.w - 0.01, 0.005, 0.01, 0, 0.1 + (p.h - 0.1) * 0.38, p.d / 2);
+      box(g, M('accent'), 0.015, 0.4, 0.02, p.w / 2 - 0.05, 0.95, p.d / 2 + 0.01);
+      box(g, M('accent'), 0.015, 0.3, 0.02, p.w / 2 - 0.05, 0.5, p.d / 2 + 0.01);
+      return g;
+    } },
+  k_wall: { cat: 'kitchen', name: 'Верхний модуль', w: 0.8, d: 0.35, h: 0.72, elev: 1.45, mats: { main: 'white', accent: 'black' }, slots: { main: 'Фасады', accent: 'Подсветка/ручки' },
+    build(p, M) {
+      const g = new THREE.Group();
+      box(g, M('main'), p.w, p.h, p.d, 0, 0, 0);
+      const n = Math.max(1, Math.round(p.w / 0.5));
+      for (let i = 1; i < n; i++) box(g, mat('graphite'), 0.004, p.h - 0.01, 0.01, -p.w / 2 + (p.w / n) * i, 0.005, p.d / 2);
+      box(g, smat('lampOn'), p.w - 0.04, 0.01, 0.03, 0, -0.005, p.d / 2 - 0.06);
+      return g;
+    } },
+  k_hood: { cat: 'kitchen', name: 'Вытяжка', w: 0.6, d: 0.45, h: 0.38, elev: 1.6, mats: { main: 'black' }, slots: { main: 'Корпус' },
+    build(p, M) {
+      const g = new THREE.Group();
+      box(g, M('main'), p.w, 0.08, p.d, 0, 0, 0, 0.01);
+      box(g, M('main'), p.w * 0.45, p.h - 0.08, p.d * 0.55, 0, 0.08, -p.d * 0.2);
+      return g;
+    } },
+  dining_table: { cat: 'kitchen', name: 'Обеденный стол', w: 1.1, d: 0.75, h: 0.75, mats: { main: 'oak_light', accent: 'black' }, slots: { main: 'Столешница', accent: 'Опоры' },
+    build(p, M) {
+      const g = new THREE.Group();
+      box(g, M('main'), p.w, 0.035, p.d, 0, p.h - 0.035, 0, 0.01);
+      legs(g, M('accent'), p.w, p.d, p.h - 0.035, 0.08, 0.02);
+      return g;
+    } },
+  dining_round: { cat: 'kitchen', name: 'Стол круглый', w: 1.0, d: 1.0, h: 0.75, mats: { main: 'oak_light', accent: 'black' }, slots: { main: 'Столешница', accent: 'Опора' },
+    build(p, M) {
+      const g = new THREE.Group();
+      const t = cyl(g, M('main'), p.w / 2, p.w / 2, 0.035, 0, p.h - 0.035, 0, 48); t.scale.z = p.d / p.w;
+      cyl(g, M('accent'), 0.06, 0.06, p.h - 0.05, 0, 0.02, 0, 16); cyl(g, M('accent'), 0.25, 0.27, 0.025, 0, 0, 0, 32);
+      return g;
+    } },
+  chair: { cat: 'kitchen', name: 'Стул', w: 0.45, d: 0.48, h: 0.82, mats: { main: 'oak_light', accent: 'black' }, slots: { main: 'Сиденье', accent: 'Каркас' },
+    build(p, M) {
+      const g = new THREE.Group();
+      legs(g, M('accent'), p.w, p.d, 0.44, 0.04, 0.012);
+      box(g, M('main'), p.w, 0.035, p.d, 0, 0.44, 0, 0.012);
+      for (const s of [-1, 1]) box(g, M('accent'), 0.022, p.h - 0.44, 0.022, s * (p.w / 2 - 0.04), 0.44, -p.d / 2 + 0.04);
+      const b = box(g, M('main'), p.w - 0.04, 0.16, 0.025, 0, p.h - 0.2, -p.d / 2 + 0.03, 0.01); b.rotation.x = -0.08;
+      return g;
+    } },
+
+  // ---------- Прихожая / хранение ----------
+  bench: { cat: 'hall', name: 'Банкетка', w: 0.9, d: 0.35, h: 0.46, mats: { main: 'oak_light', accent: 'black' }, slots: { main: 'Сиденье', accent: 'Опоры' },
+    build(p, M) {
+      const g = new THREE.Group();
+      for (const s of [-1, 1]) { box(g, M('accent'), 0.02, p.h - 0.04, p.d - 0.04, s * (p.w / 2 - 0.06), 0, 0); }
+      box(g, M('main'), p.w, 0.035, p.d, 0, p.h - 0.075, 0, 0.008);
+      box(g, mat('fabric_graphite'), p.w - 0.04, 0.04, p.d - 0.03, 0, p.h - 0.04, 0, 0.015);
+      box(g, M('main'), p.w - 0.15, 0.02, p.d - 0.06, 0, 0.12, 0);
+      return g;
+    } },
+  coat_rack: { cat: 'hall', name: 'Вешалка настенная', w: 0.8, d: 0.06, h: 0.12, elev: 1.62, mats: { main: 'oak_light', accent: 'black' }, slots: { main: 'Планка', accent: 'Крючки' },
+    build(p, M) {
+      const g = new THREE.Group();
+      box(g, M('main'), p.w, p.h, 0.025, 0, 0, -p.d / 2 + 0.0125);
+      const n = Math.max(2, Math.round(p.w / 0.16));
+      for (let i = 0; i < n; i++) cyl(g, M('accent'), 0.012, 0.012, 0.06, -p.w / 2 + (i + 0.5) * p.w / n, p.h / 2 - 0.03, 0.0, 8).rotation.x = Math.PI / 2;
+      return g;
+    } },
+  mirror: { cat: 'hall', name: 'Зеркало', w: 0.5, d: 0.03, h: 1.4, elev: 0.5, mats: { main: 'black' }, slots: { main: 'Рама' },
+    build(p, M) {
+      const g = new THREE.Group();
+      box(g, M('main'), p.w, p.h, p.d, 0, 0, 0, 0.01);
+      box(g, smat('mirror'), p.w - 0.03, p.h - 0.03, 0.005, 0, 0.015, p.d / 2);
+      return g;
+    } },
+  shoe_cabinet: { cat: 'hall', name: 'Обувница', w: 0.9, d: 0.3, h: 0.9, mats: { main: 'cashmere', accent: 'black' }, slots: { main: 'Корпус', accent: 'Ручки' },
+    build(p, M) {
+      const g = new THREE.Group();
+      box(g, M('main'), p.w, p.h, p.d, 0, 0, 0, 0.008);
+      box(g, mat('graphite'), 0.004, p.h - 0.04, 0.01, 0, 0.02, p.d / 2);
+      for (const s of [-1, 1]) box(g, M('accent'), 0.012, 0.18, 0.015, s * 0.04, p.h - 0.28, p.d / 2 + 0.008);
+      return g;
+    } },
+  shelf_rack: { cat: 'hall', name: 'Стеллаж для хранения', w: 1.2, d: 0.45, h: 2.2, mats: { main: 'white', accent: 'black' }, slots: { main: 'Полки', accent: 'Стойки' },
+    build(p, M) {
+      const g = new THREE.Group(), n = 5;
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, M('accent'), 0.025, p.h, 0.025, sx * (p.w / 2 - 0.0125), 0, sz * (p.d / 2 - 0.0125));
+      for (let i = 0; i < n; i++) {
+        const y = 0.08 + i * (p.h - 0.12) / (n - 1);
+        box(g, M('main'), p.w - 0.02, 0.02, p.d - 0.02, 0, y, 0);
+        if (i < n - 1) for (let k = 0; k < Math.floor(p.w / 0.45); k++) if ((i + k) % 3 !== 1)
+          box(g, (i + k) % 2 ? mat('linen') : mat('fabric_grey'), 0.34, 0.24, p.d - 0.1, -p.w / 2 + 0.25 + k * 0.45, y + 0.02, 0, 0.02);
+      }
+      return g;
+    } },
+  shelf_low: { cat: 'hall', name: 'Низкий стеллаж', w: 1.4, d: 0.3, h: 0.8, mats: { main: 'oak_light', accent: 'black' }, slots: { main: 'Корпус', accent: 'Ножки' },
+    build(p, M) {
+      const g = new THREE.Group();
+      legs(g, M('accent'), p.w, p.d, 0.1, 0.04, 0.012);
+      box(g, M('main'), p.w, 0.02, p.d, 0, 0.1, 0); box(g, M('main'), p.w, 0.02, p.d, 0, p.h - 0.02, 0);
+      box(g, M('main'), p.w, 0.02, p.d, 0, 0.1 + (p.h - 0.12) / 2, 0);
+      for (const x of [-1, 0, 1]) box(g, M('main'), 0.02, p.h - 0.1, p.d, x * (p.w / 2 - 0.01), 0.1, 0);
+      cyl(g, mat('terracotta'), 0.07, 0.06, 0.14, -p.w / 4, p.h, 0, 16);
+      const f = new THREE.Mesh(new THREE.IcosahedronGeometry(0.13, 0), smat('leaf')); f.position.set(-p.w / 4, p.h + 0.24, 0); g.add(f);
+      return g;
+    } },
+
+  // ---------- Санузел ----------
+  bathtub: { cat: 'bath', name: 'Ванна', w: 1.7, d: 0.72, h: 0.58, mats: { main: 'ceramic', accent: 'black' }, slots: { main: 'Корпус', accent: 'Смеситель' },
+    build(p, M) {
+      const g = new THREE.Group();
+      box(g, M('main'), p.w, p.h, p.d, 0, 0, 0, 0.04);
+      box(g, smat('water'), p.w - 0.14, 0.01, p.d - 0.14, 0, p.h - 0.005, 0, 0.004);
+      cyl(g, M('accent'), 0.015, 0.015, 0.25, -p.w / 2 + 0.12, p.h, -p.d / 2 + 0.04, 10);
+      box(g, M('accent'), 0.02, 0.02, 0.15, -p.w / 2 + 0.12, p.h + 0.23, -p.d / 2 + 0.1);
+      return g;
+    } },
+  shower: { cat: 'bath', name: 'Душевая', w: 0.9, d: 0.9, h: 2.0, mats: { main: 'ceramic', accent: 'black' }, slots: { main: 'Поддон', accent: 'Профиль' },
+    build(p, M) {
+      const g = new THREE.Group();
+      box(g, M('main'), p.w, 0.05, p.d, 0, 0, 0, 0.01);
+      box(g, smat('glass'), p.w, p.h - 0.05, 0.01, 0, 0.05, p.d / 2 - 0.01);
+      box(g, M('accent'), p.w, 0.02, 0.02, 0, p.h - 0.02, p.d / 2 - 0.01);
+      cyl(g, M('accent'), 0.12, 0.12, 0.01, 0, p.h - 0.05, -p.d / 2 + 0.2, 24);
+      return g;
+    } },
+  toilet: { cat: 'bath', name: 'Унитаз подвесной', w: 0.38, d: 0.6, h: 0.8, mats: { main: 'ceramic', accent: 'black' }, slots: { main: 'Керамика', accent: 'Кнопка' },
+    build(p, M) {
+      const g = new THREE.Group();
+      box(g, mat('white'), p.w + 0.1, p.h, 0.14, 0, 0, -p.d / 2 + 0.07);
+      box(g, M('accent'), 0.2, 0.12, 0.01, 0, p.h - 0.25, -p.d / 2 + 0.145);
+      box(g, M('main'), p.w - 0.02, 0.36, p.d - 0.14, 0, 0.06, 0.07, 0.12);
+      box(g, M('main'), p.w, 0.025, p.d - 0.12, 0, 0.42, 0.06, 0.012);
+      return g;
+    } },
+  vanity: { cat: 'bath', name: 'Тумба с раковиной', w: 0.6, d: 0.46, h: 0.86, mats: { main: 'oak_light', accent: 'ceramic' }, slots: { main: 'Тумба', accent: 'Раковина' },
+    build(p, M) {
+      const g = new THREE.Group();
+      box(g, M('main'), p.w, 0.45, p.d, 0, p.h - 0.5, 0, 0.01);
+      box(g, M('accent'), p.w, 0.05, p.d, 0, p.h - 0.05, 0, 0.012);
+      box(g, mat('marble'), p.w - 0.16, 0.01, p.d - 0.18, 0, p.h - 0.005, 0.03, 0.02);
+      cyl(g, mat('black'), 0.012, 0.015, 0.18, 0, p.h, -p.d / 2 + 0.06, 10);
+      box(g, mat('black'), 0.018, 0.018, 0.12, 0, p.h + 0.16, -p.d / 2 + 0.11);
+      return g;
+    } },
+  washer: { cat: 'bath', name: 'Стиральная машина', w: 0.6, d: 0.55, h: 0.85, mats: { main: 'white', accent: 'graphite' }, slots: { main: 'Корпус', accent: 'Люк' },
+    build(p, M) {
+      const g = new THREE.Group();
+      box(g, M('main'), p.w, p.h, p.d, 0, 0, 0, 0.015);
+      const ring = cyl(g, M('accent'), 0.17, 0.17, 0.03, 0, 0, 0, 32); ring.rotation.x = Math.PI / 2; ring.position.set(0, p.h * 0.45, p.d / 2);
+      const gl = cyl(g, smat('screen'), 0.13, 0.13, 0.034, 0, 0, 0, 32); gl.rotation.x = Math.PI / 2; gl.position.set(0, p.h * 0.45, p.d / 2);
+      box(g, M('accent'), p.w - 0.08, 0.06, 0.01, 0, p.h - 0.1, p.d / 2);
+      return g;
+    } },
+  towel_rail: { cat: 'bath', name: 'Полотенцесушитель', w: 0.5, d: 0.06, h: 0.8, elev: 0.9, mats: { main: 'black' }, slots: { main: 'Цвет' },
+    build(p, M) {
+      const g = new THREE.Group();
+      for (const s of [-1, 1]) cyl(g, M('main'), 0.014, 0.014, p.h, s * (p.w / 2 - 0.02), 0, 0, 10);
+      const n = Math.round(p.h / 0.1);
+      for (let i = 0; i <= n; i++) { const c = cyl(g, M('main'), 0.009, 0.009, p.w - 0.04, 0, 0, 0, 8); c.rotation.z = Math.PI / 2; c.position.set(0, 0.02 + i * (p.h - 0.04) / n, 0); }
+      box(g, mat('linen'), p.w - 0.1, p.h * 0.45, 0.03, 0, p.h * 0.35, 0.03, 0.01);
+      return g;
+    } },
+
+  // ---------- Свет и декор ----------
+  rug: { cat: 'decor', name: 'Ковёр', w: 2.0, d: 1.4, h: 0.012, mats: { main: 'fabric_beige' }, slots: { main: 'Цвет' },
+    build(p, M) { const g = new THREE.Group(); const r = box(g, M('main'), p.w, p.h, p.d, 0, 0, 0, 0.006); r.userData.noShadow = true; return g; } },
+  plant: { cat: 'decor', name: 'Растение в кашпо', w: 0.45, d: 0.45, h: 1.4, mats: { main: 'terracotta' }, slots: { main: 'Кашпо' },
+    build(p, M) {
+      const g = new THREE.Group(), r = Math.min(p.w, p.d) / 2;
+      cyl(g, M('main'), r * 0.75, r * 0.6, p.h * 0.28, 0, 0, 0, 20);
+      cyl(g, smat('soil'), r * 0.7, r * 0.7, 0.01, 0, p.h * 0.28 - 0.01, 0, 16);
+      cyl(g, mat('walnut'), 0.015, 0.02, p.h * 0.45, 0, p.h * 0.27, 0, 6);
+      const leaves = [[0, 0.72, 0, 0.32], [0.12, 0.62, 0.08, 0.24], [-0.12, 0.8, -0.05, 0.22], [0.05, 0.9, -0.1, 0.2], [-0.08, 0.6, 0.12, 0.2]];
+      leaves.forEach(([x, y, z, s], i) => {
+        const m = new THREE.Mesh(new THREE.IcosahedronGeometry(s * Math.max(r * 2, 0.3), 0), smat(i % 2 ? 'leaf2' : 'leaf'));
+        m.position.set(x * r * 2, y * p.h, z * r * 2); m.rotation.set(i, i * 2, 0); g.add(m);
+      });
+      return g;
+    } },
+  plant_small: { cat: 'decor', name: 'Растение малое', w: 0.2, d: 0.2, h: 0.35, mats: { main: 'white' }, slots: { main: 'Кашпо' },
+    build(p, M) {
+      const g = new THREE.Group();
+      cyl(g, M('main'), p.w / 2 * 0.8, p.w / 2 * 0.65, p.h * 0.4, 0, 0, 0, 16);
+      const m = new THREE.Mesh(new THREE.IcosahedronGeometry(p.w * 0.6, 0), smat('leaf2')); m.position.y = p.h * 0.65; m.scale.y = 1.2; g.add(m);
+      return g;
+    } },
+  floor_lamp: { cat: 'decor', name: 'Торшер', w: 0.35, d: 0.35, h: 1.6, mats: { main: 'black', accent: 'linen' }, slots: { main: 'Каркас', accent: 'Абажур' },
+    build(p, M) {
+      const g = new THREE.Group();
+      cyl(g, M('main'), 0.13, 0.14, 0.02, 0, 0, 0, 24);
+      cyl(g, M('main'), 0.01, 0.01, p.h - 0.3, 0, 0.02, 0, 8);
+      const sh = cyl(g, M('accent'), p.w / 2 * 0.75, p.w / 2, 0.3, 0, p.h - 0.3, 0, 24); sh.material = M('accent');
+      cyl(g, smat('lampOn'), p.w / 2 * 0.7, p.w / 2 * 0.9, 0.005, 0, p.h - 0.3, 0, 24);
+      lampLight(g, p.h - 0.35, 0.5, 3);
+      return g;
+    } },
+  table_lamp: { cat: 'decor', name: 'Настольная лампа', w: 0.24, d: 0.24, h: 0.42, mats: { main: 'ceramic', accent: 'linen' }, slots: { main: 'Основание', accent: 'Абажур' },
+    build(p, M) {
+      const g = new THREE.Group();
+      const b = new THREE.Mesh(new THREE.SphereGeometry(p.w * 0.35, 20, 14), M('main')); b.position.y = p.w * 0.3; b.scale.y = 0.9; g.add(b);
+      cyl(g, mat('brass'), 0.008, 0.008, p.h * 0.35, 0, p.w * 0.5, 0, 6);
+      cyl(g, M('accent'), p.w * 0.36, p.w / 2, p.h * 0.35, 0, p.h * 0.65, 0, 24);
+      cyl(g, smat('lampOn'), p.w * 0.4, p.w * 0.45, 0.005, 0, p.h * 0.66, 0, 20);
+      lampLight(g, p.h * 0.7, 0.25, 2);
+      return g;
+    } },
+  pendant: { cat: 'decor', name: 'Подвесной светильник', w: 0.4, d: 0.4, h: 0.25, elev: 1.75, mats: { main: 'black', accent: 'brass' }, slots: { main: 'Плафон', accent: 'Подвес' },
+    build(p, M) {
+      const g = new THREE.Group(), cord = Math.max(0.05, (p.ceiling ?? 2.7) - (p.elev ?? 1.75) - p.h);
+      const dm = M('main').clone(); dm.side = THREE.DoubleSide;
+      const dome = new THREE.Mesh(new THREE.SphereGeometry(p.w / 2, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2), dm); dome.scale.y = p.h / (p.w / 2); g.add(dome);
+      cyl(g, smat('lampOn'), p.w * 0.12, p.w * 0.12, 0.02, 0, 0.0, 0, 16);
+      cyl(g, M('accent'), 0.004, 0.004, cord, 0, p.h, 0, 6);
+      lampLight(g, -0.05, 0.6, 3.5);
+      return g;
+    } },
+  pendant_linear: { cat: 'decor', name: 'Линейный подвес', w: 1.0, d: 0.06, h: 0.05, elev: 1.6, mats: { main: 'black', accent: 'black' }, slots: { main: 'Корпус', accent: 'Подвес' },
+    build(p, M) {
+      const g = new THREE.Group(), cord = Math.max(0.05, (p.ceiling ?? 2.7) - (p.elev ?? 1.6) - p.h);
+      box(g, M('main'), p.w, p.h, p.d, 0, 0, 0, 0.01);
+      box(g, smat('lampOn'), p.w - 0.04, 0.005, p.d - 0.02, 0, -0.004, 0);
+      for (const s of [-1, 1]) cyl(g, M('accent'), 0.003, 0.003, cord, s * (p.w / 2 - 0.08), p.h, 0, 4);
+      lampLight(g, -0.1, 0.8, 4);
+      return g;
+    } },
+  ceiling_lamp: { cat: 'decor', name: 'Потолочный светильник', w: 0.4, d: 0.4, h: 0.08, elev: 2.62, mats: { main: 'white' }, slots: { main: 'Корпус' },
+    build(p, M) {
+      const g = new THREE.Group();
+      cyl(g, M('main'), p.w / 2, p.w / 2, p.h, 0, 0, 0, 32);
+      cyl(g, smat('lampOn'), p.w / 2 - 0.02, p.w / 2 - 0.02, 0.005, 0, -0.003, 0, 32);
+      lampLight(g, -0.15, 0.7, 4.5);
+      return g;
+    } },
+  art: { cat: 'decor', name: 'Картина', w: 0.9, d: 0.03, h: 0.6, elev: 1.25, mats: { main: 'black' }, slots: { main: 'Рама' },
+    build(p, M) {
+      const g = new THREE.Group();
+      box(g, M('main'), p.w, p.h, p.d, 0, 0, 0);
+      box(g, smat('art'), p.w - 0.04, p.h - 0.04, 0.004, 0, 0.02, p.d / 2);
+      return g;
+    } },
+};
+
+export function catalogDefaults(type) {
+  const c = CATALOG[type];
+  return { w: c.w, d: c.d, h: c.h, elev: c.elev || 0, mats: { ...c.mats } };
+}
+
+// Построение меша предмета по его состоянию
+export function buildItem(item, ceiling = 2.7) {
+  const c = CATALOG[item.type];
+  const M = (slot) => mat((item.mats && item.mats[slot]) || c.mats[slot] || 'white');
+  const g = c.build({ w: item.w, d: item.d, h: item.h, elev: item.elev, ceiling }, M);
+  g.traverse((o) => { if (o.isMesh) { o.castShadow = !o.userData.noShadow && !o.material.transparent && !(o.material.emissive && o.material.emissive.getHex() > 0); o.receiveShadow = true; } });
+  return g;
+}
+
+// Группы для панели «Объекты» (видимость по категориям)
+export const GROUPS = [
+  { id: 'kitchen', name: 'Кухня' }, { id: 'bedroom', name: 'Спальня' }, { id: 'living', name: 'Гостиная' },
+  { id: 'bath', name: 'Санузел' }, { id: 'storage', name: 'Хранение' }, { id: 'light', name: 'Свет' },
+  { id: 'decor', name: 'Декор' }, { id: 'textile', name: 'Текстиль' }, { id: 'plants', name: 'Растения' },
+];
+const TYPE_GROUP = {
+  k_base: 'kitchen', k_sink: 'kitchen', k_hob: 'kitchen', k_tall: 'kitchen', k_wall: 'kitchen', k_hood: 'kitchen', dining_table: 'kitchen', dining_round: 'kitchen', chair: 'kitchen',
+  bed: 'bedroom', bed_single: 'bedroom', nightstand: 'bedroom', wardrobe: 'bedroom',
+  sofa: 'living', armchair: 'living', lounge_chair: 'living', tv_unit: 'living', tv: 'living', coffee_table: 'living', side_table: 'living', desk: 'living', office_chair: 'living', bookshelf: 'living',
+  bathtub: 'bath', shower: 'bath', toilet: 'bath', vanity: 'bath', washer: 'bath', towel_rail: 'bath',
+  shelf_rack: 'storage', shelf_low: 'storage', bench: 'storage', coat_rack: 'storage', shoe_cabinet: 'storage',
+  floor_lamp: 'light', table_lamp: 'light', pendant: 'light', pendant_linear: 'light', ceiling_lamp: 'light',
+  art: 'decor', mirror: 'decor', radiator: 'decor', rug: 'textile', curtain: 'textile', plant: 'plants', plant_small: 'plants',
+};
+for (const [t, c] of Object.entries(CATALOG)) c.grp = TYPE_GROUP[t] || 'decor';

@@ -1,0 +1,1526 @@
+{
+ "sofa": {
+  "id": "sofa",
+  "name": "Диван",
+  "category": "living",
+  "tags": [
+   "living"
+  ],
+  "size": {
+   "w": 2,
+   "d": 0.9,
+   "h": 0.8
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Обивка",
+    "default": "fm:fabric_beige"
+   },
+   "accent": {
+    "label": "Ножки",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "sofa"
+  }
+ },
+ "armchair": {
+  "id": "armchair",
+  "name": "Кресло",
+  "category": "living",
+  "tags": [
+   "living"
+  ],
+  "size": {
+   "w": 0.82,
+   "d": 0.84,
+   "h": 0.78
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Обивка",
+    "default": "fm:fabric_sage"
+   },
+   "accent": {
+    "label": "Ножки",
+    "default": "fm:oak"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "armchair"
+  }
+ },
+ "lounge_chair": {
+  "id": "lounge_chair",
+  "name": "Лаунж-кресло",
+  "category": "living",
+  "tags": [
+   "living"
+  ],
+  "size": {
+   "w": 0.75,
+   "d": 0.85,
+   "h": 0.82
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Обивка",
+    "default": "fm:fabric_beige"
+   },
+   "accent": {
+    "label": "Каркас",
+    "default": "fm:oak"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "lounge_chair"
+  }
+ },
+ "bed": {
+  "id": "bed",
+  "name": "Кровать двуспальная",
+  "category": "living",
+  "tags": [
+   "bedroom"
+  ],
+  "size": {
+   "w": 1.6,
+   "d": 2.1,
+   "h": 1
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Каркас",
+    "default": "fm:fabric_beige"
+   },
+   "accent": {
+    "label": "Текстиль",
+    "default": "fm:linen"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "bed"
+  }
+ },
+ "bed_single": {
+  "id": "bed_single",
+  "name": "Кровать односпальная",
+  "category": "living",
+  "tags": [
+   "bedroom"
+  ],
+  "size": {
+   "w": 0.9,
+   "d": 2.05,
+   "h": 0.9
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Каркас",
+    "default": "fm:oak_light"
+   },
+   "accent": {
+    "label": "Текстиль",
+    "default": "fm:linen"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "bed_single"
+  }
+ },
+ "nightstand": {
+  "id": "nightstand",
+  "name": "Прикроватная тумба",
+  "category": "living",
+  "tags": [
+   "bedroom"
+  ],
+  "size": {
+   "w": 0.45,
+   "d": 0.4,
+   "h": 0.5
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Корпус",
+    "default": "fm:oak_light"
+   },
+   "accent": {
+    "label": "Ножки",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "nightstand"
+  }
+ },
+ "wardrobe": {
+  "id": "wardrobe",
+  "name": "Шкаф",
+  "category": "living",
+  "tags": [
+   "bedroom"
+  ],
+  "size": {
+   "w": 1.8,
+   "d": 0.6,
+   "h": 2.4
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Фасады",
+    "default": "fm:cashmere"
+   },
+   "accent": {
+    "label": "Ручки/цоколь",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "wardrobe"
+  }
+ },
+ "tv_unit": {
+  "id": "tv_unit",
+  "name": "ТВ-тумба",
+  "category": "living",
+  "tags": [
+   "living"
+  ],
+  "size": {
+   "w": 1.6,
+   "d": 0.42,
+   "h": 0.5
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Корпус",
+    "default": "fm:oak_light"
+   },
+   "accent": {
+    "label": "Ножки",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "tv_unit"
+  }
+ },
+ "tv": {
+  "id": "tv",
+  "name": "Телевизор настенный",
+  "category": "living",
+  "tags": [
+   "living"
+  ],
+  "size": {
+   "w": 1.1,
+   "d": 0.05,
+   "h": 0.64
+  },
+  "elevation": 1,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Рамка",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "tv"
+  }
+ },
+ "coffee_table": {
+  "id": "coffee_table",
+  "name": "Журнальный столик",
+  "category": "living",
+  "tags": [
+   "living"
+  ],
+  "size": {
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.42
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Столешница",
+    "default": "fm:oak_light"
+   },
+   "accent": {
+    "label": "Опора",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "coffee_table"
+  }
+ },
+ "side_table": {
+  "id": "side_table",
+  "name": "Приставной столик",
+  "category": "living",
+  "tags": [
+   "living"
+  ],
+  "size": {
+   "w": 0.4,
+   "d": 0.4,
+   "h": 0.5
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Каркас",
+    "default": "fm:black"
+   },
+   "accent": {
+    "label": "Столешница",
+    "default": "fm:oak"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "side_table"
+  }
+ },
+ "desk": {
+  "id": "desk",
+  "name": "Рабочий стол",
+  "category": "living",
+  "tags": [
+   "living"
+  ],
+  "size": {
+   "w": 1.2,
+   "d": 0.6,
+   "h": 0.75
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Столешница",
+    "default": "fm:oak_light"
+   },
+   "accent": {
+    "label": "Опоры",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "desk"
+  }
+ },
+ "office_chair": {
+  "id": "office_chair",
+  "name": "Рабочее кресло",
+  "category": "living",
+  "tags": [
+   "living"
+  ],
+  "size": {
+   "w": 0.58,
+   "d": 0.58,
+   "h": 0.95
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Обивка",
+    "default": "fm:fabric_graphite"
+   },
+   "accent": {
+    "label": "Каркас",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "office_chair"
+  }
+ },
+ "bookshelf": {
+  "id": "bookshelf",
+  "name": "Стеллаж",
+  "category": "living",
+  "tags": [
+   "living"
+  ],
+  "size": {
+   "w": 1.1,
+   "d": 0.35,
+   "h": 1.6
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Полки",
+    "default": "fm:oak_light"
+   },
+   "accent": {
+    "label": "Каркас",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "bookshelf"
+  }
+ },
+ "curtain": {
+  "id": "curtain",
+  "name": "Шторы",
+  "category": "living",
+  "tags": [
+   "textile"
+  ],
+  "size": {
+   "w": 2.4,
+   "d": 0.08,
+   "h": 2.6
+  },
+  "elevation": 0,
+  "placement": "wall",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Ткань",
+    "default": "fm:linen"
+   },
+   "accent": {
+    "label": "Карниз",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "curtain"
+  }
+ },
+ "radiator": {
+  "id": "radiator",
+  "name": "Радиатор",
+  "category": "living",
+  "tags": [
+   "decor"
+  ],
+  "size": {
+   "w": 1.4,
+   "d": 0.08,
+   "h": 0.5
+  },
+  "elevation": 0.15,
+  "placement": "wall",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Цвет",
+    "default": "fm:white"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "radiator"
+  }
+ },
+ "k_base": {
+  "id": "k_base",
+  "name": "Нижний модуль",
+  "category": "kitchen",
+  "tags": [
+   "kitchen"
+  ],
+  "size": {
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Фасады",
+    "default": "fm:oak_light"
+   },
+   "accent": {
+    "label": "Столешница",
+    "default": "fm:graphite"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "k_base"
+  }
+ },
+ "k_sink": {
+  "id": "k_sink",
+  "name": "Модуль с мойкой",
+  "category": "kitchen",
+  "tags": [
+   "kitchen"
+  ],
+  "size": {
+   "w": 0.8,
+   "d": 0.6,
+   "h": 0.9
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Фасады",
+    "default": "fm:oak_light"
+   },
+   "accent": {
+    "label": "Столешница",
+    "default": "fm:graphite"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "k_sink"
+  }
+ },
+ "k_hob": {
+  "id": "k_hob",
+  "name": "Модуль с варочной панелью",
+  "category": "kitchen",
+  "tags": [
+   "kitchen"
+  ],
+  "size": {
+   "w": 0.8,
+   "d": 0.6,
+   "h": 0.9
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Фасады",
+    "default": "fm:oak_light"
+   },
+   "accent": {
+    "label": "Столешница",
+    "default": "fm:graphite"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "k_hob"
+  }
+ },
+ "k_tall": {
+  "id": "k_tall",
+  "name": "Пенал / холодильник",
+  "category": "kitchen",
+  "tags": [
+   "kitchen"
+  ],
+  "size": {
+   "w": 0.6,
+   "d": 0.62,
+   "h": 2.2
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Фасады",
+    "default": "fm:oak_light"
+   },
+   "accent": {
+    "label": "Ручки",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "k_tall"
+  }
+ },
+ "k_wall": {
+  "id": "k_wall",
+  "name": "Верхний модуль",
+  "category": "kitchen",
+  "tags": [
+   "kitchen"
+  ],
+  "size": {
+   "w": 0.8,
+   "d": 0.35,
+   "h": 0.72
+  },
+  "elevation": 1.45,
+  "placement": "wall",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Фасады",
+    "default": "fm:white"
+   },
+   "accent": {
+    "label": "Подсветка/ручки",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "k_wall"
+  }
+ },
+ "k_hood": {
+  "id": "k_hood",
+  "name": "Вытяжка",
+  "category": "kitchen",
+  "tags": [
+   "kitchen"
+  ],
+  "size": {
+   "w": 0.6,
+   "d": 0.45,
+   "h": 0.38
+  },
+  "elevation": 1.6,
+  "placement": "wall",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Корпус",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "k_hood"
+  }
+ },
+ "dining_table": {
+  "id": "dining_table",
+  "name": "Обеденный стол",
+  "category": "kitchen",
+  "tags": [
+   "kitchen"
+  ],
+  "size": {
+   "w": 1.1,
+   "d": 0.75,
+   "h": 0.75
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Столешница",
+    "default": "fm:oak_light"
+   },
+   "accent": {
+    "label": "Опоры",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "dining_table"
+  }
+ },
+ "dining_round": {
+  "id": "dining_round",
+  "name": "Стол круглый",
+  "category": "kitchen",
+  "tags": [
+   "kitchen"
+  ],
+  "size": {
+   "w": 1,
+   "d": 1,
+   "h": 0.75
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Столешница",
+    "default": "fm:oak_light"
+   },
+   "accent": {
+    "label": "Опора",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "dining_round"
+  }
+ },
+ "chair": {
+  "id": "chair",
+  "name": "Стул",
+  "category": "kitchen",
+  "tags": [
+   "kitchen"
+  ],
+  "size": {
+   "w": 0.45,
+   "d": 0.48,
+   "h": 0.82
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Сиденье",
+    "default": "fm:oak_light"
+   },
+   "accent": {
+    "label": "Каркас",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "chair"
+  }
+ },
+ "bench": {
+  "id": "bench",
+  "name": "Банкетка",
+  "category": "hall",
+  "tags": [
+   "storage"
+  ],
+  "size": {
+   "w": 0.9,
+   "d": 0.35,
+   "h": 0.46
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Сиденье",
+    "default": "fm:oak_light"
+   },
+   "accent": {
+    "label": "Опоры",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "bench"
+  }
+ },
+ "coat_rack": {
+  "id": "coat_rack",
+  "name": "Вешалка настенная",
+  "category": "hall",
+  "tags": [
+   "storage"
+  ],
+  "size": {
+   "w": 0.8,
+   "d": 0.06,
+   "h": 0.12
+  },
+  "elevation": 1.62,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Планка",
+    "default": "fm:oak_light"
+   },
+   "accent": {
+    "label": "Крючки",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "coat_rack"
+  }
+ },
+ "mirror": {
+  "id": "mirror",
+  "name": "Зеркало",
+  "category": "hall",
+  "tags": [
+   "decor"
+  ],
+  "size": {
+   "w": 0.5,
+   "d": 0.03,
+   "h": 1.4
+  },
+  "elevation": 0.5,
+  "placement": "wall",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Рама",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "mirror"
+  }
+ },
+ "shoe_cabinet": {
+  "id": "shoe_cabinet",
+  "name": "Обувница",
+  "category": "hall",
+  "tags": [
+   "storage"
+  ],
+  "size": {
+   "w": 0.9,
+   "d": 0.3,
+   "h": 0.9
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Корпус",
+    "default": "fm:cashmere"
+   },
+   "accent": {
+    "label": "Ручки",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "shoe_cabinet"
+  }
+ },
+ "shelf_rack": {
+  "id": "shelf_rack",
+  "name": "Стеллаж для хранения",
+  "category": "hall",
+  "tags": [
+   "storage"
+  ],
+  "size": {
+   "w": 1.2,
+   "d": 0.45,
+   "h": 2.2
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Полки",
+    "default": "fm:white"
+   },
+   "accent": {
+    "label": "Стойки",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "shelf_rack"
+  }
+ },
+ "shelf_low": {
+  "id": "shelf_low",
+  "name": "Низкий стеллаж",
+  "category": "hall",
+  "tags": [
+   "storage"
+  ],
+  "size": {
+   "w": 1.4,
+   "d": 0.3,
+   "h": 0.8
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Корпус",
+    "default": "fm:oak_light"
+   },
+   "accent": {
+    "label": "Ножки",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "shelf_low"
+  }
+ },
+ "bathtub": {
+  "id": "bathtub",
+  "name": "Ванна",
+  "category": "bath",
+  "tags": [
+   "bath"
+  ],
+  "size": {
+   "w": 1.7,
+   "d": 0.72,
+   "h": 0.58
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Корпус",
+    "default": "fm:ceramic"
+   },
+   "accent": {
+    "label": "Смеситель",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "bathtub"
+  }
+ },
+ "shower": {
+  "id": "shower",
+  "name": "Душевая",
+  "category": "bath",
+  "tags": [
+   "bath"
+  ],
+  "size": {
+   "w": 0.9,
+   "d": 0.9,
+   "h": 2
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Поддон",
+    "default": "fm:ceramic"
+   },
+   "accent": {
+    "label": "Профиль",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "shower"
+  }
+ },
+ "toilet": {
+  "id": "toilet",
+  "name": "Унитаз подвесной",
+  "category": "bath",
+  "tags": [
+   "bath"
+  ],
+  "size": {
+   "w": 0.38,
+   "d": 0.6,
+   "h": 0.8
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Керамика",
+    "default": "fm:ceramic"
+   },
+   "accent": {
+    "label": "Кнопка",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "toilet"
+  }
+ },
+ "vanity": {
+  "id": "vanity",
+  "name": "Тумба с раковиной",
+  "category": "bath",
+  "tags": [
+   "bath"
+  ],
+  "size": {
+   "w": 0.6,
+   "d": 0.46,
+   "h": 0.86
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Тумба",
+    "default": "fm:oak_light"
+   },
+   "accent": {
+    "label": "Раковина",
+    "default": "fm:ceramic"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "vanity"
+  }
+ },
+ "washer": {
+  "id": "washer",
+  "name": "Стиральная машина",
+  "category": "bath",
+  "tags": [
+   "bath"
+  ],
+  "size": {
+   "w": 0.6,
+   "d": 0.55,
+   "h": 0.85
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Корпус",
+    "default": "fm:white"
+   },
+   "accent": {
+    "label": "Люк",
+    "default": "fm:graphite"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "washer"
+  }
+ },
+ "towel_rail": {
+  "id": "towel_rail",
+  "name": "Полотенцесушитель",
+  "category": "bath",
+  "tags": [
+   "bath"
+  ],
+  "size": {
+   "w": 0.5,
+   "d": 0.06,
+   "h": 0.8
+  },
+  "elevation": 0.9,
+  "placement": "wall",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Цвет",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "towel_rail"
+  }
+ },
+ "rug": {
+  "id": "rug",
+  "name": "Ковёр",
+  "category": "decor",
+  "tags": [
+   "textile"
+  ],
+  "size": {
+   "w": 2,
+   "d": 1.4,
+   "h": 0.012
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Цвет",
+    "default": "fm:fabric_beige"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "rug"
+  }
+ },
+ "plant": {
+  "id": "plant",
+  "name": "Растение в кашпо",
+  "category": "decor",
+  "tags": [
+   "plants"
+  ],
+  "size": {
+   "w": 0.45,
+   "d": 0.45,
+   "h": 1.4
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Кашпо",
+    "default": "fm:terracotta"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "plant"
+  }
+ },
+ "plant_small": {
+  "id": "plant_small",
+  "name": "Растение малое",
+  "category": "decor",
+  "tags": [
+   "plants"
+  ],
+  "size": {
+   "w": 0.2,
+   "d": 0.2,
+   "h": 0.35
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Кашпо",
+    "default": "fm:white"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "plant_small"
+  }
+ },
+ "floor_lamp": {
+  "id": "floor_lamp",
+  "name": "Торшер",
+  "category": "decor",
+  "tags": [
+   "light"
+  ],
+  "size": {
+   "w": 0.35,
+   "d": 0.35,
+   "h": 1.6
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Каркас",
+    "default": "fm:black"
+   },
+   "accent": {
+    "label": "Абажур",
+    "default": "fm:linen"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "floor_lamp"
+  }
+ },
+ "table_lamp": {
+  "id": "table_lamp",
+  "name": "Настольная лампа",
+  "category": "decor",
+  "tags": [
+   "light"
+  ],
+  "size": {
+   "w": 0.24,
+   "d": 0.24,
+   "h": 0.42
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Основание",
+    "default": "fm:ceramic"
+   },
+   "accent": {
+    "label": "Абажур",
+    "default": "fm:linen"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "table_lamp"
+  }
+ },
+ "pendant": {
+  "id": "pendant",
+  "name": "Подвесной светильник",
+  "category": "decor",
+  "tags": [
+   "light"
+  ],
+  "size": {
+   "w": 0.4,
+   "d": 0.4,
+   "h": 0.25
+  },
+  "elevation": 1.75,
+  "placement": "ceiling",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Плафон",
+    "default": "fm:black"
+   },
+   "accent": {
+    "label": "Подвес",
+    "default": "fm:brass"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "pendant"
+  }
+ },
+ "pendant_linear": {
+  "id": "pendant_linear",
+  "name": "Линейный подвес",
+  "category": "decor",
+  "tags": [
+   "light"
+  ],
+  "size": {
+   "w": 1,
+   "d": 0.06,
+   "h": 0.05
+  },
+  "elevation": 1.6,
+  "placement": "ceiling",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Корпус",
+    "default": "fm:black"
+   },
+   "accent": {
+    "label": "Подвес",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "pendant_linear"
+  }
+ },
+ "ceiling_lamp": {
+  "id": "ceiling_lamp",
+  "name": "Потолочный светильник",
+  "category": "decor",
+  "tags": [
+   "light"
+  ],
+  "size": {
+   "w": 0.4,
+   "d": 0.4,
+   "h": 0.08
+  },
+  "elevation": 2.62,
+  "placement": "ceiling",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Корпус",
+    "default": "fm:white"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "ceiling_lamp"
+  }
+ },
+ "art": {
+  "id": "art",
+  "name": "Картина",
+  "category": "decor",
+  "tags": [
+   "decor"
+  ],
+  "size": {
+   "w": 0.9,
+   "d": 0.03,
+   "h": 0.6
+  },
+  "elevation": 1.25,
+  "placement": "wall",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Рама",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "art"
+  }
+ }
+}

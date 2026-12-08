@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content="Две планировки квартиры в 3D: расставьте мебель, смените отделку и пройдитесь по комнатам." />
+    <meta name="theme-color" content="#fafafa" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Конструктор интерьера</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="boot-error" hidden style="position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#fafafa;color:#171717;font:16px/1.5 system-ui,sans-serif;padding:24px;text-align:center">
+      <div style="max-width:380px;display:flex;flex-direction:column;gap:14px;align-items:center">
+        <strong style="font-size:20px">Что-то сломалось</strong>
+        <span style="color:#737373">Приложение не запустилось. Проект сохранён в браузере — обновите страницу.</span>
+        <button onclick="location.reload()" style="min-height:44px;padding:0 18px;border-radius:8px;border:0;background:#171717;color:#fafafa;font:500 14px system-ui;cursor:pointer">Обновить</button>
+      </div>
+    </div>
+    <script>
+      // запасной экран ошибки: срабатывает, только если React так и не смонтировался
+      window.addEventListener("error", function (e) {
+        if (!e.filename || e.filename.indexOf(location.origin) !== 0) return
+        setTimeout(function () { if (!document.getElementById("root").childElementCount) document.getElementById("boot-error").hidden = false }, 50)
+      })
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
