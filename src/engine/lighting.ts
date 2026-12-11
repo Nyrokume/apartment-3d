@@ -89,6 +89,18 @@ function ensureFixtureGroup(scene: THREE.Scene, variantId: string) {
 }
 
 const tmpColor = new THREE.Color()
+const bgColor = new THREE.Color()
+const indexCache = new Map<string, { byId: Map<string, LightFixture>; byItem: Map<string, LightFixture> }>()
+/** Индексы светильников варианта: считаются один раз, а не на каждый кадр. */
+function indexOf(variantId: string) {
+  let e = indexCache.get(variantId)
+  if (!e) {
+    const fixtures = getFixtures(variantId)
+    e = { byId: new Map(fixtures.map((f) => [f.id, f])), byItem: new Map(fixtures.filter((f) => f.itemId).map((f) => [f.itemId!, f])) }
+    indexCache.set(variantId, e)
+  }
+  return e
+}
 const BG: Record<LightingMode, string> = { day: '#e9e5df', evening: '#3a332c', night: '#07080b' }
 
 function lightColor(f: LightFixture | undefined, kind: string | undefined) {
@@ -101,9 +113,7 @@ registerEnforcer('lighting', (scene, gl) => {
   const mode = engineState.mode
   const k = FACTOR[mode]
   const p = STYLE_PRESETS[engineState.style]
-  const fixtures = getFixtures(engineState.variantId)
-  const byId = new Map(fixtures.map((f) => [f.id, f]))
-  const byItem = new Map(fixtures.filter((f) => f.itemId).map((f) => [f.itemId!, f]))
+  const { byId, byItem } = indexOf(engineState.variantId)
   const shadows = !engineState.mobile && mode !== 'day'
   const fixtureOf = (o: THREE.Object3D) => {
     const id = o.userData.fixtureId as string | undefined
@@ -112,7 +122,7 @@ registerEnforcer('lighting', (scene, gl) => {
     if (it) return { f: byItem.get(it), linked: true }
     return { f: undefined, linked: false }
   }
-  scene.background = new THREE.Color(BG[mode])
+  scene.background = bgColor.set(BG[mode])
   scene.environmentIntensity = mode === 'day' ? 0.35 : mode === 'evening' ? 0.05 : 0.012
   gl.toneMappingExposure = mode === 'day' ? 0.92 : mode === "evening" ? 1.0 : 0.95
   scene.traverse((o) => {
@@ -123,7 +133,8 @@ registerEnforcer('lighting', (scene, gl) => {
       if (linked || o.userData.lamp) {
         const on = f ? !engineState.off.has(f.id) : true
         const kind = f?.kind ?? (o.userData.glow ? 'monitor' : undefined)
-        light.visible = mode !== 'day'
+        // RectAreaLight дорог для мобильного GPU: на телефоне ленты светятся только эмиссивной полосой
+        light.visible = mode !== 'day' && !(engineState.mobile && (light as THREE.RectAreaLight).isRectAreaLight)
         const base = f?.intensity ?? (kind === 'monitor' ? 1.2 : 4)
         light.intensity = on ? base * k * p.light.intensity : 0
         light.color.set(lightColor(f, kind))
