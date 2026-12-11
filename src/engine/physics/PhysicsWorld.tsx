@@ -1,72 +1,44 @@
 // Физика квартиры (Rapier, wasm). Модуль грузится лениво: import("@/engine/physics") при входе в прогулку.
-// Статические коллайдеры стен/пола/потолка/мебели + страховочный короб, двери — динамические створки на revolute joint.
+// Статические коллайдеры стен/пола/потолка/мебели + страховочный короб, двери — кинематические створки (угол из engine/doors.ts).
 import { useEffect, useMemo, useRef, type ReactNode } from "react"
 import { useFrame } from "@react-three/fiber"
-import { CuboidCollider, Physics, RigidBody, useRevoluteJoint, type RapierRigidBody } from "@react-three/rapier"
+import { CuboidCollider, Physics, RigidBody, type RapierRigidBody } from "@react-three/rapier"
 import * as THREE from "three"
 import type { Variant } from "@/domain/types"
 import { buildPhysicsModel, type DoorSpec } from "./colliders"
-import { doorRuntime, getDoorAngle, getDoorTarget, setDoorAngle } from "@/engine/doors"
+import { doorRuntime, getDoorAngle } from "@/engine/doors"
+import { useUi } from "@/store"
 import { physicsBus } from "./bus"
 
-const leafMat = new THREE.MeshStandardMaterial({ color: "#d9cfc1", roughness: 0.55 })
-const handleMat = new THREE.MeshStandardMaterial({ color: "#1e1e20", roughness: 0.35, metalness: 0.6 })
-
+/**
+ * Створка в физике — кинематическое тело: его поворот каждый кадр берётся из общего состояния дверей (engine/doors.ts),
+ * тем же углом, которым двигается видимая створка. Динамическая створка на шарнире с замками осей вела себя непредсказуемо
+ * (ось поворота не совпадала с мировой Y: створки застывали или улетали), а на экране оставалась вторая, безстилевая копия.
+ */
 function Door({ d }: { d: DoorSpec }) {
-  const anchor = useRef<RapierRigidBody>(null)
-  const leaf = useRef<RapierRigidBody>(null)
-  const a0 = getDoorAngle(d.id) ?? d.initialAngle
-  const joint = useRevoluteJoint(anchor as never, leaf as never, [[0, 0, 0], [0, 0, 0], [0, 1, 0], d.limits])
-  const motorUntil = useRef(0)
-  const lastTarget = useRef<number | undefined>(undefined)
+  const body = useRef<RapierRigidBody>(null)
+  const last = useRef<number>(NaN)
+  const rot = useMemo(() => new THREE.Quaternion(), [])
+  const axis = useMemo(() => new THREE.Vector3(0, 1, 0), [])
+  const a0 = getDoorAngle(d.id) ?? (useUi.getState().view.doorsOpen ? d.initialAngle : 0)
   useEffect(() => {
-    const j = joint.current
-    if (!j) return
-    j.configureMotorVelocity(0, 0.6)
-  }, [joint])
-  useEffect(() => {
-    physicsBus.doors.set(d.id, { spec: d, body: () => leaf.current })
+    physicsBus.doors.set(d.id, { spec: d, body: () => body.current })
     return () => void physicsBus.doors.delete(d.id)
   }, [d])
   useFrame(() => {
-    const j = joint.current, b = leaf.current
-    if (!j || !b) return
-    const q = b.rotation()
-    const rotY = new THREE.Euler().setFromQuaternion(new THREE.Quaternion(q.x, q.y, q.z, q.w), "YXZ").y
-    let rel = rotY - d.closedRotY
-    rel = Math.atan2(Math.sin(rel), Math.cos(rel))
-    const angle = Math.max(0, Math.min(d.openAngle, rel * d.sign))
-    const t = getDoorTarget(d.id)
-    if (t !== undefined && t !== lastTarget.current && Math.abs(t - angle) > 0.02) {
-      lastTarget.current = t
-      motorUntil.current = performance.now() + 1600
-      j.configureMotorPosition(t * d.sign, 60, 12)
-      b.wakeUp()
-    }
-    if (motorUntil.current && performance.now() > motorUntil.current) {
-      motorUntil.current = 0
-      j.configureMotorVelocity(0, 0.6)
-    }
-    setDoorAngle(d.id, angle, d.openAngle)
-    lastTarget.current = getDoorTarget(d.id)
+    const b = body.current
+    if (!b) return
+    const a = getDoorAngle(d.id) ?? a0
+    if (a === last.current) return
+    last.current = a
+    rot.setFromAxisAngle(axis, d.closedRotY + d.sign * a)
+    b.setNextKinematicRotation(rot)
   })
-  const rot = d.closedRotY + d.sign * a0
   const lw = d.width, lh = d.height
   return (
-    <>
-      <RigidBody ref={anchor} type="fixed" position={[d.hinge[0], 0, d.hinge[1]]} rotation={[0, d.closedRotY, 0]} colliders={false} />
-      <RigidBody ref={leaf} type="dynamic" position={[d.hinge[0], 0, d.hinge[1]]} rotation={[0, rot, 0]} colliders={false} gravityScale={0} angularDamping={3} linearDamping={6} enabledTranslations={[true, false, true]} enabledRotations={[false, true, false]} canSleep>
-        <CuboidCollider args={[lw / 2 - 0.02, lh / 2, 0.02]} position={[lw / 2 + 0.01, lh / 2 + 0.005, 0]} density={30} friction={0.2} />
-        <mesh position={[lw / 2, lh / 2, 0]} material={leafMat} castShadow receiveShadow userData={{ doorLeaf: { id: d.id, physics: true } }}>
-          <boxGeometry args={[lw, lh, 0.04]} />
-        </mesh>
-        {[-1, 1].map((s) => (
-          <mesh key={s} position={[lw - 0.12, 1.0, s * 0.045]} material={handleMat} userData={{ doorLeaf: { id: d.id, physics: true } }}>
-            <boxGeometry args={[0.13, 0.02, 0.02]} />
-          </mesh>
-        ))}
-      </RigidBody>
-    </>
+    <RigidBody ref={body} type="kinematicPosition" position={[d.hinge[0], 0, d.hinge[1]]} rotation={[0, d.closedRotY + d.sign * a0, 0]} colliders={false}>
+      <CuboidCollider args={[lw / 2 - 0.02, lh / 2, 0.02]} position={[lw / 2 + 0.01, lh / 2 + 0.005, 0]} friction={0.2} />
+    </RigidBody>
   )
 }
 

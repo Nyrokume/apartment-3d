@@ -3,10 +3,25 @@
 import type * as THREE from "three"
 import { registerEnforcer } from "./sceneState"
 
-interface DoorState { angle: number; target: number; open: number }
-const doors = new Map<string, DoorState>()
+/** angle — текущий угол, target — куда идём, from/t — прогресс текущего качания (0…1). */
+interface DoorState { angle: number; target: number; open: number; from: number; t: number }
+/** Углы дверей по вариантам: у A и B одинаковые id проёмов, а состояние у каждого своё. */
+const scopes = new Map<string, Map<string, DoorState>>()
+let scopeId = ""
+let doors = new Map<string, DoorState>()
 const listeners = new Set<() => void>()
 export const doorRuntime = { walk: false }
+/** Полное качание на 90° занимает столько секунд (короткий ход — пропорционально меньше). */
+const SWING_SECONDS = 0.55
+
+/** Переключить набор состояний на другой вариант (углы дверей каждого варианта сохраняются). */
+export function setDoorScope(id: string) {
+  if (id === scopeId) return
+  scopes.set(scopeId, doors)
+  scopeId = id
+  doors = scopes.get(id) ?? new Map()
+  listeners.forEach((l) => l())
+}
 
 /** id проёма по объекту, в который попал луч (или null). */
 export function pickDoorId(o: THREE.Object3D | null): string | null {
@@ -19,27 +34,53 @@ export function pickDoorId(o: THREE.Object3D | null): string | null {
   return null
 }
 
-/** Переключить дверь (открыть/закрыть) с анимацией. Возвращает новое состояние «открыта». */
-export function toggleDoor(id: string, scene?: THREE.Object3D): boolean {
+function stateOf(id: string, scene?: THREE.Object3D): DoorState {
   let s = doors.get(id)
   if (!s) {
     const leaf = scene ? findLeaf(scene, id) : null
     const ud = leaf?.userData.doorLeaf as { angle: number; openAngle: number } | undefined
-    s = { angle: ud?.angle ?? 0, target: 0, open: ud?.openAngle ?? Math.PI / 2 }
+    const a = ud?.angle ?? 0
+    s = { angle: a, target: a, open: ud?.openAngle ?? Math.PI / 2, from: a, t: 1 }
     doors.set(id, s)
   }
-  s.target = s.target > 0.01 || (s.target === 0 && s.angle > 0.01) ? 0 : s.open
+  return s
+}
+
+function aim(s: DoorState, target: number) {
+  s.from = s.angle
+  s.target = target
+  s.t = 0
+}
+
+/** Переключить дверь (открыть/закрыть) с анимацией. Возвращает новое состояние «открыта». */
+export function toggleDoor(id: string, scene?: THREE.Object3D): boolean {
+  const s = stateOf(id, scene)
+  aim(s, s.target > 0.01 ? 0 : s.open)
   listeners.forEach((l) => l())
   return s.target > 0
+}
+
+/** Открыть или закрыть все двери сцены (переключатель «Двери открыты»). */
+export function setAllDoors(open: boolean, scene: THREE.Object3D) {
+  scene.traverse((o) => {
+    const l = o.userData.doorLeaf as { id: string; physics?: boolean } | undefined
+    if (!l || l.physics) return
+    const s = stateOf(l.id, scene)
+    const t = open ? s.open : 0
+    if (s.target !== t) aim(s, t)
+  })
+  listeners.forEach((l) => l())
 }
 
 export function getDoorAngle(id: string): number | undefined {
   return doors.get(id)?.angle
 }
 export function setDoorAngle(id: string, angle: number, open = Math.PI / 2) {
-  const s = doors.get(id) ?? { angle, target: angle, open }
+  const s = doors.get(id) ?? { angle, target: angle, open, from: angle, t: 1 }
   s.angle = angle
   s.target = angle
+  s.from = angle
+  s.t = 1
   doors.set(id, s)
 }
 export function getDoorTarget(id: string): number | undefined {
@@ -57,10 +98,12 @@ export function resetDoors() {
 export function tickDoors(dt: number): boolean {
   let moving = false
   for (const s of doors.values()) {
-    const d = s.target - s.angle
-    if (Math.abs(d) < 1e-3) { s.angle = s.target; continue }
-    s.angle += Math.sign(d) * Math.min(Math.abs(d), dt * 2.4 * (0.35 + Math.abs(d)))
-    moving = true
+    if (s.angle === s.target) continue
+    const span = Math.abs(s.target - s.from) / (s.open || Math.PI / 2)
+    s.t = Math.min(1, s.t + dt / (SWING_SECONDS * Math.max(0.3, span)))
+    const k = s.t < 0.5 ? 4 * s.t ** 3 : 1 - (-2 * s.t + 2) ** 3 / 2 // easeInOutCubic: разгон и мягкое торможение
+    s.angle = s.t >= 1 ? s.target : s.from + (s.target - s.from) * k
+    if (s.t < 1) moving = true
   }
   return moving
 }
@@ -76,7 +119,6 @@ registerEnforcer("doors", (scene) => {
   scene.traverse((o) => {
     const l = o.userData.doorLeaf as { id: string; dir: number; swing: number; hx: number; hz: number; angle: number; physics?: boolean } | undefined
     if (!l || l.physics) return
-    o.visible = !doorRuntime.walk
     const s = doors.get(l.id)
     if (!s) return
     const a = s.angle, dx = l.dir * Math.cos(a), dz = l.swing * Math.sin(a)

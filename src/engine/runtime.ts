@@ -6,6 +6,8 @@ export interface EngineThree {
   gl: THREE.WebGLRenderer
   camera: THREE.Camera
   invalidate: () => void
+  /** Орбитальные контроли (только для e2e в dev). */
+  controls?: () => { target: THREE.Vector3; update: () => unknown } | null
 }
 
 export const engine: { capture: (() => string) | null; three: EngineThree | null } = { capture: null, three: null }

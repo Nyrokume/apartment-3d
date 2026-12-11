@@ -233,6 +233,9 @@ export function buildPlanGroups(ctx) {
       leaf.position.set(hx + dx * 0.01, 0, hz * 0.6); leaf.rotation.y = Math.atan2(-dz, dx);
       leaf.userData.doorLeaf = { id: o.id, dir, swing, hx, hz: hz * 0.6, angle: a, openAngle: (o.open ?? 90) * DEG };
       g.add(leaf);
+      // невидимая зона клика на весь проём: открытая створка сверху — тонкая кромка, в неё не попасть
+      const hit = new THREE.Mesh(new THREE.BoxGeometry(W + 0.08, head, t + 0.1), new THREE.MeshBasicMaterial());
+      hit.visible = false; hit.position.set(0, head / 2, 0); hit.userData = ud; g.add(hit);
       const arcA = (o.open ?? 90) * DEG;
       const pts = [];
       for (let i = 0; i <= 32; i++) { const th = (arcA * i) / 32; pts.push(new THREE.Vector3(hx + dir * Math.cos(th) * W, 0.008, hz + swing * Math.sin(th) * W)); }

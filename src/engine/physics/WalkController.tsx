@@ -7,14 +7,17 @@ import { Html } from "@react-three/drei"
 import { CapsuleCollider, RigidBody, useRapier, type RapierRigidBody } from "@react-three/rapier"
 import * as THREE from "three"
 import type { Variant } from "@/domain/types"
-import { spawnFor, insideApartment } from "./colliders"
+import { spawnFor, insideApartment, leafDir } from "./colliders"
+import { physicsBus } from "./bus"
 import { walkInput } from "@/engine/runtime"
 import { createDemoProject } from "@/data"
-import { pickDoorId, toggleDoor } from "@/engine/doors"
+import { getDoorAngle, pickDoorId, toggleDoor } from "@/engine/doors"
 
 export const EYE_HEIGHT = 1.65
 const RADIUS = 0.25, HALF = 0.6 // капсула 1.7 м, центр 0.85
 const JUMP_V = 4.0, G = 9.81
+/** Дальность, с которой клавиша E берёт дверь в прицеле, м. */
+const DOOR_REACH = 1.6
 
 /** Точка появления по умолчанию — у входной двери варианта (x, y плана, yaw камеры). Принимает вариант или его id (демо A/B). */
 export function getSpawn(variant: Pick<Variant, "plan"> | string) {
@@ -36,6 +39,7 @@ export function WalkController({ enabled, variant, spawn, onExit, touchControls 
   useEffect(() => void (exitRef.current = onExit), [onExit])
   const st = useRef({ yaw: sp.yaw ?? Math.PI, pitch: 0, vy: 0, grounded: false, keys: new Set<string>(), jump: false, wasLocked: false })
   // Контроллер создаётся и освобождается в одном эффекте: при StrictMode/повторном монтировании useMemo отдавал уже освобождённый объект.
+  const prevDoor = useRef(new Map<string, number>())
   const ctrlRef = useRef<ReturnType<typeof world.createCharacterController> | null>(null)
   useEffect(() => {
     const make = () => {
@@ -72,7 +76,7 @@ export function WalkController({ enabled, variant, spawn, onExit, touchControls 
     const kd = (e: KeyboardEvent) => {
       st.current.keys.add(e.code)
       if (e.code === "Space") { st.current.jump = true; e.preventDefault() }
-      if (e.code === "KeyE") useDoorInFront()
+      if (e.code === "KeyE") toggleDoorInFront()
       if (e.code === "Escape") exitRef.current?.()
     }
     const ku = (e: KeyboardEvent) => st.current.keys.delete(e.code)
@@ -81,7 +85,7 @@ export function WalkController({ enabled, variant, spawn, onExit, touchControls 
       if (document.pointerLockElement === el) st.current.wasLocked = true
       else if (st.current.wasLocked) exitRef.current?.()
     }
-    const click = () => { if (document.pointerLockElement === el) useDoorInFront() }
+    const click = () => { if (document.pointerLockElement === el) toggleDoorInFront() }
     let last: { id: number; x: number; y: number } | null = null
     const pd = (e: PointerEvent) => { if (e.pointerType !== "mouse") last = { id: e.pointerId, x: e.clientX, y: e.clientY } }
     const pm = (e: PointerEvent) => {
@@ -90,8 +94,8 @@ export function WalkController({ enabled, variant, spawn, onExit, touchControls 
       last = { id: e.pointerId, x: e.clientX, y: e.clientY }
     }
     const pu = () => (last = null)
-    const ray = new THREE.Raycaster(undefined, undefined, 0, 2.2)
-    function useDoorInFront() {
+    const ray = new THREE.Raycaster(undefined, undefined, 0, DOOR_REACH)
+    function toggleDoorInFront() {
       ray.setFromCamera(new THREE.Vector2(0, 0), cam)
       for (const h of ray.intersectObjects(scene.children, true)) {
         const id = pickDoorId(h.object)
@@ -145,6 +149,22 @@ export function WalkController({ enabled, variant, spawn, onExit, touchControls 
     s.jump = false
     s.vy -= G * dt
     const want = { x: mx * speed * dt, y: s.vy * dt, z: mz * speed * dt }
+    // Качающаяся створка не проходит сквозь игрока, а мягко отодвигает его (иначе капсула застревает в закрывшейся двери).
+    const pos = b.translation()
+    for (const { spec: dd } of physicsBus.doors.values()) {
+      const a = getDoorAngle(dd.id) ?? dd.initialAngle
+      const moved = prevDoor.current.get(dd.id) !== a
+      prevDoor.current.set(dd.id, a)
+      if (!moved) continue
+      const [lx, ly] = leafDir(dd, a)
+      const rx = pos.x - dd.hinge[0], ry = pos.z - dd.hinge[1]
+      const u = Math.max(0, Math.min(dd.width, rx * lx + ry * ly))
+      const vx = rx - lx * u, vy = ry - ly * u, dist = Math.hypot(vx, vy), need = RADIUS + 0.05 - dist
+      if (need <= 0) continue
+      const nx = dist > 1e-4 ? vx / dist : dd.swingNormal[0], ny = dist > 1e-4 ? vy / dist : dd.swingNormal[1]
+      want.x += nx * need
+      want.z += ny * need
+    }
     const ctrl = ctrlRef.current
     if (!ctrl) return
     ctrl.computeColliderMovement(col, want, rapier.QueryFilterFlags.EXCLUDE_SENSORS)

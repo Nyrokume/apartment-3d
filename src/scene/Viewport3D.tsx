@@ -8,7 +8,7 @@ import { buildPlanGroups, disposeGroup } from "@/engine/plan.js"
 import { buildItem, CATALOG, disposeItem } from "@/engine/furniture.js"
 import { toLegacyItem, toLegacyPlan, type LegacyPlan } from "@/engine/adapter"
 import { engine } from "@/engine/runtime"
-import { pickDoorId, resetDoors, toggleDoor } from "@/engine/doors"
+import { pickDoorId, setDoorScope, toggleDoor } from "@/engine/doors"
 import { planBounds } from "@/domain/geometry"
 import type { Item, Variant } from "@/domain/types"
 import { selectActiveVariant, selectLighting, selectLightsOff, selectStyle, useProject, useUi } from "@/store"
@@ -60,6 +60,12 @@ function PlanLayer({ lp }: { lp: LegacyPlan }) {
 }
 
 /** Предметы: процедурная мебель прототипа, кэш по ссылке на предмет (immer сохраняет ссылки неизменённых). */
+/** Курсор над холстом (указатель над дверью). */
+function setCursor(el: EventTarget | null, cursor: string) {
+  const s = (el as HTMLElement | null)?.style
+  if (s && s.cursor !== cursor) s.cursor = cursor
+}
+
 function ItemsLayer({ items, ceiling }: { items: Record<string, Item>; ceiling: number }) {
   const root = useMemo(() => new THREE.Group(), [])
   const cache = useRef(new Map<string, { item: Item; obj: THREE.Group }>())
@@ -252,7 +258,7 @@ function Scene() {
   const exitWalk = useMemo(() => () => setMode(useUi.getState().prevMode), [setMode])
 
   useEffect(() => {
-    resetDoors()
+    setDoorScope(variantId)
     invalidate()
   }, [variantId, invalidate])
 
@@ -278,7 +284,7 @@ function Scene() {
       gl.render(scene, camera)
       return gl.domElement.toDataURL("image/png")
     }
-    engine.three = { scene, gl, camera, invalidate }
+    engine.three = { scene, gl, camera, invalidate, controls: () => controls.current }
     return () => {
       engine.capture = null
       engine.three = null
@@ -319,6 +325,11 @@ function Scene() {
       beginGesture(`move:${it.id}`)
     }
   }
+  const onMove = (e: ThreeEvent<PointerEvent>) => {
+    if (mode === "walk" || measuring || dragId) return
+    setCursor(e.nativeEvent.target, pickDoorId(e.intersections[0]?.object ?? e.object) ? "pointer" : "")
+  }
+  const onOut = (e: ThreeEvent<PointerEvent>) => setCursor(e.nativeEvent.target, "")
   const onClick = (e: ThreeEvent<MouseEvent>) => {
     if (mode === "walk") return
     e.stopPropagation()
@@ -351,7 +362,7 @@ function Scene() {
   return (
     <>
       <Lighting center={center} />
-      <group onPointerDown={onDown} onClick={onClick} onPointerMissed={() => mode !== "walk" && !measuring && select(null)}>
+      <group onPointerDown={onDown} onPointerMove={onMove} onPointerOut={onOut} onClick={onClick} onPointerMissed={() => mode !== "walk" && !measuring && select(null)}>
         <PlanLayer lp={lp} />
         <ItemsLayer items={variant.items} ceiling={variant.plan.ceilingHeight} />
       </group>
