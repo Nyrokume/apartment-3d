@@ -90,7 +90,7 @@ export function buildPlanGroups(ctx) {
         const cage = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(e.w, e.h, e.d)), new THREE.LineBasicMaterial({ color: '#2a2a2c' }));
         const unit = new THREE.Mesh(new THREE.BoxGeometry(e.w - 0.1, e.h - 0.12, e.d - 0.15), mat('white'));
         const shelf = new THREE.Mesh(new THREE.BoxGeometry(e.w, 0.03, e.d), mat('graphite'));
-        shelf.position.y = -e.h / 2; unit.position.y = -0.03; unit.castShadow = true; grp.add(cage, unit, shelf);
+        cage.raycast = () => {}; shelf.position.y = -e.h / 2; unit.position.y = -0.03; unit.castShadow = true; grp.add(cage, unit, shelf);
         for (let i = 1; i < 8; i++) { const bar = new THREE.Mesh(new THREE.BoxGeometry(0.012, e.h, 0.012), mat('graphite')); bar.position.set(-e.w / 2 + (e.w / 8) * i, 0, e.d / 2); grp.add(bar); }
         grp.position.set(e.x, e.elev + e.h / 2, e.y); grp.visible = e.elev < H; G.extras.add(grp);
       }
@@ -239,15 +239,19 @@ export function buildPlanGroups(ctx) {
       leaf.userData.doorLeaf = { id: o.id, dir, swing, hx, hz: hz * 0.6, angle: a, openAngle: (o.open ?? 90) * DEG };
       g.add(leaf);
       // невидимая зона клика на весь проём: открытая створка сверху — тонкая кромка, в неё не попасть
-      const hit = new THREE.Mesh(new THREE.BoxGeometry(W + 0.08, head, t + 0.1), new THREE.MeshBasicMaterial());
-      hit.visible = false; hit.position.set(0, head / 2, 0); hit.userData = ud; g.add(hit);
+      // У двустворчатой пары (leftN/rightN) зона клика не заходит на соседний проём и тонкая: у соседних зон толщиной t + 0.1
+      // общая граница с запасом 0.04 давала ничью по расстоянию, а косой луч сначала пересекал зону соседа и выбирал не ту створку.
+      const paired = leftN || rightN;
+      const hx0 = (rightN ? 0 : 0.04) - (leftN ? 0 : 0.04);
+      const hit = new THREE.Mesh(new THREE.BoxGeometry(W + (leftN ? 0 : 0.04) + (rightN ? 0 : 0.04), head, paired ? 0.04 : t + 0.1), new THREE.MeshBasicMaterial());
+      hit.visible = false; hit.position.set(hx0 / 2, head / 2, 0); hit.userData = ud; g.add(hit);
       const arcA = (o.open ?? 90) * DEG;
       const pts = [];
       for (let i = 0; i <= 32; i++) { const th = (arcA * i) / 32; pts.push(new THREE.Vector3(hx + dir * Math.cos(th) * W, 0.008, hz + swing * Math.sin(th) * W)); }
       const arc = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({ color: '#5f584f', dashSize: 0.06, gapSize: 0.035 }));
-      arc.computeLineDistances(); g.add(arc);
+      arc.computeLineDistances(); arc.raycast = () => {}; g.add(arc); // линии не должны перехватывать клик (порог линий у Raycaster = 1 м)
       const open = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(hx, 0.008, hz), new THREE.Vector3(hx + dir * Math.cos(arcA) * W, 0.008, hz + swing * Math.sin(arcA) * W)]), new THREE.LineBasicMaterial({ color: '#5f584f' }));
-      g.add(open);
+      open.raycast = () => {}; g.add(open);
     }
     g.traverse((c) => { if (c.userData.wallIdx == null) c.userData.wallIdx = parent.userData.wallIdx; });
     parent.add(g);
