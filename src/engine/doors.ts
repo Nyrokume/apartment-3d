@@ -17,6 +17,59 @@ let doorsRev = 0
 /** Полное качание на 90° занимает столько секунд (короткий ход — пропорционально меньше). */
 const SWING_SECONDS = 0.55
 
+export interface DoorHit { object: THREE.Object3D; distance: number }
+
+function doorInfoOf(o: THREE.Object3D | null): { id: string; wallId?: string } | null {
+  for (let n = o; n; n = n.parent) {
+    const d = n.userData?.door as { id?: string; wallId?: string } | undefined
+    if (d?.id) return { id: d.id, wallId: d.wallId }
+    const l = n.userData?.doorLeaf as { id?: string } | undefined
+    if (l?.id) return { id: l.id }
+  }
+  return null
+}
+function isItem(o: THREE.Object3D | null): boolean {
+  for (let n = o; n; n = n.parent) if (n.userData?.itemId) return true
+  return false
+}
+function wallIdxOf(o: THREE.Object3D | null): number | undefined {
+  for (let n = o; n; n = n.parent) if (n.userData?.wallIdx != null) return n.userData.wallIdx as number
+  return undefined
+}
+
+/**
+ * Какая дверь под курсором по списку пересечений луча (по возрастанию расстояния).
+ * Сверху стена срезана, и луч сначала попадает в верх стены или перемычку над проёмом, а створка/зона клика — чуть дальше.
+ * Такую дверь берём, если она не дальше PICK_SLACK за первым попаданием и всё, что стоит перед ней, — стена того же проёма
+ * (или части других дверей). Сквозь чужую стену или мебель дверь не выбирается.
+ */
+export const PICK_SLACK = 0.6 // максимальная толщина стены 0.3 м + 0.3 м
+const SAME_WALL_REACH = 2.5
+export function pickDoorFromHits(hits: readonly DoorHit[], wallIds: readonly string[]): string | null {
+  const vis = hits.filter((h) => h.object.visible || doorInfoOf(h.object))
+  if (!vis.length) return null
+  const first = vis[0]
+  const direct = doorInfoOf(first.object)
+  if (direct) return direct.id
+  const di = vis.findIndex((h) => doorInfoOf(h.object))
+  if (di < 0) return null
+  const door = doorInfoOf(vis[di].object)!
+  const wi = door.wallId ? wallIds.indexOf(door.wallId) : -1
+  if (wi < 0) return null
+  const gap = vis[di].distance - first.distance
+  let sameWall = true
+  for (let i = 0; i < di; i++) {
+    const o = vis[i].object
+    if (doorInfoOf(o)) continue
+    if (isItem(o)) return null // мебель перед дверью: клик по мебели
+    if (wallIdxOf(o) !== wi) sameWall = false
+  }
+  // рядом за первым попаданием (≤ 0.6 м) — берём дверь, даже если перед ней верх соседней стены;
+  // дальше — только если всё перед дверью её собственная стена/перемычка (и не дальше SAME_WALL_REACH)
+  if (gap <= PICK_SLACK) return door.id
+  return sameWall && gap <= SAME_WALL_REACH ? door.id : null
+}
+
 /** Переключить набор состояний на другой вариант (углы дверей каждого варианта сохраняются). */
 export function setDoorScope(id: string) {
   if (id === scopeId) return

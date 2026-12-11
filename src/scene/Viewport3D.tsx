@@ -8,7 +8,7 @@ import { buildPlanGroups, disposeGroup } from "@/engine/plan.js"
 import { buildItem, CATALOG, disposeItem } from "@/engine/furniture.js"
 import { toLegacyItem, toLegacyPlan, type LegacyPlan } from "@/engine/adapter"
 import { engine } from "@/engine/runtime"
-import { pickDoorId, setDoorScope, toggleDoor } from "@/engine/doors"
+import { pickDoorFromHits, setDoorScope, toggleDoor } from "@/engine/doors"
 import { planBounds } from "@/domain/geometry"
 import type { Item, Variant } from "@/domain/types"
 import { selectActiveVariant, selectLighting, selectLightsOff, selectStyle, useProject, useUi } from "@/store"
@@ -326,9 +326,10 @@ function Scene() {
       beginGesture(`move:${it.id}`)
     }
   }
+  const wallIds = useMemo(() => Object.keys(variant.plan.walls), [variant.plan])
   const onMove = (e: ThreeEvent<PointerEvent>) => {
     if (mode === "walk" || measuring || dragId) return
-    setCursor(e.nativeEvent.target, pickDoorId(e.intersections[0]?.object ?? e.object) ? "pointer" : "")
+    setCursor(e.nativeEvent.target, pickDoorFromHits(e.intersections, wallIds) ? "pointer" : "")
   }
   const onOut = (e: ThreeEvent<PointerEvent>) => setCursor(e.nativeEvent.target, "")
   const onClick = (e: ThreeEvent<MouseEvent>) => {
@@ -341,7 +342,7 @@ function Scene() {
       if (hit) addMeasurePoint([snap(hit.x), snap(hit.z)])
       return
     }
-    const doorId = pickDoorId(e.object)
+    const doorId = pickDoorFromHits(e.intersections, wallIds)
     if (doorId) {
       toggleDoor(doorId, scene)
       return
