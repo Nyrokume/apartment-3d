@@ -1522,5 +1522,250 @@
    "kind": "procedural",
    "builder": "art"
   }
+ },
+ "ws_desk": {
+  "id": "ws_desk",
+  "name": "Рабочий стол 140×70",
+  "category": "workspace",
+  "tags": [
+   "workspace",
+   "рабочее место"
+  ],
+  "size": {
+   "w": 1.4,
+   "d": 0.7,
+   "h": 0.75
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Столешница",
+    "default": "fm:oak_light"
+   },
+   "accent": {
+    "label": "Опоры",
+    "default": "fm:oak"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "ws_desk"
+  }
+ },
+ "ws_chair": {
+  "id": "ws_chair",
+  "name": "Эргономичное кресло",
+  "category": "workspace",
+  "tags": [
+   "workspace",
+   "рабочее место"
+  ],
+  "size": {
+   "w": 0.64,
+   "d": 0.64,
+   "h": 1.22
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Обивка/сетка",
+    "default": "fm:fabric_graphite"
+   },
+   "accent": {
+    "label": "Каркас",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "ws_chair"
+  }
+ },
+ "ws_monitor": {
+  "id": "ws_monitor",
+  "name": "Монитор (27″ / 34″ ultrawide)",
+  "category": "workspace",
+  "tags": [
+   "workspace",
+   "рабочее место"
+  ],
+  "size": {
+   "w": 0.85,
+   "d": 0.22,
+   "h": 0.5
+  },
+  "elevation": 0.75,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Корпус",
+    "default": "fm:black"
+   },
+   "accent": {
+    "label": "Подставка",
+    "default": "fm:graphite"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "ws_monitor"
+  }
+ },
+ "ws_pc": {
+  "id": "ws_pc",
+  "name": "Системный блок",
+  "category": "workspace",
+  "tags": [
+   "workspace",
+   "рабочее место"
+  ],
+  "size": {
+   "w": 0.21,
+   "d": 0.45,
+   "h": 0.46
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Корпус",
+    "default": "fm:graphite"
+   },
+   "accent": {
+    "label": "Панель",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "ws_pc"
+  }
+ },
+ "ws_lamp": {
+  "id": "ws_lamp",
+  "name": "Настольная лампа",
+  "category": "workspace",
+  "tags": [
+   "workspace",
+   "рабочее место"
+  ],
+  "size": {
+   "w": 0.2,
+   "d": 0.2,
+   "h": 0.48
+  },
+  "elevation": 0.75,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Металл",
+    "default": "fm:brass"
+   },
+   "accent": {
+    "label": "Основание",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "ws_lamp"
+  }
+ },
+ "ws_shelf": {
+  "id": "ws_shelf",
+  "name": "Полка над столом",
+  "category": "workspace",
+  "tags": [
+   "workspace",
+   "рабочее место"
+  ],
+  "size": {
+   "w": 0.9,
+   "d": 0.24,
+   "h": 0.36
+  },
+  "elevation": 1.3,
+  "placement": "wall",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Полки",
+    "default": "fm:oak_light"
+   },
+   "accent": {
+    "label": "Держатели",
+    "default": "fm:black"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "ws_shelf"
+  }
+ },
+ "ws_keyboard": {
+  "id": "ws_keyboard",
+  "name": "Клавиатура и мышь",
+  "category": "workspace",
+  "tags": [
+   "workspace",
+   "рабочее место"
+  ],
+  "size": {
+   "w": 0.62,
+   "d": 0.26,
+   "h": 0.03
+  },
+  "elevation": 0.75,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Клавиатура",
+    "default": "fm:graphite"
+   },
+   "accent": {
+    "label": "Коврик",
+    "default": "fm:fabric_graphite"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "ws_keyboard"
+  }
  }
 }

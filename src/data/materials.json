@@ -147,6 +147,27 @@
   "color": "#5d7a4a",
   "roughness": 0.85
  },
+ "fm:gloss_white": {
+  "id": "fm:gloss_white",
+  "name": "Белый глянец",
+  "kind": "paint",
+  "color": "#f4f5f6",
+  "roughness": 0.12
+ },
+ "fm:black_metal": {
+  "id": "fm:black_metal",
+  "name": "Чёрный металл",
+  "kind": "paint",
+  "color": "#18191b",
+  "roughness": 0.35
+ },
+ "fm:glass_smoked": {
+  "id": "fm:glass_smoked",
+  "name": "Стекло тонированное",
+  "kind": "paint",
+  "color": "#2a2e33",
+  "roughness": 0.05
+ },
  "fl:oak_light": {
   "kind": "procedural",
   "pattern": "planks",
@@ -243,6 +264,13 @@
   "roughness": 0.92,
   "id": "wl:paint_white",
   "name": "Белая краска"
+ },
+ "wl:gloss_white": {
+  "id": "wl:gloss_white",
+  "name": "Белый глянец",
+  "kind": "paint",
+  "color": "#f5f6f7",
+  "roughness": 0.22
  },
  "wl:paint_warm": {
   "kind": "paint",

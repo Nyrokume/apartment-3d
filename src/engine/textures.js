@@ -204,6 +204,7 @@ export function surfaceMaterial(spec) {
     t.repeat.set(1 / (sz[0] * sc), 1 / (sz[1] * sc)); t.rotation = rot;
     m.map = t;
   }
+  m.userData.spec = { pattern: p, color: spec.color };
   surfCache.set(key, m); return m;
 }
 const paintCache = new Map();
@@ -239,6 +240,9 @@ export const PALETTE = {
   marble: { name: 'Камень светлый', color: '#e8e4dd', rough: 0.3 },
   concrete: { name: 'Бетон', color: '#a8a49e', rough: 0.9, tex: 'microcement' },
   green: { name: 'Зелень', color: '#5d7a4a', rough: 0.85 },
+  gloss_white: { name: 'Белый глянец', color: '#f4f5f6', rough: 0.12 },
+  black_metal: { name: 'Чёрный металл', color: '#18191b', rough: 0.35, metal: 0.85 },
+  glass_smoked: { name: 'Стекло тонированное', color: '#2a2e33', rough: 0.05, metal: 0.5 },
 };
 
 const matCache = new Map();
@@ -247,6 +251,7 @@ export function mat(key) {
   const d = PALETTE[key] || PALETTE.white;
   const m = new THREE.MeshStandardMaterial({ color: d.tex ? 0xffffff : d.color, roughness: d.rough, metalness: d.metal || 0 });
   if (d.tex) m.map = makeTexture(d.tex, d.color);
+  m.userData.paletteKey = PALETTE[key] ? key : 'white';
   matCache.set(key, m); return m;
 }
 const special = {};
