@@ -14,6 +14,7 @@ import type { Item, Variant } from "@/domain/types"
 import { selectActiveVariant, selectLighting, selectLightsOff, selectStyle, useProject, useUi } from "@/store"
 import { useIsMobile } from "@/hooks/useMedia"
 import { StyleLightingBridge } from "./StyleLightingBridge"
+import { QualityBase } from "./QualityBase"
 import { DoorAnimator } from "./DoorAnimator"
 
 // Rapier (~2 МБ wasm), N8AO и композер грузятся отдельными чанками только когда нужны.
@@ -382,9 +383,13 @@ function Scene() {
       <MeasureLayer />
       <AnchorTracker item={mode === "walk" ? null : selectedItem} />
       <DoorAnimator />
-      <Suspense fallback={null}>
-        <Pipeline quality={renderQuality} bloom={bloomPref ?? !(mobile || coarse)} />
-      </Suspense>
+      {renderQuality === "low" ? (
+        <QualityBase quality="low" />
+      ) : (
+        <Suspense fallback={<QualityBase quality={renderQuality} />}>
+          <Pipeline quality={renderQuality} bloom={bloomPref ?? !(mobile || coarse)} />
+        </Suspense>
+      )}
       {mode === "walk" ? (
         <Suspense fallback={null}>
           <Walk variant={variant} onExit={exitWalk} />

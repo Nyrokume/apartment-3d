@@ -2,6 +2,7 @@
 // для режима прогулки. Состояние не сохраняется в проект.
 import type * as THREE from "three"
 import { registerEnforcer } from "./sceneState"
+import { sceneSignature } from "./sceneRev"
 
 /** angle — текущий угол, target — куда идём, from/t — прогресс текущего качания (0…1). */
 interface DoorState { angle: number; target: number; open: number; from: number; t: number }
@@ -11,6 +12,8 @@ let scopeId = ""
 let doors = new Map<string, DoorState>()
 const listeners = new Set<() => void>()
 export const doorRuntime = { walk: false }
+/** Версия состояния углов: энфорсер дверей обновляет створки только при её изменении. */
+let doorsRev = 0
 /** Полное качание на 90° занимает столько секунд (короткий ход — пропорционально меньше). */
 const SWING_SECONDS = 0.55
 
@@ -20,6 +23,7 @@ export function setDoorScope(id: string) {
   scopes.set(scopeId, doors)
   scopeId = id
   doors = scopes.get(id) ?? new Map()
+  doorsRev++
   listeners.forEach((l) => l())
 }
 
@@ -56,6 +60,7 @@ function aim(s: DoorState, target: number) {
 export function toggleDoor(id: string, scene?: THREE.Object3D): boolean {
   const s = stateOf(id, scene)
   aim(s, s.target > 0.01 ? 0 : s.open)
+  doorsRev++
   listeners.forEach((l) => l())
   return s.target > 0
 }
@@ -69,6 +74,7 @@ export function setAllDoors(open: boolean, scene: THREE.Object3D) {
     const t = open ? s.open : 0
     if (s.target !== t) aim(s, t)
   })
+  doorsRev++
   listeners.forEach((l) => l())
 }
 
@@ -76,7 +82,9 @@ export function getDoorAngle(id: string): number | undefined {
   return doors.get(id)?.angle
 }
 export function setDoorAngle(id: string, angle: number, open = Math.PI / 2) {
-  const s = doors.get(id) ?? { angle, target: angle, open, from: angle, t: 1 }
+  const prev = doors.get(id)
+  const s = prev ?? { angle, target: angle, open, from: angle, t: 1 }
+  if (!prev || Math.abs(prev.angle - angle) > 1e-4) doorsRev++
   s.angle = angle
   s.target = angle
   s.from = angle
@@ -91,6 +99,7 @@ export function onDoorsChange(fn: () => void) {
   return () => void listeners.delete(fn)
 }
 export function resetDoors() {
+  doorsRev++
   doors.clear()
 }
 
@@ -103,6 +112,7 @@ export function tickDoors(dt: number): boolean {
     s.t = Math.min(1, s.t + dt / (SWING_SECONDS * Math.max(0.3, span)))
     const k = s.t < 0.5 ? 4 * s.t ** 3 : 1 - (-2 * s.t + 2) ** 3 / 2 // easeInOutCubic: разгон и мягкое торможение
     s.angle = s.t >= 1 ? s.target : s.from + (s.target - s.from) * k
+    doorsRev++
     if (s.t < 1) moving = true
   }
   return moving
@@ -115,15 +125,31 @@ function findLeaf(scene: THREE.Object3D, id: string) {
 }
 
 /** Применяет углы к створкам из plan.js (они пересобираются свободно). */
+interface LeafData { id: string; dir: number; swing: number; hx: number; hz: number; angle: number; physics?: boolean }
+let leafSig = ""
+let leaves: { o: THREE.Object3D; l: LeafData }[] = []
+let doorsKey = ""
 registerEnforcer("doors", (scene) => {
-  scene.traverse((o) => {
-    const l = o.userData.doorLeaf as { id: string; dir: number; swing: number; hx: number; hz: number; angle: number; physics?: boolean } | undefined
-    if (!l || l.physics) return
+  const sig = sceneSignature(scene)
+  if (sig !== leafSig) {
+    // створки ищем обходом только при изменении структуры сцены
+    leafSig = sig
+    leaves = []
+    scene.traverse((o) => {
+      const l = o.userData.doorLeaf as LeafData | undefined
+      if (l && !l.physics) leaves.push({ o, l })
+    })
+    doorsKey = ""
+  }
+  const key = String(doorsRev)
+  if (key === doorsKey) return
+  doorsKey = key
+  for (const { o, l } of leaves) {
     const s = doors.get(l.id)
-    if (!s) return
+    if (!s) continue
     const a = s.angle, dx = l.dir * Math.cos(a), dz = l.swing * Math.sin(a)
     o.position.x = l.hx + dx * 0.01
     o.rotation.y = Math.atan2(-dz, dx)
     o.updateMatrix()
-  })
+  }
 })

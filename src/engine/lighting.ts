@@ -6,6 +6,7 @@ import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUnifo
 import type { LightingMode } from '@/domain/lightingMode'
 import { getFixtures, type LightFixture } from '@/domain/lighting'
 import { STYLE_PRESETS, kelvinToHex } from '@/domain/styles'
+import { sceneSignature } from './sceneRev'
 import { engineState, installSceneHook, registerEnforcer, type EngineRuntime } from './sceneState'
 
 export { getFixtures, LIGHT_GROUP_LABEL, fixtureIdsInGroup, FIXTURE_KINDS, MAX_SHADOW_LIGHTS } from '@/domain/lighting'
@@ -125,6 +126,9 @@ function lightColor(f: LightFixture | undefined, kind: string | undefined) {
   return kelvinToHex(kind === 'led' ? p.light.ledKelvin : p.light.kelvin)
 }
 
+let lightKey = ''
+let offRef: ReadonlySet<string> | null = null
+let offStr = ''
 registerEnforcer('lighting', (scene, gl) => {
   const mode = engineState.mode
   const k = FACTOR[mode]
@@ -141,6 +145,14 @@ registerEnforcer('lighting', (scene, gl) => {
   scene.background = bgColor.set(BG[mode])
   scene.environmentIntensity = mode === 'day' ? 0.35 : mode === 'evening' ? 0.05 : 0.012
   gl.toneMappingExposure = (mode === 'day' ? 0.92 : mode === "evening" ? 1.0 : 0.95) * engineState.exposure
+  if (engineState.off !== offRef) {
+    offRef = engineState.off
+    offStr = [...engineState.off].sort().join(',')
+  }
+  // обход сцены — только если изменилась структура или параметры освещения (дёшевые скаляры выше выставляются каждый кадр)
+  const key = [sceneSignature(scene), mode, engineState.style, engineState.variantId, engineState.quality, engineState.mobile, engineState.exposure, offStr].join('|')
+  if (key === lightKey) return
+  lightKey = key
   const allowed = allowedLights(engineState.variantId)
   const lowCap = engineState.mobile || engineState.quality === 'low'
   scene.traverse((o) => {

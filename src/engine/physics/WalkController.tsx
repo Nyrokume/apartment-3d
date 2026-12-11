@@ -20,7 +20,7 @@ const JUMP_V = 4.0, G = 9.81
 const DOOR_REACH = 1.6
 
 /** Точка появления по умолчанию — у входной двери варианта (x, y плана, yaw камеры). Принимает вариант или его id (демо A/B). */
-export function getSpawn(variant: Pick<Variant, "plan"> | string) {
+export function getSpawn(variant: (Pick<Variant, "plan"> & { items?: Variant["items"] }) | string) {
   if (typeof variant === "string") {
     const v = createDemoProject().variants[variant]
     return v ? spawnFor(v) : { x: 0, y: 0, yaw: Math.PI }
@@ -29,6 +29,12 @@ export function getSpawn(variant: Pick<Variant, "plan"> | string) {
 }
 
 const coarse = typeof matchMedia !== "undefined" && matchMedia("(pointer: coarse)").matches
+
+/** Мутации камеры/рендерера вынесены из компонента: это внешняя система (three), а не состояние React. */
+function setFov(cam: THREE.PerspectiveCamera, fov: number) {
+  cam.fov = fov
+  cam.updateProjectionMatrix()
+}
 
 export function WalkController({ enabled, variant, spawn, onExit, touchControls = coarse }: { enabled: boolean; variant: Pick<Variant, "plan" | "items">; spawn?: { x: number; y: number; yaw?: number }; onExit?: () => void; touchControls?: boolean }) {
   const { camera, gl, scene } = useThree()
@@ -64,8 +70,7 @@ export function WalkController({ enabled, variant, spawn, onExit, touchControls 
     if (!enabled) return
     const cam = camera as THREE.PerspectiveCamera
     const saved = { pos: cam.position.clone(), quat: cam.quaternion.clone(), fov: cam.fov }
-    cam.fov = 70
-    cam.updateProjectionMatrix()
+    setFov(cam, 70)
     st.current.yaw = sp.yaw ?? Math.PI
     st.current.pitch = 0
     const el = gl.domElement

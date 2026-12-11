@@ -52,9 +52,10 @@ export function PhotoDialog() {
     setProgress(0)
     try {
       const { renderPhoto } = await import("@/engine/photo/renderPhoto")
-      const blob = await renderPhoto(t, { width: p.w, height: p.h, samples: 64, onProgress: setProgress, signal: ctrl.signal })
-      download(blob, `квартира-${variantName || "вариант"}-${p.w}x${p.h}.png`)
-      toast.success("Фото скачано")
+      const res = await renderPhoto(t, { width: p.w, height: p.h, samples: 64, onProgress: setProgress, signal: ctrl.signal })
+      download(res.blob, `квартира-${variantName || "вариант"}-${p.w}x${p.h}.png`)
+      if (res.pathTraced) toast.success("Фото скачано")
+      else toast.warning("Фото скачано без трассировки лучей", { description: "Получился обычный кадр — качество ниже. " + (res.reason ?? "") })
       setOpen(false)
     } catch (e) {
       if ((e as Error).name === "AbortError") toast("Рендер отменён")

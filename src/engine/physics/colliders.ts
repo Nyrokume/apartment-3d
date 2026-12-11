@@ -125,21 +125,106 @@ export function insideApartment(v: Pick<Variant, "plan">, x: number, y: number) 
   return Object.values(v.plan.rooms).some((r) => pip(x, y, r.polygon as never))
 }
 
-/** Точка появления: в 0.7 м от входной двери внутрь, лицом вглубь квартиры. yaw — поворот камеры вокруг Y. */
-export function spawnFor(v: Pick<Variant, "plan">): { x: number; y: number; yaw: number } {
+/** Луч в плане (x, y) против повёрнутого прямоугольника коробки; расстояние до входа или Infinity. */
+function rayBox(ox: number, oy: number, dx: number, dy: number, b: BoxCollider): number {
+  const c = Math.cos(b.rotY), sn = Math.sin(b.rotY)
+  // локальная система коробки (three X → план x, Z → план y)
+  const rx = ox - b.pos[0], ry = oy - b.pos[2]
+  const lx = rx * c - ry * sn, ly = rx * sn + ry * c
+  const ldx = dx * c - dy * sn, ldy = dx * sn + dy * c
+  let t0 = 0, t1 = Infinity
+  for (const [p, d, h] of [[lx, ldx, b.half[0]], [ly, ldy, b.half[2]]] as const) {
+    if (Math.abs(d) < 1e-9) { if (Math.abs(p) > h) return Infinity; continue }
+    const a1 = (-h - p) / d, a2 = (h - p) / d
+    t0 = Math.max(t0, Math.min(a1, a2)); t1 = Math.min(t1, Math.max(a1, a2))
+  }
+  return t0 <= t1 ? t0 : Infinity
+}
+function distToBox(px: number, py: number, b: BoxCollider): number {
+  const c = Math.cos(b.rotY), sn = Math.sin(b.rotY)
+  const rx = px - b.pos[0], ry = py - b.pos[2]
+  const lx = rx * c - ry * sn, ly = rx * sn + ry * c
+  return Math.hypot(Math.max(Math.abs(lx) - b.half[0], 0), Math.max(Math.abs(ly) - b.half[2], 0))
+}
+
+/** Створки дверей в начальном положении как тонкие коробки (для расчёта обзора из точки появления). */
+function leafBoxes(model: PhysicsModel): BoxCollider[] {
+  return model.doors.map((d) => {
+    const [dx, dy] = leafDir(d, d.initialAngle)
+    return { id: "leaf:" + d.id, kind: "item" as const, pos: [d.hinge[0] + (dx * d.width) / 2, d.height / 2, d.hinge[1] + (dy * d.width) / 2] as [number, number, number], half: [d.width / 2, d.height / 2, 0.03] as [number, number, number], rotY: Math.atan2(-dy, dx) }
+  })
+}
+
+/**
+ * Точка появления: у входной двери внутри квартиры, лицом туда, откуда открывается длинный обзор без упора в дверь/стену
+ * в упор. Перебор позиций в прихожей (не ближе 0.45 м к препятствиям) и направлений; оценка — свободная длина веера лучей
+ * на высоте глаз минус удаление от входа. Запасной путь — 0.8 м внутрь от входа.
+ */
+export function spawnFor(v: Pick<Variant, "plan"> & { items?: Variant["items"] }): { x: number; y: number; yaw: number } {
   const p = v.plan
   const ent = Object.values(p.openings).find((o) => o.kind === "entrance")
   if (ent) {
     const w = p.walls[ent.wallId], A = p.corners[w.a], B = p.corners[w.b]
     const L = Math.hypot(B.x - A.x, B.y - A.y), ux = (B.x - A.x) / L, uy = (B.y - A.y) / L
     const s = ent.offset + ent.width / 2
+    const cx = A.x + ux * s, cy = A.y + uy * s
+    let basic: { x: number; y: number; yaw: number } | null = null
     for (const sg of [1, -1]) {
       const nx = -uy * sg, ny = ux * sg
-      const x = A.x + ux * s + nx * 0.8, y = A.y + uy * s + ny * 0.8
-      if (insideApartment(v, x, y)) return { x, y, yaw: Math.atan2(-nx, -ny) }
+      const x = cx + nx * 0.8, y = cy + ny * 0.8
+      if (insideApartment(v, x, y)) { basic = { x, y, yaw: Math.atan2(-nx, -ny) }; break }
+    }
+    if (basic) {
+      try {
+        const model = buildPhysicsModel({ plan: p, items: v.items ?? {} })
+        const eye = EYE_FOR_SPAWN
+        const leaves = leafBoxes(model)
+        const view = [...model.boxes, ...leaves].filter((b) => (b.kind === "wall" || b.kind === "window" || b.kind === "entrance" || b.kind === "item") && b.pos[1] + b.half[1] > eye)
+        const body = [...model.boxes, ...leaves].filter((b) => b.kind === "wall" || b.kind === "window" || b.kind === "entrance" || b.kind === "item")
+        const free = (ox: number, oy: number, dx: number, dy: number) => Math.min(7, ...view.map((b) => rayBox(ox, oy, dx, dy, b)))
+        const room = Object.values(p.rooms).find((r) => pip(basic.x, basic.y, r.polygon as never))
+        let best: { x: number; y: number; yaw: number; score: number } | null = null
+        if (room) {
+          const xs = room.polygon.map((q) => q[0]), ys = room.polygon.map((q) => q[1])
+          for (let x = Math.min(...xs); x <= Math.max(...xs); x += 0.15) for (let y = Math.min(...ys); y <= Math.max(...ys); y += 0.15) {
+            if (!pip(x, y, room.polygon as never)) continue
+            const dEnt = Math.hypot(x - cx, y - cy)
+            if (dEnt > 3.2 || body.some((b) => distToBox(x, y, b) < 0.45)) continue
+            // не стоим вплотную к проёму (дверь в упор — то, что нужно было убрать)
+            if (model.doors.some((d) => Math.hypot(x - (d.hinge[0] + (d.closedDir[0] * d.width) / 2), y - (d.hinge[1] + (d.closedDir[1] * d.width) / 2)) < 1.1)) continue
+            for (let k = 0; k < 24; k++) {
+              const yaw = (k / 24) * Math.PI * 2 - Math.PI
+              const dirs = [-20, -12, -6, 0, 6, 12, 20].map((a) => yaw + (a * Math.PI) / 180)
+              const ds = dirs.map((a) => free(x, y, -Math.sin(a), -Math.cos(a)))
+              const center = ds[3], mn = Math.min(...ds)
+              if (center < 3 || mn < 1.5) continue // в упор (дверь/стена/створка) в веере ±25° — не годится
+              const off = Math.abs(Math.atan2(Math.sin(yaw - basic.yaw), Math.cos(yaw - basic.yaw)))
+              if (off > (65 * Math.PI) / 180) continue // смотрим внутрь квартиры, а не вдоль/на входную стену
+              const score = ds.reduce((a, d) => a + d, 0) / ds.length + 0.6 * Math.min(mn, 3) - 0.7 * dEnt
+              if (!best || score > best.score) best = { x, y, yaw, score }
+            }
+          }
+        }
+        if (best) return { x: best.x, y: best.y, yaw: best.yaw }
+      } catch (e) {
+        void e
+        /* запасной вариант ниже */
+      }
+      return basic
     }
   }
   const r = Object.values(p.rooms)[0]
   const xs = r.polygon.map((q) => q[0]), ys = r.polygon.map((q) => q[1])
   return { x: (Math.min(...xs) + Math.max(...xs)) / 2, y: (Math.min(...ys) + Math.max(...ys)) / 2, yaw: Math.PI }
+}
+const EYE_FOR_SPAWN = 1.65
+
+/** Направление взгляда при yaw: (−sin yaw, −cos yaw) в плане (камера three смотрит в −Z). */
+/** Для тестов и отладки: свободная длина взгляда от точки появления (м) и зазор до ближайшего препятствия (м). */
+export function spawnReport(v: Pick<Variant, "plan"> & { items?: Variant["items"] }, s: { x: number; y: number; yaw: number }) {
+  const model = buildPhysicsModel({ plan: v.plan, items: v.items ?? {} })
+  const solid = [...model.boxes, ...leafBoxes(model)].filter((b) => b.kind === "wall" || b.kind === "window" || b.kind === "entrance" || b.kind === "item")
+  const view = solid.filter((b) => b.pos[1] + b.half[1] > EYE_FOR_SPAWN)
+  const sight = Math.min(30, ...view.map((b) => rayBox(s.x, s.y, -Math.sin(s.yaw), -Math.cos(s.yaw), b)))
+  return { sight, clearance: Math.min(...solid.map((b) => distToBox(s.x, s.y, b))) }
 }

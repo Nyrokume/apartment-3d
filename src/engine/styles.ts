@@ -5,6 +5,7 @@ import type { StyleId } from '@/domain/styleId'
 import { STYLE_PRESETS, type RoomRole, type StyleSurface } from '@/domain/styles'
 import { surfaceMaterial, paintMaterial, mat } from "@/engine/textures.js"
 import { surfaceSpec } from '@/engine/adapter'
+import { sceneSignature } from './sceneRev'
 import { engineState, installSceneHook, registerEnforcer, type EngineRuntime } from './sceneState'
 
 export type { EngineRuntime } from './sceneState'
@@ -100,8 +101,12 @@ function styleMesh(o: THREE.Mesh) {
   }
 }
 
+let styleKey = ''
 registerEnforcer('style', (scene) => {
   const st = engineState.style
+  const key = sceneSignature(scene) + '|' + st + '|' + engineState.styleVersion
+  if (key === styleKey) return
+  styleKey = key
   scene.traverse((o) => {
     const v = o.userData.styleVariant
     if (v) o.visible = v === st

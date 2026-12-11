@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 import a from "@/data/apartment-a.json"
 import b from "@/data/apartment-b.json"
 import type { Variant } from "@/domain/types"
-import { buildPhysicsModel, insideApartment, leafDir, spawnFor } from "./colliders"
+import { buildPhysicsModel, insideApartment, leafDir, spawnFor, spawnReport } from "./colliders"
 
 const variants = { A: a as unknown as Variant, B: b as unknown as Variant }
 
@@ -53,6 +53,14 @@ describe("физика: коллайдеры, двери, границы", () =>
           expect(-Math.sin(th)).toBeCloseTo(dir[1], 5)
         }
       }
+    })
+    it(id + ": спавн — свободный обзор вглубь квартиры, не в упор к двери или стене", () => {
+      const s = spawnFor(v)
+      const r = spawnReport(v, s)
+      expect(r.sight).toBeGreaterThanOrEqual(3)
+      expect(r.clearance).toBeGreaterThanOrEqual(0.4)
+      const ent = Object.values(v.plan.openings).find((o) => o.kind === "entrance")!
+      expect(ent).toBeTruthy()
     })
     it(id + ": точка появления у входа внутри квартиры, снаружи — вне", () => {
       const s = spawnFor(v)
