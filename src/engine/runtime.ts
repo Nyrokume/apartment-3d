@@ -10,6 +10,9 @@ export interface EngineThree {
 
 export const engine: { capture: (() => string) | null; three: EngineThree | null } = { capture: null, three: null }
 
+// Только в dev-сервере: доступ для e2e-скриптов (в сборку не попадает).
+if (import.meta.env.DEV) (globalThis as { __a3d?: typeof engine }).__a3d = engine
+
 /** Захват мыши для прогулки — вызывать из обработчика клика (браузер требует жест пользователя). */
 export function lockPointer() {
   const el = engine.three?.gl.domElement
