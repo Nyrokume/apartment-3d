@@ -1,6 +1,7 @@
 import { toast } from "sonner"
 import { interiorPoint, planBounds, roomArea } from "@/domain/geometry"
 import { SCHEMA_VERSION, type CatalogEntry, type Project } from "@/domain/types"
+import { normalizeProject } from "@/domain/normalizeProject"
 import { createDemoProject } from "@/data"
 import { engine } from "@/engine/runtime"
 import { selectActiveVariant, STORAGE_KEY, useProject } from "./index"
@@ -86,7 +87,7 @@ export function importJson() {
     try {
       const p = JSON.parse(await f.text()) as Project
       if (p?.schemaVersion !== SCHEMA_VERSION || !p.variants || !p.variantOrder?.length) throw new Error("schema")
-      useProject.getState().load(p)
+      useProject.getState().load(normalizeProject(p))
       useUi.getState().select(null)
       toast.success(`Открыт проект «${p.name}»`)
     } catch {

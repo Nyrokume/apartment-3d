@@ -10,7 +10,8 @@ import { toLegacyItem, toLegacyPlan, type LegacyPlan } from "@/engine/adapter"
 import { engine, walkInput } from "@/engine/runtime"
 import { planBounds } from "@/domain/geometry"
 import type { Item } from "@/domain/types"
-import { selectActiveVariant, useProject, useUi } from "@/store"
+import { selectActiveVariant, selectLighting, selectLightsOff, selectStyle, useProject, useUi } from "@/store"
+import { applyLightingBridged, applyStyleBridged, refreshFixtures } from "@/engine/styleBridge"
 
 const coarse = typeof matchMedia !== "undefined" && matchMedia("(pointer: coarse)").matches
 const ACCENT = "#ff5a1f"
@@ -444,6 +445,46 @@ function Scene() {
   )
 }
 
+/**
+ * Стиль и освещение из проекта → сцена. Модули 3D-Dev подключаются через мост (пока их нет — ничего не делает).
+ * TODO(интеграция): после слияния ветки 3D-Dev заменить мост прямыми импортами applyStyle / applyLighting.
+ */
+function StyleAndLightingSync() {
+  const { gl, scene, camera, invalidate } = useThree()
+  const style = useProject(selectStyle)
+  const lighting = useProject(selectLighting)
+  const lightsOff = useProject(selectLightsOff)
+  const variantId = useProject((s) => s.activeVariantId)
+  const variant = useProject(selectActiveVariant)
+  const runtime = useMemo(() => ({ scene, gl, camera, variantId }), [scene, gl, camera, variantId])
+  const offKey = lightsOff.join("\u0000")
+
+  useEffect(() => {
+    let alive = true
+    void applyStyleBridged(runtime, style).then((applied) => alive && applied && invalidate()).catch(() => {})
+    return () => {
+      alive = false
+    }
+    // variant: пересборка стен и мебели создаёт новые материалы — стиль накладываем заново
+  }, [runtime, style, variant, invalidate])
+
+  useEffect(() => {
+    let alive = true
+    const off = new Set(offKey ? offKey.split("\u0000") : [])
+    void applyLightingBridged(runtime, { mode: lighting, off }).then((applied) => alive && applied && invalidate()).catch(() => {})
+    return () => {
+      alive = false
+    }
+  }, [runtime, lighting, offKey, variant, invalidate])
+
+  // список светильников для панели «Свет» и для setLightGroup / setAllLights
+  useEffect(() => {
+    void refreshFixtures(variantId)
+  }, [variantId, variant.items])
+
+  return null
+}
+
 export function Viewport3D({ onReady }: { onReady?: () => void }) {
   const [dpr, setDpr] = useState(coarse ? 1.5 : 2)
   const mode = useUi((s) => s.mode)
@@ -460,6 +501,7 @@ export function Viewport3D({ onReady }: { onReady?: () => void }) {
     >
       <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(coarse ? 1.5 : 2)} />
       <Scene />
+      <StyleAndLightingSync />
     </Canvas>
   )
 }

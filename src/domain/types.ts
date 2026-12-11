@@ -3,6 +3,9 @@
 // в 3D x → X, y → Z, высота → Y. Поворот предмета 0° — лицом на юг (+y).
 // Все коллекции — Record<Id, T>: патчи истории адресуют сущности по id, а не по индексу.
 
+import type { StyleId } from './styleId'
+import type { LightingMode } from './lightingMode'
+
 export type Id = string
 export type Vec2 = readonly [x: number, y: number]
 
@@ -20,6 +23,10 @@ export interface Project {
   materials: Record<Id, Material>
   /** Метаданные загруженных файлов; сами байты — в IndexedDB (assets), не в JSON. */
   assets: Record<Id, AssetRef>
+  /** Стиль интерьера. Нет поля (старые сохранения) — «modern». */
+  style?: StyleId
+  /** Время суток. Нет поля — «day». */
+  lighting?: LightingMode
 }
 
 /** Вариант — полная альтернатива: своя геометрия, расстановка и отделка (прежние «A | B»). */
@@ -30,6 +37,8 @@ export interface Variant {
   items: Record<Id, Item>
   /** Начальная точка прогулки: x, y, угол взгляда. */
   walkStart?: { x: number; y: number; yaw: number }
+  /** Id выключенных светильников этого варианта. Пусто или нет поля — все включены. */
+  lightsOff?: Id[]
 }
 
 export interface Plan {

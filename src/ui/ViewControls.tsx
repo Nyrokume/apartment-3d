@@ -9,6 +9,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { walkInput } from "@/engine/runtime"
 import { selectActiveVariant, useProject, useUi } from "@/store"
+import { LightPanelButton } from "./StyleLightControls"
 
 const fmtLen = (l: number) => `${l.toFixed(2).replace(".", ",")} м`
 
@@ -73,6 +74,7 @@ export function ViewportTools({ mobile }: { mobile: boolean }) {
   return (
     <>
       <div className="absolute right-3 top-3 z-10 flex flex-col gap-2">
+        <LightPanelButton className={cls} />
         <Tip label="Рулетка · M">
           <Button variant="outline" size="icon" aria-label="Рулетка" aria-pressed={measuring} onClick={() => toggleMeasure()} className={`${cls} aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground`}>
             <RulerIcon />
