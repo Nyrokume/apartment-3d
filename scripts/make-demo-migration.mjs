@@ -1,4 +1,4 @@
-// Строит src/data/demo-migration.json: разница предметов демо-квартиры между двумя ревизиями данных.
+// Строит src/data/demo-migration-<rev>.json: разница предметов демо-квартиры между ревизией <старый-ref> и рабочим деревом (шаг rev − 1 → rev).
 // Запуск: node scripts/make-demo-migration.mjs <старый-ref>   (новая ревизия — рабочее дерево)
 // Миграция нужна, чтобы старые сохранения получили рабочее место и перестановки, не теряя правок пользователя.
 import { execFileSync } from "node:child_process"
@@ -30,5 +30,5 @@ for (const v of ["a", "b"]) {
   }
   out[v.toUpperCase()] = m
 }
-writeFileSync("src/data/demo-migration.json", JSON.stringify(out, null, 1) + "\n")
+writeFileSync("src/data/demo-migration-" + out.rev + ".json", JSON.stringify(out, null, 1) + "\n")
 console.log("A:", Object.keys(out.A.add).length, "+", Object.keys(out.A.remove).length, "-", Object.keys(out.A.change).length, "~;", "B:", Object.keys(out.B.add).length, "+", Object.keys(out.B.remove).length, "-", Object.keys(out.B.change).length, "~")
