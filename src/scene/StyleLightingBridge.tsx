@@ -19,5 +19,5 @@ export function StyleLightingBridge({ style, lighting, off = EMPTY, variantId, b
   useEffect(() => {
     applyLighting({ scene, gl, camera, variantId, invalidate }, { mode: lighting, off })
   }, [scene, gl, camera, variantId, invalidate, lighting, off])
-  return bloom && lighting === "night" ? <NightBloom /> : null
+  return bloom && lighting !== "day" ? <NightBloom strength={lighting === "night" ? 0.35 : 0.2} /> : null
 }

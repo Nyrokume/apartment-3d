@@ -17,6 +17,7 @@ const CATEGORIES: { id: CatalogCategory | "all"; name: string }[] = [
   { id: "hall", name: "Прихожая" },
   { id: "bath", name: "Санузел" },
   { id: "decor", name: "Свет и декор" },
+  { id: "workspace", name: "Рабочее место" },
 ]
 
 const cm = (m: number) => Math.round(m * 100)

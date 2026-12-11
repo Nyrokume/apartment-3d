@@ -1,11 +1,10 @@
 import { useRef } from "react"
-import { FocusIcon, LogOutIcon, MoonIcon, RulerIcon, SlidersHorizontalIcon, SunIcon } from "lucide-react"
+import { FocusIcon, LogOutIcon, RulerIcon, SlidersHorizontalIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { walkInput } from "@/engine/runtime"
 import { selectActiveVariant, useProject, useUi } from "@/store"
@@ -18,7 +17,7 @@ export function ViewSettings() {
   const view = useUi((s) => s.view)
   const setView = useUi((s) => s.setView)
   const ceiling = useProject((s) => selectActiveVariant(s).plan.ceilingHeight)
-  const sw = (key: "doorsOpen" | "labels" | "ceiling" | "lamps", label: string) => (
+  const sw = (key: "doorsOpen" | "labels" | "ceiling", label: string) => (
     <div className="flex min-h-11 items-center justify-between gap-3">
       <Label htmlFor={`v-${key}`} className="font-normal">{label}</Label>
       <Switch id={`v-${key}`} checked={view[key]} onCheckedChange={(v) => setView({ [key]: v })} />
@@ -26,10 +25,6 @@ export function ViewSettings() {
   )
   return (
     <div className="flex flex-col gap-2">
-      <ToggleGroup type="single" variant="outline" value={view.light} onValueChange={(v) => v && setView({ light: v as "day" | "evening" })} className="w-full" aria-label="Освещение">
-        <ToggleGroupItem value="day" className="h-11 flex-1"><SunIcon />День</ToggleGroupItem>
-        <ToggleGroupItem value="evening" className="h-11 flex-1"><MoonIcon />Вечер</ToggleGroupItem>
-      </ToggleGroup>
       <div className="flex flex-col gap-3 py-2">
         <div className="flex items-baseline justify-between">
           <Label className="font-normal">Высота стен</Label>
@@ -38,7 +33,6 @@ export function ViewSettings() {
         <Slider min={0.3} max={ceiling} step={0.1} value={[view.wallH]} onValueChange={([v]) => setView({ wallH: v })} aria-label="Высота стен" />
       </div>
       {sw("doorsOpen", "Двери открыты")}
-      {sw("lamps", "Светильники")}
       {sw("labels", "Названия комнат")}
       {sw("ceiling", "Потолок")}
     </div>

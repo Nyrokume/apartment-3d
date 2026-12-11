@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest"
 import { createDemoProject } from "@/data"
 import { createProjectStore, selectLighting, selectLightsOff, selectStyle } from "./projectStore"
 import { normalizeProject } from "@/domain/normalizeProject"
-import { __setFixturesForTest } from "@/engine/styleBridge"
+import { fixtureIdsInGroup, getFixtures } from "@/domain/lighting"
 import type { Project } from "@/domain/types"
 
 let store = createProjectStore(createDemoProject())
@@ -125,18 +125,16 @@ describe("стиль и освещение", () => {
     expect(store.getState().stacks.A?.past ?? []).toHaveLength(0)
   })
 
-  it("группа и «все» работают по списку светильников варианта", () => {
-    __setFixturesForTest("A", [
-      { id: "c1", kind: "ceiling", group: "ceiling", label: "Люстра" },
-      { id: "c2", kind: "ceiling", group: "ceiling", label: "Споты" },
-      { id: "f1", kind: "floor", group: "floor", label: "Торшер" },
-    ])
-    store.getState().setLightGroup("ceiling", false)
-    expect([...(store.getState().project.variants.A.lightsOff ?? [])].sort()).toEqual(["c1", "c2"])
-    store.getState().setLightGroup("ceiling", true)
+  it("группа и «все» работают по настоящему списку светильников варианта", () => {
+    const ids = (g: string) => fixtureIdsInGroup("A", g)
+    expect(ids("led").length).toBeGreaterThan(0)
+    store.getState().setLightGroup("led", false)
+    expect([...(store.getState().project.variants.A.lightsOff ?? [])].sort()).toEqual([...ids("led")].sort())
+    store.getState().setLightGroup("led", true)
     expect(store.getState().project.variants.A.lightsOff).toEqual([])
     store.getState().setAllLights(false)
-    expect([...(store.getState().project.variants.A.lightsOff ?? [])].sort()).toEqual(["c1", "c2", "f1"])
+    expect(store.getState().project.variants.A.lightsOff).toHaveLength(getFixtures("A").length)
+    expect(store.getState().project.variants.B.lightsOff).toEqual([])
     store.getState().setAllLights(true)
     expect(store.getState().project.variants.A.lightsOff).toEqual([])
   })

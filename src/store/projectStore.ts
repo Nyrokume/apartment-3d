@@ -4,7 +4,7 @@ import type { Id, Item, Project, Variant } from "@/domain/types"
 import { DEFAULT_STYLE, isStyleId, type StyleId } from "@/domain/styleId"
 import { DEFAULT_LIGHTING, isLightingMode, type LightingMode } from "@/domain/lightingMode"
 import { normalizeProject } from "@/domain/normalizeProject"
-import { cachedFixtures, refreshFixtures } from "@/engine/styleBridge"
+import { fixtureIdsInGroup, getFixtures } from "@/domain/lighting"
 import { pushEntry, record, redoEntry, undoEntry, type Stacks } from "./history"
 
 interface ProjectState {
@@ -121,30 +121,19 @@ export function createProjectStore(initial: Project) {
     },
     setLightGroup(group, on) {
       const { activeVariantId } = get()
-      const ids = cachedFixtures(activeVariantId).filter((f) => f.group === group).map((f) => f.id)
       const off = new Set(get().project.variants[activeVariantId]?.lightsOff ?? [])
-      for (const id of ids) { if (on) off.delete(id); else off.add(id) }
+      for (const id of fixtureIdsInGroup(activeVariantId, group)) {
+        if (on) off.delete(id)
+        else off.add(id)
+      }
       setLightsOff(set, get, [...off])
-      // список мог ещё не попасть в кэш — повторим, когда он загрузится
-      if (!ids.length) void refreshFixtures(activeVariantId).then((list) => {
-        const later = list.filter((f) => f.group === group).map((f) => f.id)
-        if (!later.length || get().activeVariantId !== activeVariantId) return
-        const cur = new Set(get().project.variants[activeVariantId]?.lightsOff ?? [])
-        for (const id of later) { if (on) cur.delete(id); else cur.add(id) }
-        setLightsOff(set, get, [...cur])
-      })
     },
     setAllLights(on) {
       const { activeVariantId } = get()
       if (on) return setLightsOff(set, get, [])
-      const ids = cachedFixtures(activeVariantId).map((f) => f.id)
-      const off = new Set([...(get().project.variants[activeVariantId]?.lightsOff ?? []), ...ids])
+      const off = new Set(get().project.variants[activeVariantId]?.lightsOff ?? [])
+      for (const f of getFixtures(activeVariantId)) off.add(f.id)
       setLightsOff(set, get, [...off])
-      if (!ids.length) void refreshFixtures(activeVariantId).then((list) => {
-        if (!list.length || get().activeVariantId !== activeVariantId) return
-        const cur = new Set([...(get().project.variants[activeVariantId]?.lightsOff ?? []), ...list.map((f) => f.id)])
-        setLightsOff(set, get, [...cur])
-      })
     },
     markSaved() {
       set({ dirty: false })

@@ -11,7 +11,8 @@ import { engine, walkInput } from "@/engine/runtime"
 import { planBounds } from "@/domain/geometry"
 import type { Item } from "@/domain/types"
 import { selectActiveVariant, selectLighting, selectLightsOff, selectStyle, useProject, useUi } from "@/store"
-import { applyLightingBridged, applyStyleBridged, refreshFixtures } from "@/engine/styleBridge"
+import { useIsMobile } from "@/hooks/useMedia"
+import { StyleLightingBridge } from "./StyleLightingBridge"
 
 const coarse = typeof matchMedia !== "undefined" && matchMedia("(pointer: coarse)").matches
 const ACCENT = "#ff5a1f"
@@ -62,7 +63,6 @@ function ItemsLayer({ items, ceiling }: { items: Record<string, Item>; ceiling: 
     }
     const H = mode === "walk" ? ceiling : view.wallH
     const full = H >= ceiling - 0.01
-    const ev = view.light === "evening"
     for (const it of Object.values(items)) {
       let e = c.get(it.id)
       const sameGeom = e && e.item.catalogId === it.catalogId && e.item.size === it.size && e.item.materials === it.materials
@@ -77,7 +77,6 @@ function ItemsLayer({ items, ceiling }: { items: Record<string, Item>; ceiling: 
         obj.userData.itemId = it.id
         g.traverse((o) => {
           o.userData.itemId = it.id
-          if ((o as THREE.Light).isLight) o.userData.base = (o as THREE.Light).intensity
           if (coarse) o.castShadow = false
         })
         root.add(obj)
@@ -89,12 +88,6 @@ function ItemsLayer({ items, ceiling }: { items: Record<string, Item>; ceiling: 
       o.position.set(it.x, it.elevation, it.y)
       o.rotation.y = it.rotation * DEG
       o.visible = !it.hidden && (full || (it.elevation < H - 0.01 && !CATALOG[it.catalogId]?.cutHide))
-      o.traverse((l) => {
-        const light = l as THREE.Light
-        if (!light.isLight) return
-        light.visible = view.lamps && (ev || !coarse)
-        light.intensity = (l.userData.base ?? light.intensity) * 5 * (ev ? 2.2 : 1)
-      })
       const old = o.getObjectByName("sel") as THREE.LineSegments | undefined
       if (old) {
         o.remove(old)
@@ -119,10 +112,13 @@ function ItemsLayer({ items, ceiling }: { items: Record<string, Item>; ceiling: 
   return <primitive object={root} />
 }
 
-/** Свет и окружение как в прототипе: день — солнце и небо, вечер — светильники. */
+/**
+ * Постоянные части освещения: небо, солнце, земля, окружение. Интенсивности, фон, экспозицию и светильники
+ * по режиму «день / вечер / ночь» выставляет applyLighting (engine/lighting.ts) перед каждым кадром.
+ */
 function Lighting({ center }: { center: THREE.Vector3 }) {
   const { gl, scene } = useThree()
-  const light = useUi((s) => s.view.light)
+  const mode = useProject(selectLighting)
   const sun = useRef<THREE.DirectionalLight>(null)
   const hemi = useRef<THREE.HemisphereLight>(null)
   const ground = useRef<THREE.MeshStandardMaterial>(null)
@@ -137,22 +133,15 @@ function Lighting({ center }: { center: THREE.Vector3 }) {
     }
   }, [gl, scene])
   useEffect(() => {
-    const ev = light === "evening"
-    scene.background = new THREE.Color(ev ? "#3a332c" : "#e9e5df")
-    scene.environmentIntensity = ev ? 0.05 : 0.35
     gl.toneMapping = THREE.ACESFilmicToneMapping
-    gl.toneMappingExposure = ev ? 1.05 : 0.92
     if (sun.current) {
-      sun.current.intensity = ev ? 0.12 : 2.6
-      sun.current.color.set(ev ? "#8fa2c8" : "#fff0dc")
       sun.current.target.position.copy(center)
       sun.current.target.updateMatrixWorld()
     }
-    if (hemi.current) hemi.current.intensity = ev ? 0.12 : 0.85
-    ground.current?.color.set(ev ? "#3a3631" : "#e4dfd8")
-    grid.visible = !ev
-    document.documentElement.dataset.light = light
-  }, [light, gl, scene, center, grid])
+  }, [gl, center])
+  useEffect(() => {
+    ground.current?.color.set(mode === "day" ? "#e4dfd8" : mode === "evening" ? "#3a3631" : "#15161a")
+  }, [mode])
   return (
     <>
       <hemisphereLight ref={hemi} args={["#fff6ea", "#a89a87", 0.85]} />
@@ -445,44 +434,16 @@ function Scene() {
   )
 }
 
-/**
- * Стиль и освещение из проекта → сцена. Модули 3D-Dev подключаются через мост (пока их нет — ничего не делает).
- * TODO(интеграция): после слияния ветки 3D-Dev заменить мост прямыми импортами applyStyle / applyLighting.
- */
-function StyleAndLightingSync() {
-  const { gl, scene, camera, invalidate } = useThree()
+/** Стиль, время суток и выключенные светильники активного варианта → сцена (engine/styles.ts, engine/lighting.ts). */
+function StyleAndLighting() {
   const style = useProject(selectStyle)
   const lighting = useProject(selectLighting)
   const lightsOff = useProject(selectLightsOff)
   const variantId = useProject((s) => s.activeVariantId)
-  const variant = useProject(selectActiveVariant)
-  const runtime = useMemo(() => ({ scene, gl, camera, variantId }), [scene, gl, camera, variantId])
-  const offKey = lightsOff.join("\u0000")
-
-  useEffect(() => {
-    let alive = true
-    void applyStyleBridged(runtime, style).then((applied) => alive && applied && invalidate()).catch(() => {})
-    return () => {
-      alive = false
-    }
-    // variant: пересборка стен и мебели создаёт новые материалы — стиль накладываем заново
-  }, [runtime, style, variant, invalidate])
-
-  useEffect(() => {
-    let alive = true
-    const off = new Set(offKey ? offKey.split("\u0000") : [])
-    void applyLightingBridged(runtime, { mode: lighting, off }).then((applied) => alive && applied && invalidate()).catch(() => {})
-    return () => {
-      alive = false
-    }
-  }, [runtime, lighting, offKey, variant, invalidate])
-
-  // список светильников для панели «Свет» и для setLightGroup / setAllLights
-  useEffect(() => {
-    void refreshFixtures(variantId)
-  }, [variantId, variant.items])
-
-  return null
+  const bloomPref = useUi((s) => s.bloom)
+  const mobile = useIsMobile()
+  const off = useMemo(() => new Set(lightsOff), [lightsOff])
+  return <StyleLightingBridge style={style} lighting={lighting} off={off} variantId={variantId} bloom={bloomPref ?? !(mobile || coarse)} />
 }
 
 export function Viewport3D({ onReady }: { onReady?: () => void }) {
@@ -501,7 +462,7 @@ export function Viewport3D({ onReady }: { onReady?: () => void }) {
     >
       <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(coarse ? 1.5 : 2)} />
       <Scene />
-      <StyleAndLightingSync />
+      <StyleAndLighting />
     </Canvas>
   )
 }

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react"
+import { useMemo } from "react"
 import { LampIcon, MoonIcon, SunIcon, SunsetIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
@@ -9,8 +9,8 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { STYLE_IDS, STYLE_LABELS, isStyleId, type StyleId } from "@/domain/styleId"
 import { LIGHTING_MODES, LIGHTING_LABELS, isLightingMode, type LightingMode } from "@/domain/lightingMode"
-import { getFixtureVersion, getLightGroupLabels, refreshFixtures, subscribeFixtures, type LightFixture } from "@/engine/styleBridge"
-import { selectLighting, selectLightsOff, selectStyle, useProject } from "@/store"
+import { LIGHT_GROUP_LABEL, getFixtures, type LightFixture } from "@/domain/lighting"
+import { selectLighting, selectLightsOff, selectStyle, useProject, useUi } from "@/store"
 import { useIsMobile } from "@/hooks/useMedia"
 
 /** «Модерн | Хай-тек» — тот же вид, что у переключателя режимов: outline, одиночный выбор. */
@@ -65,21 +65,6 @@ export function LightingSwitch({ className, withText = false, tips = true }: { c
   )
 }
 
-function useFixtures(variantId: string) {
-  const [state, setState] = useState<{ list: LightFixture[]; labels: Record<string, string> }>({ list: [], labels: {} })
-  const version = useSyncExternalStore(subscribeFixtures, getFixtureVersion, () => 0)
-  useEffect(() => {
-    let alive = true
-    void Promise.all([refreshFixtures(variantId), getLightGroupLabels()]).then(([list, labels]) => {
-      if (alive) setState({ list, labels })
-    })
-    return () => {
-      alive = false
-    }
-  }, [variantId, version])
-  return state
-}
-
 /** Содержимое панели «Свет»: группы светильников активного варианта, выключатель у каждого и у группы. */
 export function LightPanel() {
   const variantId = useProject((s) => s.activeVariantId)
@@ -88,12 +73,17 @@ export function LightPanel() {
   const toggleLight = useProject((s) => s.toggleLight)
   const setLightGroup = useProject((s) => s.setLightGroup)
   const setAllLights = useProject((s) => s.setAllLights)
-  const { list, labels } = useFixtures(variantId)
+  const list = useMemo(() => getFixtures(variantId), [variantId])
+  const bloomPref = useUi((s) => s.bloom)
+  const setBloom = useUi((s) => s.setBloom)
+  const mobile = useIsMobile()
+  const bloom = bloomPref ?? !mobile
   const offSet = useMemo(() => new Set(off), [off])
   const groups = useMemo(() => {
     const m = new Map<string, LightFixture[]>()
     for (const f of list) m.set(f.group, [...(m.get(f.group) ?? []), f])
-    return [...m.entries()]
+    const order = Object.keys(LIGHT_GROUP_LABEL)
+    return [...m.entries()].sort(([a], [b]) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99))
   }, [list])
   const day = lighting === "day"
   const allOn = list.length > 0 && list.every((f) => !offSet.has(f.id))
@@ -106,6 +96,10 @@ export function LightPanel() {
         <LightingSwitch tips={false} />
       </div>
       {day && <p className="text-sm text-muted-foreground">Днём светильники выключены. Выберите «Вечер» или «Ночь».</p>}
+      <div className="flex min-h-10 items-center justify-between gap-3">
+        <Label htmlFor="light-bloom" className="font-normal">Свечение</Label>
+        <Switch id="light-bloom" disabled={day} checked={bloom} onCheckedChange={(v) => setBloom(v)} />
+      </div>
       {list.length === 0 ? (
         <p className="rounded-lg border border-dashed p-4 text-center text-sm text-muted-foreground">Светильников пока нет</p>
       ) : (
@@ -118,7 +112,7 @@ export function LightPanel() {
             <div className="flex flex-col gap-4 pr-3">
               {groups.map(([group, items]) => {
                 const onCount = items.filter((f) => !offSet.has(f.id)).length
-                const title = labels[group] || group || "Светильники"
+                const title = LIGHT_GROUP_LABEL[group] || group || "Светильники"
                 return (
                   <section key={group} aria-label={title} className="flex flex-col">
                     <div className="flex min-h-10 items-center justify-between gap-3 border-b pb-1">

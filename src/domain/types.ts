@@ -27,6 +27,8 @@ export interface Project {
   style?: StyleId
   /** Время суток. Нет поля — «day». */
   lighting?: LightingMode
+  /** Ревизия данных демо-квартиры (см. migrateDemo). Нет поля — 1. */
+  demoRev?: number
 }
 
 /** Вариант — полная альтернатива: своя геометрия, расстановка и отделка (прежние «A | B»). */
@@ -142,7 +144,7 @@ export interface Item {
 
 // ---------- каталог ----------
 
-export type CatalogCategory = 'living' | 'kitchen' | 'hall' | 'bath' | 'decor'
+export type CatalogCategory = 'living' | 'kitchen' | 'hall' | 'bath' | 'decor' | 'workspace'
 export type Placement = 'floor' | 'wall' | 'ceiling'
 
 export interface CatalogEntry {

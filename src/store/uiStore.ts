@@ -9,8 +9,6 @@ export interface ViewSettings {
   wallH: number
   labels: boolean
   ceiling: boolean
-  lamps: boolean
-  light: "day" | "evening"
   doorsOpen: boolean
 }
 
@@ -22,6 +20,8 @@ interface UiState {
   sheet: SheetTab
   anchor: { x: number; y: number } | null
   view: ViewSettings
+  /** Свечение ламп ночью и вечером: null — по умолчанию (на телефоне выключено, на компьютере включено). */
+  bloom: boolean | null
   measuring: boolean
   measure: [number, number][]
   cameraNonce: number
@@ -31,6 +31,7 @@ interface UiState {
   setSheet: (t: SheetTab) => void
   setAnchor: (a: { x: number; y: number } | null) => void
   setView: (p: Partial<ViewSettings>) => void
+  setBloom: (on: boolean | null) => void
   toggleMeasure: (on?: boolean) => void
   addMeasurePoint: (p: [number, number]) => void
   resetCamera: () => void
@@ -43,7 +44,8 @@ export const useUi = create<UiState>((set, get) => ({
   leftOpen: true,
   sheet: null,
   anchor: null,
-  view: { wallH: 2.7, labels: true, ceiling: false, lamps: true, light: "day", doorsOpen: true },
+  view: { wallH: 2.7, labels: true, ceiling: false, doorsOpen: true },
+  bloom: null,
   measuring: false,
   measure: [],
   cameraNonce: 0,
@@ -61,6 +63,7 @@ export const useUi = create<UiState>((set, get) => ({
     set({ anchor })
   },
   setView: (p) => set({ view: { ...get().view, ...p } }),
+  setBloom: (bloom) => set({ bloom }),
   toggleMeasure: (on) => set({ measuring: on ?? !get().measuring, measure: [], selection: null }),
   addMeasurePoint: (p) => {
     const m = get().measure

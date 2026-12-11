@@ -1,13 +1,15 @@
 import type { Project, Variant } from './types'
 import { DEFAULT_STYLE, isStyleId } from './styleId'
 import { DEFAULT_LIGHTING, isLightingMode } from './lightingMode'
+import { migrateDemo } from './migrateDemo'
 
 /**
  * Приводит проект из localStorage или файла к текущей модели: стиль и освещение — на уровне проекта,
  * выключенные светильники — у каждого варианта. Старые сохранения без этих полей получают значения по умолчанию.
  * Возвращает тот же объект, если исправлять нечего.
  */
-export function normalizeProject(p: Project): Project {
+export function normalizeProject(input: Project): Project {
+  const p = migrateDemo(input)
   let changed = false
   const style = isStyleId(p.style) ? p.style : DEFAULT_STYLE
   const lighting = isLightingMode(p.lighting) ? p.lighting : DEFAULT_LIGHTING

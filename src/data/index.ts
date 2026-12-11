@@ -1,5 +1,6 @@
 import type { CatalogEntry, Material, Project, Variant } from "@/domain/types"
 import { SCHEMA_VERSION } from "@/domain/types"
+import { DEMO_REV } from "@/domain/migrateDemo"
 import a from "./apartment-a.json"
 import b from "./apartment-b.json"
 import catalogJson from "./catalog.json"
@@ -27,5 +28,6 @@ export function createDemoProject(): Project {
     variants,
     materials: {},
     assets: {},
+    demoRev: DEMO_REV,
   }
 }
