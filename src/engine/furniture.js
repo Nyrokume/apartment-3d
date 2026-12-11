@@ -15,6 +15,7 @@ function cyl(g, m, rt, rb, h, x = 0, y = 0, z = 0, seg = 24) {
 function legs(g, m, w, d, h, inset = 0.05, r = 0.018) {
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) cyl(g, m, r, r * 0.8, h, sx * (w / 2 - inset), 0, sz * (d / 2 - inset), 10);
 }
+function variant(g, name) { const v = new THREE.Group(); v.userData.styleVariant = name; g.add(v); return v; }
 function lampLight(g, y, intensity = 0.6, dist = 3.5) {
   const l = new THREE.PointLight(0xffd6a0, intensity, dist, 2); l.position.set(0, y, 0); l.userData.lamp = true; g.add(l); return l;
 }
@@ -25,6 +26,7 @@ export const CATEGORIES = [
   { id: 'hall', name: 'Прихожая' },
   { id: 'bath', name: 'Санузел' },
   { id: 'decor', name: 'Свет и декор' },
+  { id: 'workspace', name: 'Рабочее место' },
 ];
 
 export const CATALOG = {
@@ -460,6 +462,121 @@ export const CATALOG = {
       box(g, smat('art'), p.w - 0.04, p.h - 0.04, 0.004, 0, 0.02, p.d / 2);
       return g;
     } },
+
+  // ---------- Рабочее место ----------
+  ws_desk: { cat: 'workspace', name: 'Рабочий стол 140×70', w: 1.4, d: 0.7, h: 0.75, mats: { main: 'oak_light', accent: 'oak' }, slots: { main: 'Столешница', accent: 'Опоры' },
+    build(p, M) {
+      const g = new THREE.Group();
+      const m = variant(g, 'modern');
+      box(m, M('main'), p.w, 0.035, p.d, 0, p.h - 0.035, 0, 0.015);
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) cyl(m, M('accent'), 0.024, 0.016, p.h - 0.035, sx * (p.w / 2 - 0.09), 0, sz * (p.d / 2 - 0.09), 14);
+      box(m, M('main'), 0.42, 0.1, p.d - 0.12, p.w / 2 - 0.28, p.h - 0.135, 0, 0.02);
+      const h = variant(g, 'hitech');
+      box(h, M('main'), p.w, 0.025, p.d, 0, p.h - 0.025, 0, 0.002);
+      for (const s of [-1, 1]) {
+        box(h, mat('black_metal'), 0.05, 0.02, p.d - 0.04, s * (p.w / 2 - 0.06), 0, 0);
+        box(h, mat('black_metal'), 0.05, p.h - 0.065, 0.05, s * (p.w / 2 - 0.06), 0.02, 0);
+        box(h, mat('black_metal'), 0.05, 0.02, p.d - 0.04, s * (p.w / 2 - 0.06), p.h - 0.045, 0);
+      }
+      box(h, mat('black_metal'), p.w - 0.12, 0.04, 0.03, 0, p.h - 0.07, -p.d / 2 + 0.05);
+      box(h, smat('lampOn'), p.w - 0.1, 0.006, 0.012, 0, p.h - 0.032, p.d / 2 - 0.03);
+      return g;
+    } },
+  ws_chair: { cat: 'workspace', name: 'Эргономичное кресло', w: 0.64, d: 0.64, h: 1.22, mats: { main: 'fabric_graphite', accent: 'black' }, slots: { main: 'Обивка/сетка', accent: 'Каркас' },
+    build(p, M) {
+      const g = new THREE.Group();
+      for (let i = 0; i < 5; i++) {
+        const a = (i / 5) * Math.PI * 2, leg = box(g, M('accent'), 0.035, 0.03, p.w / 2 - 0.03, Math.sin(a) * p.w / 4, 0.04, Math.cos(a) * p.w / 4);
+        leg.rotation.y = a; cyl(g, M('accent'), 0.025, 0.025, 0.04, Math.sin(a) * (p.w / 2 - 0.04), 0, Math.cos(a) * (p.w / 2 - 0.04), 8);
+      }
+      cyl(g, mat('chrome'), 0.025, 0.025, 0.36, 0, 0.07, 0, 12);
+      box(g, M('main'), p.w - 0.1, 0.08, p.d - 0.12, 0, 0.44, 0.03, 0.035);
+      box(g, M('accent'), 0.04, 0.6, 0.03, 0, 0.47, -p.d / 2 + 0.03);
+      box(g, M('main'), p.w - 0.14, 0.3, 0.07, 0, 0.56, -p.d / 2 + 0.07, 0.03).rotation.x = -0.06;
+      box(g, M('main'), p.w - 0.18, 0.32, 0.05, 0, 0.86, -p.d / 2 + 0.05, 0.025).rotation.x = -0.14;
+      box(g, M('main'), 0.3, 0.11, 0.06, 0, p.h - 0.11, -p.d / 2 + 0.02, 0.03);
+      for (const s of [-1, 1]) {
+        box(g, M('accent'), 0.03, 0.2, 0.03, s * (p.w / 2 - 0.05), 0.5, 0.02);
+        box(g, M('accent'), 0.07, 0.03, 0.26, s * (p.w / 2 - 0.05), 0.7, 0.04, 0.012);
+      }
+      return g;
+    } },
+  ws_monitor: { cat: 'workspace', name: 'Монитор (27″ / 34″ ultrawide)', w: 0.85, d: 0.22, h: 0.5, elev: 0.75, mats: { main: 'black', accent: 'graphite' }, slots: { main: 'Корпус', accent: 'Подставка' },
+    build(p, M) {
+      const g = new THREE.Group();
+      const scr = () => { const s = new THREE.MeshStandardMaterial({ color: 0x0f1218, emissive: 0x7aa2d8, emissiveIntensity: 0.25, roughness: 0.25 }); s.userData.screen = true; return s; };
+      const m = variant(g, 'modern');
+      cyl(m, M('accent'), 0.1, 0.11, 0.015, 0, 0, -0.03, 28);
+      box(m, M('accent'), 0.035, 0.2, 0.02, 0, 0.015, -0.04, 0.008);
+      box(m, M('main'), 0.62, 0.37, 0.025, 0, 0.12, 0, 0.01);
+      box(m, scr(), 0.6, 0.345, 0.004, 0, 0.133, 0.0135);
+      const h = variant(g, 'hitech');
+      box(h, mat('black_metal'), 0.36, 0.012, 0.16, 0, 0, -0.02);
+      box(h, mat('black_metal'), 0.04, 0.2, 0.02, 0, 0.012, -0.05);
+      const sm = scr();
+      for (const k of [-1, 0, 1]) {
+        const a = k * 0.28, pw = 0.28;
+        const x = k === 0 ? 0 : k * (pw / 2 + (pw / 2) * Math.cos(a)), z = k === 0 ? 0 : Math.abs(Math.sin(a)) * (pw / 2);
+        const f = box(h, M('main'), pw + 0.004, 0.36, 0.02, x, 0.12, z, 0.004); f.rotation.y = -a;
+        const s = box(h, sm, pw - 0.006, 0.34, 0.004, x + Math.sin(-a) * 0.012, 0.13, z + Math.cos(a) * 0.012); s.rotation.y = -a;
+      }
+      const glow = new THREE.PointLight(0x9fc4ff, 0.3, 1.8, 2); glow.position.set(0, 0.3, 0.3); glow.userData.lamp = true; glow.userData.glow = true; g.add(glow);
+      return g;
+    } },
+  ws_pc: { cat: 'workspace', name: 'Системный блок', w: 0.21, d: 0.45, h: 0.46, mats: { main: 'graphite', accent: 'black' }, slots: { main: 'Корпус', accent: 'Панель' },
+    build(p, M) {
+      const g = new THREE.Group();
+      box(g, M('main'), p.w, p.h - 0.02, p.d, 0, 0.02, 0, 0.01);
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, M('accent'), 0.03, 0.02, 0.03, sx * (p.w / 2 - 0.03), 0, sz * (p.d / 2 - 0.04));
+      box(g, M('accent'), p.w - 0.04, p.h - 0.08, 0.005, 0, 0.05, p.d / 2);
+      const h = variant(g, 'hitech');
+      box(h, smat('glass'), 0.004, p.h - 0.06, p.d - 0.04, p.w / 2 + 0.002, 0.04, 0);
+      const rgb = new THREE.MeshStandardMaterial({ color: 0x0b1a22, emissive: 0x2fc6ff, emissiveIntensity: 1.4 });
+      box(h, rgb, 0.006, 0.01, p.d - 0.08, p.w / 2 - 0.01, p.h - 0.06, 0);
+      box(h, rgb, p.w - 0.06, 0.006, 0.004, 0, p.h - 0.08, p.d / 2 + 0.003);
+      const mo = variant(g, 'modern');
+      box(mo, mat('oak'), p.w - 0.04, 0.02, 0.006, 0, p.h - 0.08, p.d / 2 + 0.003);
+      return g;
+    } },
+  ws_lamp: { cat: 'workspace', name: 'Настольная лампа', w: 0.2, d: 0.2, h: 0.48, elev: 0.75, mats: { main: 'brass', accent: 'black' }, slots: { main: 'Металл', accent: 'Основание' },
+    build(p, M) {
+      const g = new THREE.Group();
+      const m = variant(g, 'modern');
+      cyl(m, M('main'), 0.07, 0.08, 0.02, 0, 0, -0.04, 24);
+      const arm = box(m, M('main'), 0.012, 0.42, 0.012, 0, 0.02, -0.04); arm.rotation.x = 0.25;
+      const dome = new THREE.Mesh(new THREE.SphereGeometry(0.07, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), M('main')); dome.position.set(0, 0.42, 0.07); dome.material = M('main').clone(); dome.material.side = THREE.DoubleSide; m.add(dome);
+      cyl(m, smat('lampOn'), 0.05, 0.05, 0.004, 0, 0.415, 0.07, 18);
+      const h = variant(g, 'hitech');
+      box(h, mat('black_metal'), 0.14, 0.012, 0.1, 0, 0, -0.04, 0.004);
+      box(h, mat('black_metal'), 0.012, 0.44, 0.012, 0, 0.012, -0.07);
+      box(h, mat('black_metal'), 0.03, 0.02, 0.3, 0, 0.44, 0.04, 0.004);
+      box(h, smat('lampOn'), 0.02, 0.004, 0.28, 0, 0.436, 0.04);
+      lampLight(g, 0.36, 0.3, 2.2);
+      return g;
+    } },
+  ws_shelf: { cat: 'workspace', name: 'Полка над столом', w: 0.9, d: 0.24, h: 0.36, elev: 1.3, mats: { main: 'oak_light', accent: 'black' }, slots: { main: 'Полки', accent: 'Держатели' },
+    build(p, M) {
+      const g = new THREE.Group();
+      const m = variant(g, 'modern');
+      for (const y of [0, p.h - 0.03]) box(m, M('main'), p.w, 0.03, p.d, 0, y, 0, 0.008);
+      for (let i = 0; i < 6; i++) box(m, smat(['book1', 'book2', 'book3'][i % 3]), 0.03, 0.2 + (i % 2) * 0.03, 0.17, -p.w / 2 + 0.1 + i * 0.035, 0.03, 0, 0.003);
+      cyl(m, mat('ceramic'), 0.05, 0.04, 0.1, p.w / 2 - 0.12, 0.03, 0, 16);
+      const h = variant(g, 'hitech');
+      box(h, M('accent'), p.w, 0.025, p.d, 0, 0, 0, 0.002);
+      box(h, M('accent'), p.w, 0.025, p.d, 0, p.h - 0.025, 0, 0.002);
+      for (const s of [-1, 1]) box(h, M('accent'), 0.02, p.h, p.d, s * (p.w / 2 - 0.01), 0, 0);
+      box(h, smat('lampOn'), p.w - 0.06, 0.004, 0.012, 0, -0.004, p.d / 2 - 0.03);
+      for (let i = 0; i < 4; i++) box(h, mat('chrome'), 0.025, 0.22, 0.16, -p.w / 2 + 0.12 + i * 0.03, 0.025, 0, 0.003);
+      return g;
+    } },
+  ws_keyboard: { cat: 'workspace', name: 'Клавиатура и мышь', w: 0.62, d: 0.26, h: 0.03, elev: 0.75, mats: { main: 'graphite', accent: 'fabric_graphite' }, slots: { main: 'Клавиатура', accent: 'Коврик' },
+    build(p, M) {
+      const g = new THREE.Group();
+      box(g, M('accent'), p.w, 0.003, p.d, 0, 0, 0, 0.001);
+      box(g, M('main'), 0.42, 0.018, 0.14, -0.07, 0.003, 0, 0.005);
+      box(g, M('main'), 0.06, 0.028, 0.1, 0.21, 0.003, 0, 0.025);
+      return g;
+    } },
 };
 
 export function catalogDefaults(type) {
@@ -472,6 +589,8 @@ export function buildItem(item, ceiling = 2.7) {
   const c = CATALOG[item.type];
   const M = (slot) => mat((item.mats && item.mats[slot]) || c.mats[slot] || 'white');
   const g = c.build({ w: item.w, d: item.d, h: item.h, elev: item.elev, ceiling }, M);
+  const lampOn = smat('lampOn');
+  g.traverse((o) => { if (o.isMesh && o.material === lampOn) { o.material = lampOn.clone(); o.material.userData.bulb = true; } });
   g.traverse((o) => { if (o.isMesh) { o.castShadow = !o.userData.noShadow && !o.material.transparent && !(o.material.emissive && o.material.emissive.getHex() > 0); o.receiveShadow = true; } });
   return g;
 }
@@ -480,7 +599,7 @@ export function buildItem(item, ceiling = 2.7) {
 export const GROUPS = [
   { id: 'kitchen', name: 'Кухня' }, { id: 'bedroom', name: 'Спальня' }, { id: 'living', name: 'Гостиная' },
   { id: 'bath', name: 'Санузел' }, { id: 'storage', name: 'Хранение' }, { id: 'light', name: 'Свет' },
-  { id: 'decor', name: 'Декор' }, { id: 'textile', name: 'Текстиль' }, { id: 'plants', name: 'Растения' },
+  { id: 'decor', name: 'Декор' }, { id: 'textile', name: 'Текстиль' }, { id: 'plants', name: 'Растения' }, { id: 'workspace', name: 'Рабочее место' },
 ];
 const TYPE_GROUP = {
   k_base: 'kitchen', k_sink: 'kitchen', k_hob: 'kitchen', k_tall: 'kitchen', k_wall: 'kitchen', k_hood: 'kitchen', dining_table: 'kitchen', dining_round: 'kitchen', chair: 'kitchen',
@@ -490,5 +609,6 @@ const TYPE_GROUP = {
   shelf_rack: 'storage', shelf_low: 'storage', bench: 'storage', coat_rack: 'storage', shoe_cabinet: 'storage',
   floor_lamp: 'light', table_lamp: 'light', pendant: 'light', pendant_linear: 'light', ceiling_lamp: 'light',
   art: 'decor', mirror: 'decor', radiator: 'decor', rug: 'textile', curtain: 'textile', plant: 'plants', plant_small: 'plants',
+  ws_desk: 'workspace', ws_chair: 'workspace', ws_monitor: 'workspace', ws_pc: 'workspace', ws_lamp: 'workspace', ws_shelf: 'workspace', ws_keyboard: 'workspace',
 };
 for (const [t, c] of Object.entries(CATALOG)) c.grp = TYPE_GROUP[t] || 'decor';

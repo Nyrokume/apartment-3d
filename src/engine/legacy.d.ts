@@ -11,6 +11,10 @@ declare module "@/engine/furniture.js" {
 }
 declare module "@/engine/textures.js" {
   export function specSwatchCSS(spec: unknown): string
+  export function surfaceMaterial(spec: unknown): import("three").MeshStandardMaterial
+  export function paintMaterial(color: string, rough?: number): import("three").MeshStandardMaterial
+  export function mat(key: string): import("three").MeshStandardMaterial
+  export const PALETTE: Record<string, { name: string; color: string; rough: number; metal?: number; tex?: string }>
 }
 declare module "@/engine/data.js" {
   export function normFloor(s: unknown): Record<string, unknown>

@@ -1,0 +1,342 @@
+[
+ {
+  "id": "b-bath-ceil",
+  "kind": "chandelier",
+  "group": "main",
+  "label": "Санузел: потолочный",
+  "room": "bath",
+  "position": {
+   "x": 0.9,
+   "y": 1.2,
+   "z": 2.62
+  },
+  "color": "#ffd6a0",
+  "intensity": 10,
+  "itemId": "i29"
+ },
+ {
+  "id": "b-bath-sconce",
+  "kind": "sconce",
+  "group": "accent",
+  "label": "Санузел: бра над зеркалом",
+  "room": "bath",
+  "position": {
+   "x": 0.06,
+   "y": 1.75,
+   "z": 1.95
+  },
+  "color": "#ffd6a0",
+  "intensity": 4
+ },
+ {
+  "id": "b-bath-led",
+  "kind": "led",
+  "group": "led",
+  "label": "Санузел: подсветка зеркала",
+  "room": "bath",
+  "position": {
+   "x": 0.05,
+   "y": 1.75,
+   "z": 1.0
+  },
+  "color": "#ffd6a0",
+  "intensity": 5,
+  "length": 0.5,
+  "rotation": 90,
+  "facing": "down"
+ },
+ {
+  "id": "b-hall-ceil-1",
+  "kind": "chandelier",
+  "group": "main",
+  "label": "Прихожая: у входа",
+  "room": "hall",
+  "position": {
+   "x": 2.5,
+   "y": 0.8,
+   "z": 2.62
+  },
+  "color": "#ffd6a0",
+  "intensity": 10,
+  "itemId": "i35"
+ },
+ {
+  "id": "b-hall-ceil-2",
+  "kind": "chandelier",
+  "group": "main",
+  "label": "Прихожая: у дверей",
+  "room": "hall",
+  "position": {
+   "x": 2.5,
+   "y": 2.0,
+   "z": 2.62
+  },
+  "color": "#ffd6a0",
+  "intensity": 10,
+  "itemId": "i36"
+ },
+ {
+  "id": "b-hall-sconce",
+  "kind": "sconce",
+  "group": "accent",
+  "label": "Прихожая: бра у зеркала",
+  "room": "hall",
+  "position": {
+   "x": 3.1,
+   "y": 2.38,
+   "z": 1.9
+  },
+  "color": "#ffd6a0",
+  "intensity": 4
+ },
+ {
+  "id": "b-loggia-sconce",
+  "kind": "sconce",
+  "group": "accent",
+  "label": "Лоджия: бра",
+  "room": "loggia",
+  "position": {
+   "x": 6.24,
+   "y": 6.3,
+   "z": 2.0
+  },
+  "color": "#ffd6a0",
+  "intensity": 4
+ },
+ {
+  "id": "b-loggia-led",
+  "kind": "led",
+  "group": "led",
+  "label": "Лоджия: LED-линия",
+  "room": "loggia",
+  "position": {
+   "x": 4.8,
+   "y": 5.74,
+   "z": 2.62
+  },
+  "color": "#ffd6a0",
+  "intensity": 5,
+  "length": 2.8,
+  "rotation": 0,
+  "facing": "down"
+ },
+ {
+  "id": "b-bed-ceil",
+  "kind": "chandelier",
+  "group": "main",
+  "label": "Спальня: люстра",
+  "room": "bedroom",
+  "position": {
+   "x": 1.4,
+   "y": 4.45,
+   "z": 2.62
+  },
+  "color": "#ffd6a0",
+  "intensity": 14,
+  "itemId": "i76",
+  "castShadow": true
+ },
+ {
+  "id": "b-bed-ceil-2",
+  "kind": "chandelier",
+  "group": "main",
+  "label": "Спальня: у окна",
+  "room": "bedroom",
+  "position": {
+   "x": 2.3,
+   "y": 6.0,
+   "z": 2.62
+  },
+  "color": "#ffd6a0",
+  "intensity": 10,
+  "itemId": "i77"
+ },
+ {
+  "id": "b-bed-lamp",
+  "kind": "desk",
+  "group": "accent",
+  "label": "Спальня: ночник",
+  "room": "bedroom",
+  "position": {
+   "x": 0.2,
+   "y": 3.4,
+   "z": 0.85
+  },
+  "color": "#ffd6a0",
+  "intensity": 3,
+  "itemId": "i65"
+ },
+ {
+  "id": "b-bed-sconce",
+  "kind": "sconce",
+  "group": "accent",
+  "label": "Спальня: бра у кровати",
+  "room": "bedroom",
+  "position": {
+   "x": 0.06,
+   "y": 5.33,
+   "z": 1.2
+  },
+  "color": "#ffd6a0",
+  "intensity": 3
+ },
+ {
+  "id": "b-bed-led",
+  "kind": "led",
+  "group": "led",
+  "label": "Спальня: подсветка изголовья",
+  "room": "bedroom",
+  "position": {
+   "x": 0.08,
+   "y": 4.45,
+   "z": 1.06
+  },
+  "color": "#ffd6a0",
+  "intensity": 5,
+  "length": 1.6,
+  "rotation": 90,
+  "facing": "up"
+ },
+ {
+  "id": "b-tv-led",
+  "kind": "led",
+  "group": "led",
+  "label": "Спальня: подсветка ТВ",
+  "room": "bedroom",
+  "position": {
+   "x": 3.1,
+   "y": 4.4,
+   "z": 1.3
+  },
+  "color": "#ffd6a0",
+  "intensity": 4,
+  "length": 1.0,
+  "rotation": 90,
+  "facing": "up"
+ },
+ {
+  "id": "b-kit-ceil-1",
+  "kind": "chandelier",
+  "group": "main",
+  "label": "Кухня-гостиная: у дивана",
+  "room": "kitchen",
+  "position": {
+   "x": 5.1,
+   "y": 1.0,
+   "z": 2.62
+  },
+  "color": "#ffd6a0",
+  "intensity": 10,
+  "itemId": "i100"
+ },
+ {
+  "id": "b-kit-ceil-2",
+  "kind": "chandelier",
+  "group": "main",
+  "label": "Кухня-гостиная: центр",
+  "room": "kitchen",
+  "position": {
+   "x": 4.6,
+   "y": 2.6,
+   "z": 2.62
+  },
+  "color": "#ffd6a0",
+  "intensity": 10,
+  "itemId": "i101"
+ },
+ {
+  "id": "b-kit-pendant",
+  "kind": "chandelier",
+  "group": "main",
+  "label": "Кухня-гостиная: подвес над столом",
+  "room": "kitchen",
+  "position": {
+   "x": 5.4,
+   "y": 3.6,
+   "z": 1.6
+  },
+  "color": "#ffd6a0",
+  "intensity": 12,
+  "itemId": "i92",
+  "castShadow": true
+ },
+ {
+  "id": "b-kit-floor",
+  "kind": "floor",
+  "group": "accent",
+  "label": "Кухня-гостиная: торшер",
+  "room": "kitchen",
+  "position": {
+   "x": 6.1,
+   "y": 1.4,
+   "z": 1.3
+  },
+  "color": "#ffd6a0",
+  "intensity": 5,
+  "itemId": "i96"
+ },
+ {
+  "id": "b-kit-led",
+  "kind": "led",
+  "group": "led",
+  "label": "Кухня-гостиная: подсветка столешницы",
+  "room": "kitchen",
+  "position": {
+   "x": 3.58,
+   "y": 3.4,
+   "z": 1.44
+  },
+  "color": "#ffd6a0",
+  "intensity": 7,
+  "length": 1.7,
+  "rotation": 90,
+  "facing": "down"
+ },
+ {
+  "id": "b-ws-lamp",
+  "kind": "desk",
+  "group": "work",
+  "label": "Рабочее место: лампа",
+  "room": "bedroom",
+  "position": {
+   "x": 0.15,
+   "y": 5.57,
+   "z": 1.2
+  },
+  "color": "#ffd6a0",
+  "intensity": 5,
+  "itemId": "ws-lamp"
+ },
+ {
+  "id": "b-ws-monitor",
+  "kind": "monitor",
+  "group": "work",
+  "label": "Рабочее место: монитор",
+  "room": "bedroom",
+  "position": {
+   "x": 0.13,
+   "y": 6.12,
+   "z": 1.0
+  },
+  "color": "#9fc4ff",
+  "intensity": 1.5,
+  "itemId": "ws-monitor"
+ },
+ {
+  "id": "b-ws-led",
+  "kind": "led",
+  "group": "work",
+  "label": "Рабочее место: подсветка полки",
+  "room": "bedroom",
+  "position": {
+   "x": 0.15,
+   "y": 6.12,
+   "z": 1.29
+  },
+  "color": "#ffd6a0",
+  "intensity": 5,
+  "length": 0.85,
+  "rotation": 90,
+  "facing": "down"
+ }
+]
