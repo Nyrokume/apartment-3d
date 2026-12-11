@@ -3,7 +3,6 @@ import { LampIcon, MoonIcon, SunIcon, SunsetIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { ScrollArea } from "@/components/ui/scroll-area"
 import { Switch } from "@/components/ui/switch"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
@@ -108,8 +107,8 @@ export function LightPanel() {
             <Button variant="outline" size="sm" className="flex-1 max-md:h-10" disabled={day || allOn} onClick={() => setAllLights(true)}>Включить все</Button>
             <Button variant="outline" size="sm" className="flex-1 max-md:h-10" disabled={day || allOff} onClick={() => setAllLights(false)}>Выключить все</Button>
           </div>
-          <ScrollArea className="max-h-[50dvh]">
-            <div className="flex flex-col gap-4 pr-3">
+          <div className="max-h-[min(50dvh,420px)] overflow-y-auto overscroll-contain">
+            <div className="flex flex-col gap-4 pr-2">
               {groups.map(([group, items]) => {
                 const onCount = items.filter((f) => !offSet.has(f.id)).length
                 const title = LIGHT_GROUP_LABEL[group] || group || "Светильники"
@@ -129,7 +128,7 @@ export function LightPanel() {
                 )
               })}
             </div>
-          </ScrollArea>
+          </div>
         </>
       )}
     </div>
@@ -149,7 +148,7 @@ export function LightPanelButton({ className }: { className?: string }) {
         </TooltipTrigger>
         <TooltipContent>Свет</TooltipContent>
       </Tooltip>
-      <PopoverContent side={mobile ? "bottom" : "left"} align="start" collisionPadding={8} className="w-72 max-w-[calc(100vw-16px)]"><LightPanel /></PopoverContent>
+      <PopoverContent side={mobile ? "bottom" : "left"} align="start" collisionPadding={8} className="max-h-[calc(100dvh-5rem)] w-72 max-w-[calc(100vw-16px)] overflow-y-auto"><LightPanel /></PopoverContent>
     </Popover>
   )
 }
