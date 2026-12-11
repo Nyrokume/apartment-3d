@@ -7,6 +7,7 @@ import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js"
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js"
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js"
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js"
+import { pipelineState } from "@/engine/renderQuality"
 
 export function NightBloom({ strength = 0.35, radius = 0.3, threshold = 0.92 }: { strength?: number; radius?: number; threshold?: number }) {
   const { gl, scene, camera, size, invalidate } = useThree()
@@ -23,6 +24,7 @@ export function NightBloom({ strength = 0.35, radius = 0.3, threshold = 0.92 }: 
     invalidate()
   }, [composer, size, gl, invalidate])
   useEffect(() => () => composer.dispose(), [composer])
-  useFrame(() => composer.render(), 1)
+  // если смонтирован RenderPipeline, свечение делает он — здесь просто обычный кадр
+  useFrame(() => (pipelineState.active > 0 ? undefined : composer.render()), pipelineState.active > 0 ? 0 : 1)
   return null
 }

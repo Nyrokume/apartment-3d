@@ -8,6 +8,8 @@ declare module "@/engine/furniture.js" {
   import type { Group } from "three"
   export const CATALOG: Record<string, { cutHide?: boolean; [k: string]: unknown }>
   export function buildItem(item: unknown, ceiling?: number): Group
+  /** Освобождает геометрию и собственные материалы предмета (вызывать при пересборке/удалении). */
+  export function disposeItem(obj: import("three").Object3D): void
 }
 declare module "@/engine/textures.js" {
   export function specSwatchCSS(spec: unknown): string

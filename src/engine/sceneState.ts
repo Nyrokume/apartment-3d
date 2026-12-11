@@ -21,6 +21,10 @@ export const engineState = {
   mode: 'day' as LightingMode,
   off: new Set<string>() as ReadonlySet<string>,
   variantId: 'A',
+  /** Пресет качества RenderPipeline: low ограничивает число точечных источников. */
+  quality: 'medium' as 'low' | 'medium' | 'high',
+  /** Множитель экспозиции поверх режима освещения. */
+  exposure: 1,
   mobile: typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches,
 }
 

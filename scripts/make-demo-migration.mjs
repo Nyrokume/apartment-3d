@@ -10,7 +10,7 @@ const loadOld = (v) => JSON.parse(execFileSync("git", ["show", oldRef + ":src/da
 const loadNew = (v) => JSON.parse(readFileSync("src/data/apartment-" + v + ".json", "utf8"))
 const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 
-const out = { rev: 2 }
+const out = { rev: 3 }
 for (const v of ["a", "b"]) {
   const o = loadOld(v).items
   const n = loadNew(v).items

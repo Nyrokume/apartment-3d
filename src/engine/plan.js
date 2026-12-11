@@ -215,7 +215,7 @@ export function buildPlanGroups(ctx) {
       const lw = W - 0.02, lh = Math.min(o.height - 0.02, H);
       const leafMat = isEntr ? mat('graphite') : (o.glass ? smat('glass') : mat('cashmere'));
       const leaf = new THREE.Group();
-      const ud = { door: { wallId: w.id, idx: o.i } };
+      const ud = { door: { wallId: w.id, idx: o.i, id: o.id } };
       const lm = new THREE.Mesh(new THREE.BoxGeometry(lw, lh, 0.04), leafMat); lm.position.set(lw / 2, lh / 2, 0); lm.castShadow = !leafMat.transparent; lm.userData = ud; leaf.add(lm);
       const edge = new THREE.Mesh(new THREE.BoxGeometry(lw, 0.006, 0.05), mat('walnut')); edge.position.set(lw / 2, lh + 0.003, 0); edge.userData = ud; leaf.add(edge);
       if (o.glass) {
@@ -231,6 +231,7 @@ export function buildPlanGroups(ctx) {
         }
       }
       leaf.position.set(hx + dx * 0.01, 0, hz * 0.6); leaf.rotation.y = Math.atan2(-dz, dx);
+      leaf.userData.doorLeaf = { id: o.id, dir, swing, hx, hz: hz * 0.6, angle: a, openAngle: (o.open ?? 90) * DEG };
       g.add(leaf);
       const arcA = (o.open ?? 90) * DEG;
       const pts = [];

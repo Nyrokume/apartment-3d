@@ -82,8 +82,8 @@
   "label": "Прихожая: бра у зеркала",
   "room": "hall",
   "position": {
-   "x": 3.1,
-   "y": 2.38,
+   "x": 1.91,
+   "y": 0.32,
    "z": 1.9
   },
   "color": "#ffd6a0",
@@ -98,7 +98,7 @@
   "position": {
    "x": 6.24,
    "y": 6.3,
-   "z": 2.0
+   "z": 1.75
   },
   "color": "#ffd6a0",
   "intensity": 4
@@ -143,8 +143,8 @@
   "label": "Спальня: у окна",
   "room": "bedroom",
   "position": {
-   "x": 2.3,
-   "y": 6.0,
+   "x": 1.0,
+   "y": 5.75,
    "z": 2.62
   },
   "color": "#ffd6a0",
@@ -175,7 +175,7 @@
   "position": {
    "x": 0.06,
    "y": 5.33,
-   "z": 1.2
+   "z": 1.6
   },
   "color": "#ffd6a0",
   "intensity": 3
@@ -283,12 +283,12 @@
   "room": "kitchen",
   "position": {
    "x": 3.58,
-   "y": 3.4,
+   "y": 3.72,
    "z": 1.44
   },
   "color": "#ffd6a0",
   "intensity": 7,
-  "length": 1.7,
+  "length": 1.1,
   "rotation": 90,
   "facing": "down"
  },
@@ -299,8 +299,8 @@
   "label": "Рабочее место: лампа",
   "room": "bedroom",
   "position": {
-   "x": 0.15,
-   "y": 5.57,
+   "x": 0.45,
+   "y": 5.54,
    "z": 1.2
   },
   "color": "#ffd6a0",
@@ -311,12 +311,12 @@
   "id": "b-ws-monitor",
   "kind": "monitor",
   "group": "work",
-  "label": "Рабочее место: монитор",
+  "label": "Рабочее место: мониторы",
   "room": "bedroom",
   "position": {
-   "x": 0.13,
+   "x": 0.17,
    "y": 6.12,
-   "z": 1.0
+   "z": 1.05
   },
   "color": "#9fc4ff",
   "intensity": 1.5,
@@ -326,16 +326,33 @@
   "id": "b-ws-led",
   "kind": "led",
   "group": "work",
-  "label": "Рабочее место: подсветка полки",
+  "label": "Рабочее место: подсветка полок",
   "room": "bedroom",
   "position": {
-   "x": 0.15,
+   "x": 0.13,
    "y": 6.12,
-   "z": 1.29
+   "z": 1.74
   },
   "color": "#ffd6a0",
   "intensity": 5,
   "length": 0.85,
+  "rotation": 90,
+  "facing": "down"
+ },
+ {
+  "id": "b-ws-desk-led",
+  "kind": "led",
+  "group": "work",
+  "label": "Рабочее место: подсветка под столом",
+  "room": "bedroom",
+  "position": {
+   "x": 0.6,
+   "y": 6.12,
+   "z": 0.7
+  },
+  "color": "#ffd6a0",
+  "intensity": 4,
+  "length": 1.25,
   "rotation": 90,
   "facing": "down"
  }

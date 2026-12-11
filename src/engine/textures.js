@@ -182,6 +182,42 @@ function imageEl(url) {
   return imgCache.get(k);
 }
 
+
+// --- PBR: процедурные карты нормалей и шероховатости (рельеф из яркости узора, ткань — переплетение) ---
+const normalCache = new Map();
+function normalFromCanvas(src, strength = 2) {
+  const n = src.width, ctx = src.getContext('2d'), img = ctx.getImageData(0, 0, n, n).data;
+  const [c, out] = canvas(n); const o = out.createImageData(n, n), d = o.data;
+  const L = (x, y) => { x = (x + n) % n; y = (y + n) % n; const i = (y * n + x) * 4; return (img[i] * 0.3 + img[i + 1] * 0.59 + img[i + 2] * 0.11) / 255; };
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const dx = (L(x + 1, y) - L(x - 1, y)) * strength, dy = (L(x, y + 1) - L(x, y - 1)) * strength;
+    const len = Math.hypot(dx, dy, 1), i = (y * n + x) * 4;
+    d[i] = ((-dx / len) * 0.5 + 0.5) * 255; d[i + 1] = ((dy / len) * 0.5 + 0.5) * 255; d[i + 2] = (1 / len) * 255; d[i + 3] = 255;
+  }
+  out.putImageData(o, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4;
+  return t;
+}
+function patternNormal(pattern, c1, c2) {
+  const key = pattern + '|' + c1 + '|' + c2;
+  if (normalCache.has(key)) return normalCache.get(key);
+  let t = null;
+  try { t = normalFromCanvas(patternTexture(pattern, c1, c2).image, pattern === 'microcement' || pattern === 'plaster' ? 1.2 : 2.5); } catch { t = null; }
+  normalCache.set(key, t); return t;
+}
+let fabricN = null;
+function fabricNormal() {
+  if (fabricN) return fabricN;
+  const [c, ctx] = canvas(128);
+  ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, 128, 128);
+  for (let i = 0; i < 128; i += 4) {
+    ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(0, i, 128, 2);
+    ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(i, 0, 2, 128);
+  }
+  fabricN = normalFromCanvas(c, 3); fabricN.repeat.set(12, 12); return fabricN;
+}
+const NORMAL_PATTERNS = new Set(['planks', 'herringbone', 'chevron', 'microcement', 'plaster', 'tile', 'terrazzo', 'slats', 'brick']);
+
 const ROUGH = { tile: 0.35, planks: 0.6, herringbone: 0.6, chevron: 0.6, terrazzo: 0.45, paint: 0.92, slats: 0.7 };
 const surfCache = new Map();
 // Материал поверхности по спецификации (UV поверхностей заданы в метрах)
@@ -203,6 +239,8 @@ export function surfaceMaterial(spec) {
     const sz = typeof PATTERNS[p].size === 'function' ? PATTERNS[p].size(spec) : PATTERNS[p].size;
     t.repeat.set(1 / (sz[0] * sc), 1 / (sz[1] * sc)); t.rotation = rot;
     m.map = t;
+    const nb = NORMAL_PATTERNS.has(p) && typeof document !== 'undefined' ? patternNormal(p, spec.color, spec.color2) : null;
+    if (nb) { const nt = nb.clone(); nt.needsUpdate = true; nt.repeat.copy(t.repeat); nt.rotation = rot; m.normalMap = nt; m.normalScale.set(0.35, 0.35); }
   }
   m.userData.spec = { pattern: p, color: spec.color };
   surfCache.set(key, m); return m;
@@ -250,7 +288,11 @@ export function mat(key) {
   if (matCache.has(key)) return matCache.get(key);
   const d = PALETTE[key] || PALETTE.white;
   const m = new THREE.MeshStandardMaterial({ color: d.tex ? 0xffffff : d.color, roughness: d.rough, metalness: d.metal || 0 });
-  if (d.tex) m.map = makeTexture(d.tex, d.color);
+  if (d.tex) {
+    m.map = makeTexture(d.tex, d.color);
+    const nb = patternNormal(d.tex === 'wood' ? 'planks' : d.tex, d.color, shade(d.color, -0.2));
+    if (nb) { m.normalMap = nb; m.normalScale.set(0.25, 0.25); }
+  } else if (/^(fabric|linen)/.test(key)) { m.normalMap = fabricNormal(); m.normalScale.set(0.5, 0.5); }
   m.userData.paletteKey = PALETTE[key] ? key : 'white';
   matCache.set(key, m); return m;
 }

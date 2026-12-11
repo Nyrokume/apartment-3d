@@ -1,8 +1,8 @@
 import migration from '@/data/demo-migration.json'
 import type { Item, Project } from './types'
 
-/** Ревизия данных демо-квартиры. 1 — до рабочего места, 2 — с рабочим местом и перестановками в A и B. */
-export const DEMO_REV = 2
+/** Ревизия данных демо-квартиры. 1 — до рабочего места, 2 — с рабочим местом, 3 — рабочее место в спальне-гостиной A. */
+export const DEMO_REV = 3
 
 type Patch = {
   add: Record<string, Item>
