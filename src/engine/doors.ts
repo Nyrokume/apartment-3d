@@ -50,7 +50,7 @@ export function pickDoorFromHits(hits: readonly DoorHit[], wallIds: readonly str
   if (!vis.length) return null
   const first = vis[0]
   const direct = doorInfoOf(first.object)
-  if (direct) return direct.id
+  if (direct) return preferVisibleLeaf(vis, direct, wallIds)
   const di = vis.findIndex((h) => doorInfoOf(h.object))
   if (di < 0) return null
   const door = doorInfoOf(vis[di].object)!
@@ -68,6 +68,32 @@ export function pickDoorFromHits(hits: readonly DoorHit[], wallIds: readonly str
   // дальше — только если всё перед дверью её собственная стена/перемычка (и не дальше SAME_WALL_REACH)
   if (gap <= PICK_SLACK) return door.id
   return sameWall && gap <= SAME_WALL_REACH ? door.id : null
+}
+
+function leafIdOf(o: THREE.Object3D): string | null {
+  for (let n: THREE.Object3D | null = o; n; n = n.parent) {
+    const l = n.userData?.doorLeaf as { id?: string } | undefined
+    if (l?.id) return l.id
+  }
+  return null
+}
+
+/**
+ * Луч сбоку может сначала пройти сквозь невидимую зону клика створки X, а видимая створка Y той же стены (открытая, повёрнутая)
+ * стоит дальше. Если между ними только куски стен, выбираем видимую Y, по которой пользователь и целится.
+ */
+function preferVisibleLeaf(vis: readonly DoorHit[], first: { id: string; wallId?: string }, wallIds: readonly string[]): string {
+  if (vis[0].object.visible) return first.id // первая — сама видимая створка
+  const wi = first.wallId ? wallIds.indexOf(first.wallId) : -1
+  if (wi < 0) return first.id
+  for (let i = 1; i < vis.length; i++) {
+    const o = vis[i].object
+    const leaf = o.visible ? leafIdOf(o) : null
+    if (leaf) return leaf !== first.id && wallIdxOf(o) === wi ? leaf : first.id
+    if (doorInfoOf(o)) continue // другие невидимые зоны клика
+    if (wallIdxOf(o) === undefined || isItem(o)) return first.id
+  }
+  return first.id
 }
 
 /** Переключить набор состояний на другой вариант (углы дверей каждого варианта сохраняются). */
