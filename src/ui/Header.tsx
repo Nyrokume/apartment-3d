@@ -1,4 +1,4 @@
-import { BoxIcon, DownloadIcon, EllipsisIcon, FolderOpenIcon, FootprintsIcon, ImageIcon, LayoutPanelLeftIcon, MapIcon, Redo2Icon, RotateCcwIcon, Undo2Icon } from "lucide-react"
+import { BoxIcon, DownloadIcon, EllipsisIcon, FolderOpenIcon, FootprintsIcon, ApertureIcon, ImageIcon, LayoutPanelLeftIcon, MapIcon, Redo2Icon, RotateCcwIcon, Undo2Icon } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Kbd } from "@/components/ui/kbd"
@@ -9,6 +9,9 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { selectCanRedo, selectCanUndo, useProject, useUi, type ViewMode } from "@/store"
 import { LightingSwitch, StyleSwitch } from "./StyleLightControls"
+import { lockPointer } from "@/engine/runtime"
+
+const coarse = typeof matchMedia !== "undefined" && matchMedia("(pointer: coarse)").matches
 
 export function ModeSwitch({ compact = false }: { compact?: boolean }) {
   const mode = useUi((s) => s.mode)
@@ -18,7 +21,12 @@ export function ModeSwitch({ compact = false }: { compact?: boolean }) {
       type="single"
       variant="outline"
       value={mode}
-      onValueChange={(v) => v && setMode(v as ViewMode)}
+      onValueChange={(v) => {
+        if (!v) return
+        // Pointer lock разрешён только в обработчике клика — берём его сразу, если 3D-сцена уже открыта.
+        if (v === "walk" && !coarse) lockPointer()
+        setMode(v as ViewMode)
+      }}
       aria-label="Режим просмотра"
       className={compact ? "bg-background" : undefined}
     >
@@ -73,6 +81,8 @@ export function UndoRedo() {
 }
 
 function ProjectMenu({ mobile }: { mobile: boolean }) {
+  const mode = useUi((s) => s.mode)
+  const setPhotoOpen = useUi((s) => s.setPhotoOpen)
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -87,6 +97,7 @@ function ProjectMenu({ mobile }: { mobile: boolean }) {
         )}
         {mobile && <DropdownMenuSeparator />}
         <DropdownMenuItem onSelect={exportPng}><ImageIcon />Скачать картинку</DropdownMenuItem>
+        <DropdownMenuItem disabled={mode === "plan"} onSelect={() => setPhotoOpen(true)}><ApertureIcon />Фото-рендер…</DropdownMenuItem>
         <DropdownMenuItem onSelect={exportJson}><DownloadIcon />Скачать проект</DropdownMenuItem>
         <DropdownMenuItem onSelect={importJson}><FolderOpenIcon />Открыть проект…</DropdownMenuItem>
         <DropdownMenuSeparator />

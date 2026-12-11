@@ -68,9 +68,9 @@
   "label": "Прихожая: бра",
   "room": "hall",
   "position": {
-   "x": 2.06,
-   "y": 1.2,
-   "z": 1.85
+   "x": 2.38,
+   "y": 0.34,
+   "z": 1.9
   },
   "color": "#ffd6a0",
   "intensity": 4
@@ -130,7 +130,7 @@
   "position": {
    "x": 0.06,
    "y": 6.5,
-   "z": 2.0
+   "z": 1.75
   },
   "color": "#ffd6a0",
   "intensity": 4
@@ -159,8 +159,8 @@
   "label": "Комната: люстра",
   "room": "bedroom",
   "position": {
-   "x": 1.5,
-   "y": 3.7,
+   "x": 1.4,
+   "y": 2.9,
    "z": 2.62
   },
   "color": "#ffd6a0",
@@ -184,29 +184,14 @@
   "itemId": "i57"
  },
  {
-  "id": "a-bed-lamp-1",
-  "kind": "desk",
-  "group": "accent",
-  "label": "Комната: ночник левый",
-  "room": "bedroom",
-  "position": {
-   "x": 0.2,
-   "y": 2.65,
-   "z": 0.85
-  },
-  "color": "#ffd6a0",
-  "intensity": 3,
-  "itemId": "i47"
- },
- {
   "id": "a-bed-lamp-2",
   "kind": "desk",
   "group": "accent",
-  "label": "Комната: ночник правый",
+  "label": "Комната: ночник",
   "room": "bedroom",
   "position": {
    "x": 0.2,
-   "y": 4.75,
+   "y": 3.225,
    "z": 0.85
   },
   "color": "#ffd6a0",
@@ -221,12 +206,12 @@
   "room": "bedroom",
   "position": {
    "x": 0.08,
-   "y": 3.7,
+   "y": 2.3,
    "z": 1.06
   },
   "color": "#ffd6a0",
   "intensity": 5,
-  "length": 1.6,
+  "length": 1.4,
   "rotation": 90,
   "facing": "up"
  },
@@ -283,8 +268,8 @@
   "label": "Кухня: торшер",
   "room": "kitchen",
   "position": {
-   "x": 5.9,
-   "y": 6.85,
+   "x": 4.4,
+   "y": 6.9,
    "z": 1.3
   },
   "color": "#ffd6a0",
@@ -313,10 +298,10 @@
   "kind": "desk",
   "group": "work",
   "label": "Рабочее место: лампа",
-  "room": "kitchen",
+  "room": "bedroom",
   "position": {
-   "x": 3.4,
-   "y": 5.75,
+   "x": 2.7,
+   "y": 4.52,
    "z": 1.2
   },
   "color": "#ffd6a0",
@@ -327,12 +312,12 @@
   "id": "a-ws-monitor",
   "kind": "monitor",
   "group": "work",
-  "label": "Рабочее место: монитор",
-  "room": "kitchen",
+  "label": "Рабочее место: мониторы",
+  "room": "bedroom",
   "position": {
-   "x": 3.38,
-   "y": 6.3,
-   "z": 1.0
+   "x": 2.98,
+   "y": 5.1,
+   "z": 1.05
   },
   "color": "#9fc4ff",
   "intensity": 1.5,
@@ -342,16 +327,33 @@
   "id": "a-ws-led",
   "kind": "led",
   "group": "work",
-  "label": "Рабочее место: подсветка полки",
-  "room": "kitchen",
+  "label": "Рабочее место: подсветка полок",
+  "room": "bedroom",
   "position": {
-   "x": 3.4,
-   "y": 6.3,
-   "z": 1.29
+   "x": 3.02,
+   "y": 5.1,
+   "z": 1.74
   },
   "color": "#ffd6a0",
   "intensity": 5,
   "length": 0.85,
+  "rotation": 90,
+  "facing": "down"
+ },
+ {
+  "id": "a-ws-desk-led",
+  "kind": "led",
+  "group": "work",
+  "label": "Рабочее место: подсветка под столом",
+  "room": "bedroom",
+  "position": {
+   "x": 2.55,
+   "y": 5.1,
+   "z": 0.7
+  },
+  "color": "#ffd6a0",
+  "intensity": 4,
+  "length": 1.25,
   "rotation": 90,
   "facing": "down"
  }

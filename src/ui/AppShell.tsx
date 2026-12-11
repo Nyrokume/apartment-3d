@@ -16,7 +16,8 @@ import { Header, ModeSwitch } from "./Header"
 import { Preloader } from "./Preloader"
 import { PropertiesPanel } from "./PropertiesPanel"
 import { useShortcuts } from "./useShortcuts"
-import { ViewportTools, ViewSettings, WalkJoystick } from "./ViewControls"
+import { ViewportTools, ViewSettings } from "./ViewControls"
+import { WalkHint } from "./WalkHint"
 import { catalog } from "@/data"
 import { startAutosave } from "@/store/actions"
 
@@ -40,10 +41,16 @@ class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean
 }
 
 // 3D-чанк грузится отдельно: оболочка и 2D-план работают, пока он качается (и без WebGL).
+const coarsePointer = typeof matchMedia !== "undefined" && matchMedia("(pointer: coarse)").matches
+
+// Диалог фото-рендера (radix radio/progress) грузится при первом открытии.
+const PhotoDialog = lazy(() => import("./PhotoDialog").then((m) => ({ default: m.PhotoDialog })))
+
 const Viewport3D = lazy(() => import("@/scene/Viewport3D").then((m) => ({ default: m.Viewport3D })))
 
 function Viewport({ onReady, mobile }: { onReady: () => void; mobile: boolean }) {
   const mode = useUi((s) => s.mode)
+  const photoOpen = useUi((s) => s.photoOpen)
   useEffect(() => {
     if (mode === "plan") onReady()
   }, [mode, onReady])
@@ -57,7 +64,12 @@ function Viewport({ onReady, mobile }: { onReady: () => void; mobile: boolean })
         </SceneBoundary>
       )}
       <ViewportTools mobile={mobile} />
-      {mode === "walk" && mobile && <WalkJoystick />}
+      {mode === "walk" && !mobile && !coarsePointer && <WalkHint />}
+      {photoOpen && (
+        <Suspense fallback={null}>
+          <PhotoDialog />
+        </Suspense>
+      )}
       <ContextPanel />
     </div>
   )

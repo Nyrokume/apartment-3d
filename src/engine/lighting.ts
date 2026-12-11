@@ -101,6 +101,22 @@ function indexOf(variantId: string) {
   }
   return e
 }
+/** Самый яркий точечный светильник каждой комнаты — для low/телефона. */
+const allowedCache = new Map<string, Set<string>>()
+export function allowedLights(variantId: string): Set<string> {
+  let s = allowedCache.get(variantId)
+  if (!s) {
+    const best = new Map<string, LightFixture>()
+    for (const f of getFixtures(variantId)) {
+      if (f.kind === 'led' || f.kind === 'monitor') continue
+      const b = best.get(f.room)
+      if (!b || f.intensity > b.intensity) best.set(f.room, f)
+    }
+    s = new Set([...best.values()].map((f) => f.id))
+    allowedCache.set(variantId, s)
+  }
+  return s
+}
 const BG: Record<LightingMode, string> = { day: '#e9e5df', evening: '#3a332c', night: '#07080b' }
 
 function lightColor(f: LightFixture | undefined, kind: string | undefined) {
@@ -124,7 +140,9 @@ registerEnforcer('lighting', (scene, gl) => {
   }
   scene.background = bgColor.set(BG[mode])
   scene.environmentIntensity = mode === 'day' ? 0.35 : mode === 'evening' ? 0.05 : 0.012
-  gl.toneMappingExposure = mode === 'day' ? 0.92 : mode === "evening" ? 1.0 : 0.95
+  gl.toneMappingExposure = (mode === 'day' ? 0.92 : mode === "evening" ? 1.0 : 0.95) * engineState.exposure
+  const allowed = allowedLights(engineState.variantId)
+  const lowCap = engineState.mobile || engineState.quality === 'low'
   scene.traverse((o) => {
     if ((o as THREE.GridHelper).type === 'GridHelper') o.visible = mode === 'day'
     const light = o as THREE.Light
@@ -134,9 +152,11 @@ registerEnforcer('lighting', (scene, gl) => {
         const on = f ? !engineState.off.has(f.id) : true
         const kind = f?.kind ?? (o.userData.glow ? 'monitor' : undefined)
         // RectAreaLight дорог для мобильного GPU: на телефоне ленты светятся только эмиссивной полосой
-        light.visible = mode !== 'day' && !(engineState.mobile && (light as THREE.RectAreaLight).isRectAreaLight)
+        // на телефоне и в low — один источник на комнату (самый яркий, с запасом яркости), остальные только светятся эмиссией
+        const capped = lowCap && (!f || !allowed.has(f.id))
+        light.visible = mode !== 'day' && !capped && !(lowCap && (light as THREE.RectAreaLight).isRectAreaLight)
         const base = f?.intensity ?? (kind === 'monitor' ? 1.2 : 4)
-        light.intensity = on ? base * k * p.light.intensity : 0
+        light.intensity = on ? base * k * p.light.intensity * (lowCap ? 1.7 : 1) : 0
         light.color.set(lightColor(f, kind))
         const cs = shadows && !!f?.castShadow && (light as THREE.PointLight).isPointLight
         if (light.castShadow !== cs) {

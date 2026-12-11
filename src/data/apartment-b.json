@@ -710,10 +710,10 @@
   "i33": {
    "id": "i33",
    "catalogId": "mirror",
-   "x": 3.135,
-   "y": 2.05,
+   "x": 1.87,
+   "y": 0.32,
    "elevation": 0.5,
-   "rotation": -90,
+   "rotation": 90,
    "size": {
     "w": 0.5,
     "d": 0.03,
@@ -990,8 +990,8 @@
   "i77": {
    "id": "i77",
    "catalogId": "ceiling_lamp",
-   "x": 2.3,
-   "y": 6,
+   "x": 1.0,
+   "y": 5.75,
    "elevation": 2.62,
    "rotation": 0,
    "size": {
@@ -1005,21 +1005,7 @@
    "id": "i78",
    "catalogId": "k_sink",
    "x": 3.55,
-   "y": 2.85,
-   "elevation": 0,
-   "rotation": 90,
-   "size": {
-    "w": 0.6,
-    "d": 0.6,
-    "h": 0.9
-   },
-   "materials": {}
-  },
-  "i79": {
-   "id": "i79",
-   "catalogId": "k_base",
-   "x": 3.55,
-   "y": 3.45,
+   "y": 3.44,
    "elevation": 0,
    "rotation": 90,
    "size": {
@@ -1033,7 +1019,7 @@
    "id": "i80",
    "catalogId": "k_base",
    "x": 3.55,
-   "y": 4,
+   "y": 3.99,
    "elevation": 0,
    "rotation": 90,
    "size": {
@@ -1047,7 +1033,7 @@
    "id": "i81",
    "catalogId": "k_hob",
    "x": 3.55,
-   "y": 4.55,
+   "y": 4.54,
    "elevation": 0,
    "rotation": 90,
    "size": {
@@ -1061,7 +1047,7 @@
    "id": "i82",
    "catalogId": "k_tall",
    "x": 3.56,
-   "y": 5.15,
+   "y": 2.84,
    "elevation": 0,
    "rotation": 90,
    "size": {
@@ -1075,21 +1061,7 @@
    "id": "i83",
    "catalogId": "k_wall",
    "x": 3.425,
-   "y": 2.85,
-   "elevation": 1.45,
-   "rotation": 90,
-   "size": {
-    "w": 0.6,
-    "d": 0.35,
-    "h": 0.72
-   },
-   "materials": {}
-  },
-  "i84": {
-   "id": "i84",
-   "catalogId": "k_wall",
-   "x": 3.425,
-   "y": 3.45,
+   "y": 3.44,
    "elevation": 1.45,
    "rotation": 90,
    "size": {
@@ -1103,7 +1075,7 @@
    "id": "i85",
    "catalogId": "k_wall",
    "x": 3.425,
-   "y": 4,
+   "y": 3.99,
    "elevation": 1.45,
    "rotation": 90,
    "size": {
@@ -1117,7 +1089,7 @@
    "id": "i86",
    "catalogId": "k_hood",
    "x": 3.475,
-   "y": 4.55,
+   "y": 4.54,
    "elevation": 1.6,
    "rotation": 90,
    "size": {
@@ -1368,36 +1340,36 @@
   "ws-monitor": {
    "id": "ws-monitor",
    "catalogId": "ws_monitor",
-   "x": 0.13,
+   "x": 0.17,
    "y": 6.12,
    "elevation": 0.75,
    "rotation": 90,
    "size": {
-    "w": 0.85,
-    "d": 0.22,
-    "h": 0.5
+    "w": 1.1,
+    "d": 0.25,
+    "h": 0.62
    },
    "materials": {}
   },
   "ws-keyboard": {
    "id": "ws-keyboard",
    "catalogId": "ws_keyboard",
-   "x": 0.47,
+   "x": 0.5,
    "y": 6.12,
    "elevation": 0.75,
    "rotation": 90,
    "size": {
-    "w": 0.62,
-    "d": 0.26,
-    "h": 0.03
+    "w": 0.8,
+    "d": 0.32,
+    "h": 0.04
    },
    "materials": {}
   },
   "ws-lamp": {
    "id": "ws-lamp",
    "catalogId": "ws_lamp",
-   "x": 0.15,
-   "y": 5.57,
+   "x": 0.45,
+   "y": 5.54,
    "elevation": 0.75,
    "rotation": 90,
    "size": {
@@ -1410,14 +1382,14 @@
   "ws-pc": {
    "id": "ws-pc",
    "catalogId": "ws_pc",
-   "x": 0.255,
-   "y": 6.67,
+   "x": 0.26,
+   "y": 6.68,
    "elevation": 0,
    "rotation": 90,
    "size": {
-    "w": 0.21,
-    "d": 0.45,
-    "h": 0.46
+    "w": 0.22,
+    "d": 0.46,
+    "h": 0.48
    },
    "materials": {}
   },
@@ -1426,12 +1398,26 @@
    "catalogId": "ws_shelf",
    "x": 0.12,
    "y": 6.12,
-   "elevation": 1.3,
+   "elevation": 1.75,
    "rotation": 90,
    "size": {
     "w": 0.9,
     "d": 0.24,
     "h": 0.36
+   },
+   "materials": {}
+  },
+  "ws-acoustic": {
+   "id": "ws-acoustic",
+   "catalogId": "ws_acoustic",
+   "x": 0.02,
+   "y": 6.12,
+   "elevation": 1.0,
+   "rotation": 90,
+   "size": {
+    "w": 1.2,
+    "d": 0.04,
+    "h": 0.6
    },
    "materials": {}
   }

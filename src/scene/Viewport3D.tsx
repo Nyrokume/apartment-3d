@@ -1,22 +1,38 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber"
 import { OrbitControls, PerformanceMonitor } from "@react-three/drei"
 import type { OrbitControls as OrbitImpl } from "three-stdlib"
 import * as THREE from "three"
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js"
 import { buildPlanGroups, disposeGroup } from "@/engine/plan.js"
-import { buildItem, CATALOG } from "@/engine/furniture.js"
+import { buildItem, CATALOG, disposeItem } from "@/engine/furniture.js"
 import { toLegacyItem, toLegacyPlan, type LegacyPlan } from "@/engine/adapter"
-import { engine, walkInput } from "@/engine/runtime"
+import { engine } from "@/engine/runtime"
+import { pickDoorId, resetDoors, toggleDoor } from "@/engine/doors"
 import { planBounds } from "@/domain/geometry"
-import type { Item } from "@/domain/types"
+import type { Item, Variant } from "@/domain/types"
 import { selectActiveVariant, selectLighting, selectLightsOff, selectStyle, useProject, useUi } from "@/store"
 import { useIsMobile } from "@/hooks/useMedia"
 import { StyleLightingBridge } from "./StyleLightingBridge"
+import { DoorAnimator } from "./DoorAnimator"
+
+// Rapier (~2 МБ wasm), N8AO и композер грузятся отдельными чанками только когда нужны.
+type WalkProps = { variant: Variant; onExit: () => void }
+const Walk = lazy(() =>
+  import("@/engine/physics").then((m) => ({
+    default: ({ variant, onExit }: WalkProps) => (
+      <m.PhysicsWorld enabled variant={variant}>
+        <m.WalkController enabled variant={variant} spawn={m.getSpawn(variant)} onExit={onExit} />
+      </m.PhysicsWorld>
+    ),
+  })),
+)
+const Pipeline = lazy(() => import("./RenderPipeline").then((m) => ({ default: m.RenderPipeline })))
 
 const coarse = typeof matchMedia !== "undefined" && matchMedia("(pointer: coarse)").matches
 const ACCENT = "#ff5a1f"
 const DEG = Math.PI / 180
+const QUALITY_DPR = { low: 1, medium: 1.5, high: 2 } as const
 const snap = (v: number) => Math.round(v / 0.05) * 0.05
 
 function useLegacyPlan() {
@@ -57,7 +73,7 @@ function ItemsLayer({ items, ceiling }: { items: Record<string, Item>; ceiling: 
     for (const [id, e] of c) {
       if (!items[id]) {
         root.remove(e.obj)
-        e.obj.traverse((o) => (o as THREE.Mesh).geometry?.dispose())
+        disposeItem(e.obj)
         c.delete(id)
       }
     }
@@ -69,7 +85,7 @@ function ItemsLayer({ items, ceiling }: { items: Record<string, Item>; ceiling: 
       if (!e || !sameGeom) {
         if (e) {
           root.remove(e.obj)
-          e.obj.traverse((o) => (o as THREE.Mesh).geometry?.dispose())
+          disposeItem(e.obj)
         }
         const obj = new THREE.Group()
         const g = buildItem(toLegacyItem(it), ceiling)
@@ -108,7 +124,7 @@ function ItemsLayer({ items, ceiling }: { items: Record<string, Item>; ceiling: 
     invalidate()
   }, [items, ceiling, view, mode, selId, root, invalidate])
 
-  useEffect(() => () => cache.current.forEach((e) => e.obj.traverse((o) => (o as THREE.Mesh).geometry?.dispose())), [])
+  useEffect(() => () => cache.current.forEach((e) => disposeItem(e.obj)), [])
   return <primitive object={root} />
 }
 
@@ -208,102 +224,11 @@ function MeasureLayer() {
   )
 }
 
-function blocked(lp: LegacyPlan, x: number, z: number, doorsOpen: boolean) {
-  const R = 0.22
-  for (const w of lp.walls) {
-    const L = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1])
-    if (L < 0.02) continue
-    const ux = (w.b[0] - w.a[0]) / L, uy = (w.b[1] - w.a[1]) / L, dx = x - w.a[0], dy = z - w.a[1]
-    const s = dx * ux + dy * uy, d = Math.abs(-dx * uy + dy * ux)
-    if (s < -w.t / 2 - R || s > L + w.t / 2 + R || d > w.t / 2 + R) continue
-    const pass = w.openings.some((o) => o.type !== "window" && (o.type === "passage" || (doorsOpen && !o.closed && (o.open ?? 90) > 20)) && s > o.offset + 0.1 && s < o.offset + o.width - 0.1)
-    if (!pass) return true
-  }
-  for (const e of lp.extras) if (e.type === "shaft" && Math.abs(x - e.x) < e.w / 2 + R && Math.abs(z - e.y) < e.d / 2 + R) return true
-  return false
-}
-
-/** Прогулка: WASD + мышь в PointerLock на десктопе; джойстик и перетаскивание на телефоне. */
-function WalkControls({ lp, start }: { lp: LegacyPlan; start: [number, number] }) {
-  const { camera, gl } = useThree()
-  const doorsOpen = useUi((s) => s.view.doorsOpen)
-  const st = useRef({ yaw: Math.PI, pitch: 0, keys: new Set<string>() })
-  useEffect(() => {
-    const cam = camera as THREE.PerspectiveCamera
-    const saved = { pos: cam.position.clone(), quat: cam.quaternion.clone(), fov: cam.fov }
-    cam.position.set(start[0], 1.6, start[1])
-    cam.fov = 70
-    cam.updateProjectionMatrix()
-    st.current.yaw = Math.PI
-    st.current.pitch = 0
-    const el = gl.domElement
-    const kd = (e: KeyboardEvent) => st.current.keys.add(e.code)
-    const ku = (e: KeyboardEvent) => st.current.keys.delete(e.code)
-    const look = (dx: number, dy: number) => {
-      st.current.yaw -= dx * 0.0025
-      st.current.pitch = Math.max(-1.3, Math.min(1.3, st.current.pitch - dy * 0.0025))
-    }
-    const mm = (e: MouseEvent) => document.pointerLockElement === el && look(e.movementX, e.movementY)
-    const click = () => !coarse && el.requestPointerLock?.()?.catch?.(() => {})
-    let last: { id: number; x: number; y: number } | null = null
-    const pd = (e: PointerEvent) => e.pointerType !== "mouse" && (last = { id: e.pointerId, x: e.clientX, y: e.clientY })
-    const pm = (e: PointerEvent) => {
-      if (!last || last.id !== e.pointerId) return
-      look((e.clientX - last.x) * 1.6, (e.clientY - last.y) * 1.6)
-      last = { id: e.pointerId, x: e.clientX, y: e.clientY }
-    }
-    const pu = () => (last = null)
-    window.addEventListener("keydown", kd)
-    window.addEventListener("keyup", ku)
-    document.addEventListener("mousemove", mm)
-    el.addEventListener("click", click)
-    el.addEventListener("pointerdown", pd)
-    el.addEventListener("pointermove", pm)
-    window.addEventListener("pointerup", pu)
-    return () => {
-      window.removeEventListener("keydown", kd)
-      window.removeEventListener("keyup", ku)
-      document.removeEventListener("mousemove", mm)
-      el.removeEventListener("click", click)
-      el.removeEventListener("pointerdown", pd)
-      el.removeEventListener("pointermove", pm)
-      window.removeEventListener("pointerup", pu)
-      if (document.pointerLockElement === el) document.exitPointerLock()
-      cam.position.copy(saved.pos)
-      cam.quaternion.copy(saved.quat)
-      cam.fov = saved.fov
-      cam.updateProjectionMatrix()
-    }
-  }, [camera, gl, start])
-  useFrame((_, dt) => {
-    const s = st.current, K = s.keys
-    dt = Math.min(dt, 0.05)
-    const f = [-Math.sin(s.yaw), -Math.cos(s.yaw)], r = [Math.cos(s.yaw), -Math.sin(s.yaw)]
-    let fw = walkInput.y, sd = walkInput.x
-    if (K.has("KeyW") || K.has("ArrowUp")) fw += 1
-    if (K.has("KeyS") || K.has("ArrowDown")) fw -= 1
-    if (K.has("KeyA") || K.has("ArrowLeft")) sd -= 1
-    if (K.has("KeyD") || K.has("ArrowRight")) sd += 1
-    const mx = f[0] * fw + r[0] * sd, mz = f[1] * fw + r[1] * sd
-    const len = Math.hypot(mx, mz)
-    if (len > 0.01) {
-      const sp = ((K.has("ShiftLeft") || K.has("ShiftRight") ? 2.8 : 1.4) * dt * Math.min(1, len)) / len
-      const nx = camera.position.x + mx * sp, nz = camera.position.z + mz * sp
-      if (!blocked(lp, nx, camera.position.z, doorsOpen)) camera.position.x = nx
-      if (!blocked(lp, camera.position.x, nz, doorsOpen)) camera.position.z = nz
-    }
-    camera.position.y = 1.6
-    camera.rotation.set(s.pitch, s.yaw, 0, "YXZ")
-  })
-  return null
-}
-
 function Scene() {
   const variant = useProject(selectActiveVariant)
   const moveItem = useProject((s) => s.moveItem)
   const beginGesture = useProject((s) => s.beginGesture)
   const endGesture = useProject((s) => s.endGesture)
-  const apply = useProject((s) => s.apply)
   const selection = useUi((s) => s.selection)
   const select = useUi((s) => s.select)
   const mode = useUi((s) => s.mode)
@@ -319,11 +244,31 @@ function Scene() {
   const b = useMemo(() => planBounds(variant.plan), [variant.plan])
   const center = useMemo(() => new THREE.Vector3((b.minX + b.maxX) / 2, 0, (b.minY + b.maxY) / 2), [b])
   const selectedItem = selection?.kind === "item" ? (variant.items[selection.id] ?? null) : null
-  const walkStart = useMemo<[number, number]>(() => {
-    const entr = Object.values(variant.plan.rooms).find((r) => /прих|холл|корид/i.test(r.name)) ?? Object.values(variant.plan.rooms)[0]
-    const xs = entr.polygon.map((p) => p[0]), ys = entr.polygon.map((p) => p[1])
-    return [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2]
-  }, [variant.plan])
+  const variantId = useProject((s) => s.activeVariantId)
+  const setMode = useUi((s) => s.setMode)
+  const renderQuality = useUi((s) => s.renderQuality)
+  const bloomPref = useUi((s) => s.bloom)
+  const mobile = useIsMobile()
+  const exitWalk = useMemo(() => () => setMode(useUi.getState().prevMode), [setMode])
+
+  useEffect(() => {
+    resetDoors()
+    invalidate()
+  }, [variantId, invalidate])
+
+  // Прогулка на десктопе: щелчок по сцене захватывает мышь (кнопка «Прогулка» делает это сама, если сцена уже есть).
+  useEffect(() => {
+    if (mode !== "walk" || coarse) return
+    const el = gl.domElement
+    const lock = () => {
+      if (document.pointerLockElement !== el) void el.requestPointerLock()?.catch?.(() => {})
+    }
+    el.addEventListener("click", lock)
+    return () => {
+      el.removeEventListener("click", lock)
+      if (document.pointerLockElement === el) document.exitPointerLock()
+    }
+  }, [mode, gl])
 
   useEffect(() => useProject.subscribe(() => invalidate()), [invalidate])
   useEffect(() => useUi.subscribe(() => invalidate()), [invalidate])
@@ -333,8 +278,12 @@ function Scene() {
       gl.render(scene, camera)
       return gl.domElement.toDataURL("image/png")
     }
-    return () => void (engine.capture = null)
-  }, [gl, scene, camera])
+    engine.three = { scene, gl, camera, invalidate }
+    return () => {
+      engine.capture = null
+      engine.three = null
+    }
+  }, [gl, scene, camera, invalidate])
 
   useEffect(() => {
     if (mode === "walk") return
@@ -380,16 +329,12 @@ function Scene() {
       if (hit) addMeasurePoint([snap(hit.x), snap(hit.z)])
       return
     }
-    const ud = pick(e as unknown as ThreeEvent<PointerEvent>)
-    if (ud.door) {
-      const w = lp.walls.find((x) => x.id === ud.door.wallId)
-      const op = w?.openings[ud.door.idx]
-      if (op) apply(op.closed ? "Дверь открыта" : "Дверь закрыта", (p) => {
-        const o = p.variants[useProject.getState().activeVariantId].plan.openings[op.id]
-        o.closed = !o.closed
-      })
+    const doorId = pickDoorId(e.object)
+    if (doorId) {
+      toggleDoor(doorId, scene)
       return
     }
+    const ud = pick(e as unknown as ThreeEvent<PointerEvent>)
     if (ud.roomId) return select({ kind: "room", id: ud.roomId })
     if (!ud.itemId) select(null)
   }
@@ -425,8 +370,14 @@ function Scene() {
       )}
       <MeasureLayer />
       <AnchorTracker item={mode === "walk" ? null : selectedItem} />
+      <DoorAnimator />
+      <Suspense fallback={null}>
+        <Pipeline quality={renderQuality} bloom={bloomPref ?? !(mobile || coarse)} />
+      </Suspense>
       {mode === "walk" ? (
-        <WalkControls lp={lp} start={walkStart} />
+        <Suspense fallback={null}>
+          <Walk variant={variant} onExit={exitWalk} />
+        </Suspense>
       ) : (
         <OrbitControls ref={controls as never} makeDefault enabled={!dragId} enableDamping maxPolarAngle={1.5} minDistance={1.5} maxDistance={35} target={[center.x, 0.4, center.z + 0.2]} />
       )}
@@ -447,8 +398,11 @@ function StyleAndLighting() {
 }
 
 export function Viewport3D({ onReady }: { onReady?: () => void }) {
-  const [dpr, setDpr] = useState(coarse ? 1.5 : 2)
+  const quality = useUi((s) => s.renderQuality)
+  const [declined, setDeclined] = useState(false)
   const mode = useUi((s) => s.mode)
+  // Тот же потолок, что ставит RenderPipeline, чтобы ресайз холста не спорил с ним; при просадке FPS — 1.
+  const dpr = declined ? 1 : QUALITY_DPR[quality]
   return (
     <Canvas
       frameloop={mode === "walk" ? "always" : "demand"}
@@ -460,7 +414,7 @@ export function Viewport3D({ onReady }: { onReady?: () => void }) {
       aria-label="3D-вид квартиры"
       className="touch-none"
     >
-      <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(coarse ? 1.5 : 2)} />
+      <PerformanceMonitor onDecline={() => setDeclined(true)} onIncline={() => setDeclined(false)} />
       <Scene />
       <StyleAndLighting />
     </Canvas>
