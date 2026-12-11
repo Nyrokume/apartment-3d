@@ -198,15 +198,20 @@ export function buildPlanGroups(ctx) {
     const isEntr = o.type === 'entrance';
     const jm = isEntr ? mat('graphite') : paintMaterial('#f4f2ee', 0.5);
     const head = Math.min(o.height, H);
-    add(jm, 0.04, head, t + 0.02, -W / 2 - 0.02, 0, 0);
-    add(jm, 0.04, head, t + 0.02, W / 2 + 0.02, 0, 0);
+    // двустворчатые (французские) двери — два соседних проёма: общего откоса/наличника посередине нет
+    const near = (a, b) => Math.abs(a - b) < 0.015;
+    const leftN = (w.openings || []).some((q) => q !== o && q.type === o.type && near(q.offset + q.width, o.offset));
+    const rightN = (w.openings || []).some((q) => q !== o && q.type === o.type && near(o.offset + W, q.offset));
+    if (!leftN) add(jm, 0.04, head, t + 0.02, -W / 2 - 0.02, 0, 0);
+    if (!rightN) add(jm, 0.04, head, t + 0.02, W / 2 + 0.02, 0, 0);
     if (o.height < H) add(jm, W + 0.08, 0.04, t + 0.02, 0, o.height, 0);
     if (o.type === 'door' || isEntr) {
       const cw = 0.07, cd = 0.015;
       for (const s of [-1, 1]) {
         const z = s * (t / 2 + cd / 2);
-        add(jm, cw, head, cd, -W / 2 - cw / 2, 0, z); add(jm, cw, head, cd, W / 2 + cw / 2, 0, z);
-        if (o.height + cw < H) add(jm, W + 2 * cw, cw, cd, 0, o.height, z);
+        if (!leftN) add(jm, cw, head, cd, -W / 2 - cw / 2, 0, z);
+        if (!rightN) add(jm, cw, head, cd, W / 2 + cw / 2, 0, z);
+        if (o.height + cw < H) add(jm, W + (leftN ? 0 : cw) + (rightN ? 0 : cw), cw, cd, ((rightN ? 0 : cw) - (leftN ? 0 : cw)) / 2, o.height, z);
       }
       const swing = o.swing || 1, hingeStart = (o.hinge || 'start') === 'start';
       const hx = hingeStart ? -W / 2 : W / 2, dir = hingeStart ? 1 : -1, a = doorAngle(o) * DEG;

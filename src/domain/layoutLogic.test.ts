@@ -12,7 +12,7 @@ import lb from "@/data/lighting-b.json"
 type V2 = [number, number]
 interface It { id: string; catalogId: string; x: number; y: number; elevation: number; rotation: number; size: { w: number; d: number; h: number }; materials: Record<string, unknown> }
 interface Fx { id: string; kind: string; group: string; room: string; position: { x: number; y: number; z: number }; itemId?: string; length?: number }
-interface Ap { plan: { ceilingHeight: number; rooms: Record<string, { polygon: V2[] }>; corners: Record<string, { x: number; y: number }>; walls: Record<string, { a: string; b: string; thickness: number }>; openings: Record<string, { id: string; wallId: string; kind: string; offset: number; width: number }> }; items: Record<string, It> }
+interface Ap { plan: { ceilingHeight: number; rooms: Record<string, { polygon: V2[] }>; corners: Record<string, { x: number; y: number }>; walls: Record<string, { a: string; b: string; thickness: number }>; openings: Record<string, { id: string; wallId: string; kind: string; offset: number; width: number; hinge?: string; swing?: number; openAngle?: number }> }; items: Record<string, It> }
 
 const VARIANTS = [["A", a as unknown as Ap, la as unknown as Fx[]], ["B", b as unknown as Ap, lb as unknown as Fx[]]] as const
 const rad = (d: number) => (d * Math.PI) / 180
@@ -195,6 +195,48 @@ describe.each(VARIANTS)("логика расстановки — вариант 
       for (const t of tall) if ((o.kind !== "window" || t.size.h >= 1.6) && overlap(rect(t), r)) bad.push(t.id + " " + t.catalogId + " закрывает " + o.id)
     }
     for (const rd of byCat(v, "radiator")) for (const t of tall) if (rectGap(rect(rd), rect(t)) < 0.1) bad.push(t.id + " закрывает радиатор")
+    if (bad.length) console.log("BAD", _n, bad.join(" | "))
+    expect(bad).toEqual([])
+  })
+  it("распашка дверей свободна: в секторе открывания нет мебели (французские двери на лоджию — обе створки)", () => {
+    const bad: string[] = []
+    const FLAT = new Set(["rug", "ceiling_lamp", "pendant", "pendant_linear", "art", "mirror", "coat_rack", "towel_rail", "tv", "ws_shelf", "ws_acoustic", "k_wall", "k_hood", "curtain"])
+    for (const o of Object.values(v.plan.openings).filter((o) => o.kind === "door" || o.kind === "entrance")) {
+      const w = v.plan.walls[o.wallId], A = v.plan.corners[w.a], B = v.plan.corners[w.b]
+      const L = Math.hypot(B.x - A.x, B.y - A.y), ux = (B.x - A.x) / L, uy = (B.y - A.y) / L
+      const start = (o.hinge ?? "start") === "start", sw = (o.swing ?? 1) >= 0 ? 1 : -1
+      const s = start ? o.offset : o.offset + o.width, dir = start ? 1 : -1
+      const hx = A.x + ux * s, hy = A.y + uy * s, cd: V2 = [ux * dir, uy * dir], sn: V2 = [-uy * sw, ux * sw]
+      const open = rad(o.openAngle ?? 90)
+      const inSector = (p: V2) => {
+        const dx = p[0] - hx, dy = p[1] - hy, a = dx * cd[0] + dy * cd[1], b = dx * sn[0] + dy * sn[1]
+        if (b <= w.thickness / 2 + 0.01 || Math.hypot(a, b) >= o.width - 0.01) return false
+        const th = Math.atan2(b, a)
+        return th >= 0 && th <= open + 1e-6
+      }
+      for (const i of items(v)) {
+        if (FLAT.has(i.catalogId) || i.elevation > 2.0) continue
+        const q = rect(i)
+        let hit = false
+        for (let gx = 0; gx <= 6 && !hit; gx++) for (let gy = 0; gy <= 6 && !hit; gy++) hit = inSector([q.x0 + ((q.x1 - q.x0) * gx) / 6, q.y0 + ((q.y1 - q.y0) * gy) / 6])
+        if (hit) bad.push(i.id + " " + i.catalogId + " в распашке " + o.id)
+      }
+    }
+    if (bad.length) console.log("BAD", _n, bad.join(" | "))
+    expect(bad).toEqual([])
+  })
+  it("зоны: кухня в нише за перегородкой, гостиная отдельно, рабочее место на лоджии, в спальне нет стола", () => {
+    const bad: string[] = []
+    const at = (i: It) => roomOf(v, [i.x, i.y])
+    for (const i of byCat(v, "k_sink", "k_hob", "k_tall", "k_base")) if (at(i) !== "kitchen") bad.push(i.id + " кухня не в нише")
+    for (const i of byCat(v, "sofa", "tv")) if (at(i) !== "living") bad.push(i.id + " не в гостиной")
+    for (const i of items(v).filter((i) => i.catalogId.startsWith("ws_"))) if (at(i) !== "loggia") bad.push(i.id + " рабочее место не на лоджии")
+    if (byCat(v, "desk", "ws_desk", "tv").some((i) => at(i) === "bedroom")) bad.push("в спальне стол/ТВ")
+    if (!Object.values(v.plan.walls).some((w) => (w as { id?: string }).id === "w-kitchen-glass")) bad.push("нет перегородки кухни")
+    const fr = Object.values(v.plan.openings).filter((o) => o.kind === "door" && (o.wallId === "w-loggia" || o.wallId === "w-kitchen-loggia"))
+    if (fr.length !== 2) bad.push("на лоджию не двустворчатые двери: " + fr.length)
+    const wash = byCat(v, "washer")[0], cnt = byCat(v, "bath_counter")[0]
+    if (!wash || !cnt || !inRect([wash.x, wash.y], rect(cnt))) bad.push("стиралка не под общей столешницей")
     if (bad.length) console.log("BAD", _n, bad.join(" | "))
     expect(bad).toEqual([])
   })

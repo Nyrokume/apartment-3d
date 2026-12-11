@@ -108,6 +108,16 @@
     "id": "c21",
     "x": 6.3,
     "y": 2.4
+   },
+   "c22": {
+    "id": "c22",
+    "x": 3.2,
+    "y": 4.3
+   },
+   "c23": {
+    "id": "c23",
+    "x": 6.3,
+    "y": 4.3
    }
   },
   "walls": {
@@ -194,6 +204,13 @@
     "b": "c21",
     "thickness": 0.1,
     "exterior": false
+   },
+   "w-kitchen-glass": {
+    "id": "w-kitchen-glass",
+    "a": "c22",
+    "b": "c23",
+    "thickness": 0.08,
+    "exterior": false
    }
   },
   "openings": {
@@ -263,39 +280,65 @@
     "swing": 1,
     "openAngle": 90
    },
+   "w-bath-west:0": {
+    "id": "w-bath-west:0",
+    "wallId": "w-bath-west",
+    "kind": "door",
+    "offset": 0.8,
+    "width": 0.85,
+    "height": 2.05,
+    "sill": 0,
+    "hinge": "end",
+    "swing": -1,
+    "openAngle": 90
+   },
    "w-kitchen-loggia:0": {
     "id": "w-kitchen-loggia:0",
     "wallId": "w-kitchen-loggia",
     "kind": "door",
-    "offset": 0.2,
-    "width": 0.8,
-    "height": 2.1,
+    "offset": 0.3,
+    "width": 0.75,
+    "height": 2.2,
     "sill": 0,
     "hinge": "start",
-    "swing": 1,
+    "swing": -1,
     "openAngle": 90,
     "glazed": true
    },
    "w-kitchen-loggia:1": {
     "id": "w-kitchen-loggia:1",
     "wallId": "w-kitchen-loggia",
-    "kind": "window",
-    "offset": 1.3,
-    "width": 1.5,
-    "height": 1.4,
-    "sill": 0.9
-   },
-   "w-bath-west:0": {
-    "id": "w-bath-west:0",
-    "wallId": "w-bath-west",
     "kind": "door",
-    "offset": 0.35,
-    "width": 0.85,
-    "height": 2.05,
+    "offset": 1.05,
+    "width": 0.75,
+    "height": 2.2,
+    "sill": 0,
+    "hinge": "end",
+    "swing": -1,
+    "openAngle": 90,
+    "glazed": true
+   },
+   "w-kitchen-glass:0": {
+    "id": "w-kitchen-glass:0",
+    "wallId": "w-kitchen-glass",
+    "kind": "door",
+    "offset": 0.1,
+    "width": 0.8,
+    "height": 2.1,
     "sill": 0,
     "hinge": "start",
-    "swing": 1,
-    "openAngle": 90
+    "swing": -1,
+    "openAngle": 90,
+    "glazed": true
+   },
+   "w-kitchen-glass:1": {
+    "id": "w-kitchen-glass:1",
+    "wallId": "w-kitchen-glass",
+    "kind": "window",
+    "offset": 0.97,
+    "width": 1.28,
+    "height": 2.1,
+    "sill": 0
    }
   },
   "rooms": {
@@ -557,7 +600,7 @@
    },
    "kitchen": {
     "id": "kitchen",
-    "name": "Кухня-столовая",
+    "name": "Кухня",
     "polygonMode": "manual",
     "polygon": [
      [
@@ -578,6 +621,53 @@
      ],
      [
       6.15,
+      4.26
+     ],
+     [
+      3.25,
+      4.26
+     ]
+    ],
+    "holes": [],
+    "drawnArea": 5.0,
+    "floor": {
+     "materialId": "fl:tile_stone",
+     "scale": 1,
+     "rotation": 0,
+     "tile": [
+      0.6,
+      0.6
+     ]
+    },
+    "walls": {
+     "materialId": "wl:paint_warm",
+     "scale": 1,
+     "rotation": 0,
+     "skirting": {
+      "height": 0.07,
+      "color": "#f1efea"
+     }
+    },
+    "ceiling": {
+     "color": "#f4f2ee"
+    },
+    "faces": {}
+   },
+   "living": {
+    "id": "living",
+    "name": "Гостиная",
+    "polygonMode": "manual",
+    "polygon": [
+     [
+      3.25,
+      4.34
+     ],
+     [
+      6.15,
+      4.34
+     ],
+     [
+      6.15,
       7.1
      ],
      [
@@ -586,7 +676,7 @@
      ]
     ],
     "holes": [],
-    "drawnArea": 14.06,
+    "drawnArea": 8.0,
     "floor": {
      "materialId": "fl:oak_light",
      "scale": 1,
@@ -641,53 +731,11 @@
   }
  },
  "items": {
-  "i21": {
-   "id": "i21",
-   "catalogId": "shelf_low",
-   "x": 2.6,
-   "y": 6.1,
-   "elevation": 0,
-   "rotation": 0,
-   "size": {
-    "w": 0.9,
-    "d": 0.3,
-    "h": 0.8
-   },
-   "materials": {}
-  },
-  "i22": {
-   "id": "i22",
-   "catalogId": "lounge_chair",
-   "x": 1.6,
-   "y": 6.6,
-   "elevation": 0,
-   "rotation": 10,
-   "size": {
-    "w": 0.75,
-    "d": 0.85,
-    "h": 0.82
-   },
-   "materials": {}
-  },
-  "i23": {
-   "id": "i23",
-   "catalogId": "side_table",
-   "x": 2.4,
-   "y": 6.6,
-   "elevation": 0,
-   "rotation": 0,
-   "size": {
-    "w": 0.4,
-    "d": 0.4,
-    "h": 0.5
-   },
-   "materials": {}
-  },
   "i24": {
    "id": "i24",
    "catalogId": "plant",
-   "x": 2.85,
-   "y": 6.9,
+   "x": 0.35,
+   "y": 6.85,
    "elevation": 0,
    "rotation": 0,
    "size": {
@@ -828,10 +876,10 @@
   "i35": {
    "id": "i35",
    "catalogId": "washer",
-   "x": 5.875,
+   "x": 4.7,
    "y": 0.3,
    "elevation": 0,
-   "rotation": -90,
+   "rotation": 0,
    "size": {
     "w": 0.6,
     "d": 0.55,
@@ -839,27 +887,13 @@
    },
    "materials": {}
   },
-  "i36": {
-   "id": "i36",
-   "catalogId": "vanity",
-   "x": 5.92,
-   "y": 0.88,
-   "elevation": 0,
-   "rotation": -90,
-   "size": {
-    "w": 0.6,
-    "d": 0.46,
-    "h": 0.86
-   },
-   "materials": {}
-  },
   "i37": {
    "id": "i37",
    "catalogId": "mirror",
-   "x": 6.135,
-   "y": 0.88,
-   "elevation": 1.1,
-   "rotation": -90,
+   "x": 5.3,
+   "y": 0.015,
+   "elevation": 1.05,
+   "rotation": 0,
    "size": {
     "w": 0.6,
     "d": 0.03,
@@ -871,7 +905,7 @@
    "id": "i38",
    "catalogId": "toilet",
    "x": 5.85,
-   "y": 1.39,
+   "y": 1.15,
    "elevation": 0,
    "rotation": -90,
    "size": {
@@ -885,7 +919,7 @@
    "id": "i39",
    "catalogId": "bathtub",
    "x": 5.3,
-   "y": 1.99,
+   "y": 2.04,
    "elevation": 0,
    "rotation": 0,
    "size": {
@@ -898,10 +932,10 @@
   "i40": {
    "id": "i40",
    "catalogId": "towel_rail",
-   "x": 5,
-   "y": 0.03,
-   "elevation": 0.9,
-   "rotation": 0,
+   "x": 6.12,
+   "y": 0.45,
+   "elevation": 1.0,
+   "rotation": -90,
    "size": {
     "w": 0.5,
     "d": 0.06,
@@ -1006,20 +1040,6 @@
     "w": 1.8,
     "d": 1.4,
     "h": 0.012
-   },
-   "materials": {}
-  },
-  "i54": {
-   "id": "i54",
-   "catalogId": "curtain",
-   "x": 2.05,
-   "y": 5.86,
-   "elevation": 0,
-   "rotation": 180,
-   "size": {
-    "w": 1.6,
-    "d": 0.08,
-    "h": 2.6
    },
    "materials": {}
   },
@@ -1163,86 +1183,16 @@
    },
    "materials": {}
   },
-  "i65": {
-   "id": "i65",
-   "catalogId": "dining_table",
-   "x": 4.7,
-   "y": 4.6,
-   "elevation": 0,
-   "rotation": 0,
-   "size": {
-    "w": 1.1,
-    "d": 0.75,
-    "h": 0.75
-   },
-   "materials": {}
-  },
-  "i66": {
-   "id": "i66",
-   "catalogId": "chair",
-   "x": 4.42,
-   "y": 3.92,
-   "elevation": 0,
-   "rotation": 0,
-   "size": {
-    "w": 0.45,
-    "d": 0.48,
-    "h": 0.82
-   },
-   "materials": {}
-  },
-  "i67": {
-   "id": "i67",
-   "catalogId": "chair",
-   "x": 4.98,
-   "y": 3.92,
-   "elevation": 0,
-   "rotation": 0,
-   "size": {
-    "w": 0.45,
-    "d": 0.48,
-    "h": 0.82
-   },
-   "materials": {}
-  },
-  "i68": {
-   "id": "i68",
-   "catalogId": "chair",
-   "x": 4.42,
-   "y": 5.28,
-   "elevation": 0,
-   "rotation": 180,
-   "size": {
-    "w": 0.45,
-    "d": 0.48,
-    "h": 0.82
-   },
-   "materials": {}
-  },
-  "i70": {
-   "id": "i70",
-   "catalogId": "pendant_linear",
-   "x": 4.7,
-   "y": 4.6,
-   "elevation": 1.6,
-   "rotation": 0,
-   "size": {
-    "w": 1,
-    "d": 0.06,
-    "h": 0.05
-   },
-   "materials": {}
-  },
   "i71": {
    "id": "i71",
    "catalogId": "rug",
-   "x": 4.95,
-   "y": 6.4,
+   "x": 4.3,
+   "y": 5.7,
    "elevation": 0,
-   "rotation": 0,
+   "rotation": 90,
    "size": {
     "w": 1.8,
-    "d": 1.4,
+    "d": 1.2,
     "h": 0.012
    },
    "materials": {}
@@ -1292,8 +1242,8 @@
   "i77": {
    "id": "i77",
    "catalogId": "plant",
-   "x": 3.5,
-   "y": 6.85,
+   "x": 5.95,
+   "y": 4.6,
    "elevation": 0,
    "rotation": 0,
    "size": {
@@ -1320,8 +1270,8 @@
   "i79": {
    "id": "i79",
    "catalogId": "ceiling_lamp",
-   "x": 4.6,
-   "y": 6,
+   "x": 4.75,
+   "y": 5.7,
    "elevation": 2.62,
    "rotation": 0,
    "size": {
@@ -1359,30 +1309,16 @@
    },
    "materials": {}
   },
-  "i69": {
-   "id": "i69",
-   "catalogId": "chair",
-   "x": 4.98,
-   "y": 5.28,
-   "elevation": 0,
-   "rotation": 180,
-   "size": {
-    "w": 0.45,
-    "d": 0.48,
-    "h": 0.82
-   },
-   "materials": {}
-  },
   "ws-desk": {
    "id": "ws-desk",
    "catalogId": "ws_desk",
-   "x": 2.8,
-   "y": 5.1,
+   "x": 2.85,
+   "y": 6.525,
    "elevation": 0,
    "rotation": -90,
    "size": {
-    "w": 1.4,
-    "d": 0.7,
+    "w": 1.1,
+    "d": 0.6,
     "h": 0.75
    },
    "materials": {}
@@ -1390,8 +1326,8 @@
   "ws-chair": {
    "id": "ws-chair",
    "catalogId": "ws_chair",
-   "x": 2.12,
-   "y": 5.1,
+   "x": 2.2,
+   "y": 6.525,
    "elevation": 0,
    "rotation": 90,
    "size": {
@@ -1405,11 +1341,11 @@
    "id": "ws-monitor",
    "catalogId": "ws_monitor",
    "x": 2.98,
-   "y": 5.1,
+   "y": 6.525,
    "elevation": 0.75,
    "rotation": -90,
    "size": {
-    "w": 1.1,
+    "w": 0.9,
     "d": 0.25,
     "h": 0.62
    },
@@ -1418,12 +1354,12 @@
   "ws-keyboard": {
    "id": "ws-keyboard",
    "catalogId": "ws_keyboard",
-   "x": 2.65,
-   "y": 5.1,
+   "x": 2.69,
+   "y": 6.525,
    "elevation": 0.75,
    "rotation": -90,
    "size": {
-    "w": 0.8,
+    "w": 0.7,
     "d": 0.32,
     "h": 0.04
    },
@@ -1432,8 +1368,8 @@
   "ws-lamp": {
    "id": "ws-lamp",
    "catalogId": "ws_lamp",
-   "x": 2.7,
-   "y": 4.52,
+   "x": 2.75,
+   "y": 6.07,
    "elevation": 0.75,
    "rotation": -90,
    "size": {
@@ -1446,8 +1382,8 @@
   "ws-pc": {
    "id": "ws-pc",
    "catalogId": "ws_pc",
-   "x": 2.89,
-   "y": 5.66,
+   "x": 2.9,
+   "y": 6.9,
    "elevation": 0,
    "rotation": -90,
    "size": {
@@ -1461,7 +1397,7 @@
    "id": "ws-shelf",
    "catalogId": "ws_shelf",
    "x": 3.03,
-   "y": 5.1,
+   "y": 6.525,
    "elevation": 1.75,
    "rotation": -90,
    "size": {
@@ -1475,13 +1411,125 @@
    "id": "ws-acoustic",
    "catalogId": "ws_acoustic",
    "x": 3.13,
-   "y": 5.1,
+   "y": 6.525,
    "elevation": 1.0,
    "rotation": -90,
    "size": {
-    "w": 1.2,
+    "w": 1.0,
     "d": 0.04,
     "h": 0.6
+   },
+   "materials": {}
+  },
+  "a-counter": {
+   "id": "a-counter",
+   "catalogId": "bath_counter",
+   "x": 5.0,
+   "y": 0.3,
+   "elevation": 0,
+   "rotation": 0,
+   "size": {
+    "w": 1.2,
+    "d": 0.6,
+    "h": 0.9
+   },
+   "materials": {}
+  },
+  "a-sofa": {
+   "id": "a-sofa",
+   "catalogId": "sofa",
+   "x": 3.7,
+   "y": 5.7,
+   "elevation": 0,
+   "rotation": 90,
+   "size": {
+    "w": 2,
+    "d": 0.9,
+    "h": 0.8
+   },
+   "materials": {}
+  },
+  "a-ct": {
+   "id": "a-ct",
+   "catalogId": "coffee_table",
+   "x": 4.75,
+   "y": 5.7,
+   "elevation": 0,
+   "rotation": 0,
+   "size": {
+    "w": 0.6,
+    "d": 0.6,
+    "h": 0.42
+   },
+   "materials": {}
+  },
+  "a-tvu": {
+   "id": "a-tvu",
+   "catalogId": "tv_unit",
+   "x": 5.94,
+   "y": 5.7,
+   "elevation": 0,
+   "rotation": -90,
+   "size": {
+    "w": 1.2,
+    "d": 0.42,
+    "h": 0.5
+   },
+   "materials": {}
+  },
+  "a-tv": {
+   "id": "a-tv",
+   "catalogId": "tv",
+   "x": 6.125,
+   "y": 5.7,
+   "elevation": 1.0,
+   "rotation": -90,
+   "size": {
+    "w": 1.1,
+    "d": 0.05,
+    "h": 0.64
+   },
+   "materials": {}
+  },
+  "a-arm": {
+   "id": "a-arm",
+   "catalogId": "armchair",
+   "x": 2.7,
+   "y": 4.2,
+   "elevation": 0,
+   "rotation": -90,
+   "size": {
+    "w": 0.82,
+    "d": 0.84,
+    "h": 0.78
+   },
+   "materials": {}
+  },
+  "a-fl": {
+   "id": "a-fl",
+   "catalogId": "floor_lamp",
+   "x": 2.85,
+   "y": 4.85,
+   "elevation": 0,
+   "rotation": 0,
+   "size": {
+    "w": 0.35,
+    "d": 0.35,
+    "h": 1.6
+   },
+   "materials": {}
+  },
+  "a-rad": {
+   "id": "a-rad",
+   "catalogId": "radiator",
+   "x": 0.04,
+   "y": 6.5,
+   "elevation": 0.15,
+   "rotation": 90,
+   "size": {
+    "w": 0.8,
+    "d": 0.08,
+    "h": 0.5
    },
    "materials": {}
   }

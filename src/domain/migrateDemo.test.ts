@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { createDemoProject } from "@/data"
-import { DEMO_REV, DEMO_STEPS, migrateDemo } from "./migrateDemo"
+import { DEMO_REV, DEMO_STEPS, migrateDemo, planHash } from "./migrateDemo"
 import { normalizeProject } from "./normalizeProject"
 import type { Item, Project } from "./types"
 
@@ -44,7 +44,7 @@ const room = (p: Project, v: string, x: number, y: number) => {
 }
 
 describe("миграция демо-квартиры", () => {
-  for (const rev of [1, 2]) {
+  for (const rev of [1, 2, 3]) {
     it("сохранение ревизии " + rev + " без правок приводится к текущим данным в A и B", () => {
       const fresh = createDemoProject()
       const m = migrateDemo(savedAt(rev))
@@ -53,17 +53,29 @@ describe("миграция демо-квартиры", () => {
     })
   }
 
-  it("после миграции 2 → 3 стол рабочего места стоит в спальне-гостиной в A и B", () => {
+  it("после миграции до rev 4 стол рабочего места стоит на лоджии в A и B", () => {
     const m = normalizeProject(savedAt(2))
     for (const v of ["A", "B"]) {
       const desk = ws(m, v).find((i) => i.catalogId === "ws_desk")!
-      expect(room(m, v, desk.x, desk.y)).toBe("bedroom")
+      expect(room(m, v, desk.x, desk.y)).toBe("loggia")
       for (const t of ["ws_desk", "ws_chair", "ws_monitor", "ws_pc", "ws_lamp", "ws_shelf"]) expect(ws(m, v).some((i) => i.catalogId === t)).toBe(true)
     }
   })
 
+  it("rev 4: план заменяется, только если сохранённый план — старый демо-план (по хешу); правленый не трогается", () => {
+    const fresh = createDemoProject()
+    for (const v of ["A", "B"]) {
+      const h = (DEMO_STEPS[DEMO_STEPS.length - 1][v] as unknown as Patch & { planWasHash?: string }).planWasHash
+      expect(h).toBeTruthy()
+      expect(planHash(fresh.variants[v].plan)).not.toBe(h)
+    }
+    const p = savedAt(3)
+    p.variants.B.plan = { ...p.variants.B.plan, ceilingHeight: 2.65 }
+    expect(migrateDemo(p).variants.B.plan.ceilingHeight).toBe(2.65)
+  })
+
   it("правки пользователя не теряются", () => {
-    const p = savedAt(2)
+    const p = savedAt(3)
     const a = p.variants.A.items as Record<string, Item>
     const step = DEMO_STEPS[DEMO_STEPS.length - 1].A as unknown as Patch
     const removedId = Object.keys(step.remove)[0]

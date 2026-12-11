@@ -1,19 +1,41 @@
 import step2 from '@/data/demo-migration-2.json'
 import step3 from '@/data/demo-migration-3.json'
-import type { Item, Project } from './types'
+import step4 from '@/data/demo-migration-4.json'
+import apartmentA from '@/data/apartment-a.json'
+import apartmentB from '@/data/apartment-b.json'
+import type { Item, Plan, Project } from './types'
 
-/** Ревизия данных демо-квартиры. 1 — до рабочего места, 2 — с рабочим местом, 3 — рабочее место в спальне-гостиной у окна в A и B. */
-export const DEMO_REV = 3
+/** Ревизия данных демо-квартиры. 1 — до рабочего места, 2 — с рабочим местом, 3 — рабочее место в спальне-гостиной у окна в A и B,
+ * 4 — реальные стояки: кухня в нише за стеклянной перегородкой, гостиная, рабочее место на лоджии, французские двери, санузел. */
+export const DEMO_REV = 4
 
 type Patch = {
   add: Record<string, Item>
   remove: Record<string, Item>
   change: Record<string, { was: Record<string, unknown>; now: Record<string, unknown> }>
+  /** План до шага: если сохранённый план совпадает с ним (стены не правили), он заменяется текущим планом демо. */
+  planWasHash?: string
 }
 type Step = { rev: number } & Record<string, Patch | number>
 
 /** Шаги по порядку: каждый переводит сохранение из ревизии rev − 1 в rev. Новый шаг — новый файл (scripts/make-demo-migration.mjs). */
-export const DEMO_STEPS: readonly Step[] = [step2 as unknown as Step, step3 as unknown as Step]
+export const DEMO_STEPS: readonly Step[] = [step2 as unknown as Step, step3 as unknown as Step, step4 as unknown as Step]
+
+const CURRENT_PLANS: Record<string, Plan> = { A: apartmentA.plan as unknown as Plan, B: apartmentB.plan as unknown as Plan }
+
+const canon = (x: unknown): string =>
+  Array.isArray(x)
+    ? '[' + x.map(canon).join(',') + ']'
+    : x && typeof x === 'object'
+      ? '{' + Object.keys(x).sort().filter((k) => (x as Record<string, unknown>)[k] !== undefined).map((k) => JSON.stringify(k) + ':' + canon((x as Record<string, unknown>)[k])).join(',') + '}'
+      : JSON.stringify(x)
+/** Канонический хеш плана (как в scripts/make-demo-migration.mjs). */
+export function planHash(p: unknown): string {
+  const s = canon(p)
+  let h = 5381
+  for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0
+  return h.toString(36) + ':' + s.length
+}
 
 const eq = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null)
 
@@ -41,7 +63,8 @@ function applyStep(p: Project, step: Step): Project {
     for (const [id, it] of Object.entries(patch.add)) {
       if (!items[id]) items[id] = it
     }
-    variants[vid] = { ...v, items }
+    const plan = patch.planWasHash && CURRENT_PLANS[vid] && planHash(v.plan) === patch.planWasHash ? structuredClone(CURRENT_PLANS[vid]) : v.plan
+    variants[vid] = { ...v, plan, items }
   }
   return { ...p, variants, demoRev: step.rev }
 }

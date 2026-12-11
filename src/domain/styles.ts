@@ -2,8 +2,8 @@
 import type { StyleId } from './styleId'
 
 /** Роль помещения = id комнаты в данных A и B. */
-export type RoomRole = 'bedroom' | 'kitchen' | 'hall' | 'bath' | 'storage' | 'loggia'
-export const ROOM_ROLES: readonly RoomRole[] = ['bedroom', 'kitchen', 'hall', 'bath', 'storage', 'loggia']
+export type RoomRole = 'bedroom' | 'kitchen' | 'hall' | 'bath' | 'storage' | 'loggia' | 'living'
+export const ROOM_ROLES: readonly RoomRole[] = ['bedroom', 'kitchen', 'hall', 'bath', 'storage', 'loggia', 'living']
 
 export interface StyleSurface {
   /** id из materials.json (fl:… или wl:…). */
@@ -50,7 +50,8 @@ export const STYLE_PRESETS: Record<StyleId, StylePreset> = {
     description: 'Тёплый дуб, молочные и бежевые стены, мягкие формы, латунь, свет 2700 K',
     rooms: {
       bedroom: { floor: { materialId: 'fl:herringbone_oak' }, walls: { materialId: 'wl:paint_warm' } },
-      kitchen: { floor: { materialId: 'fl:oak_light' }, walls: { materialId: 'wl:paint_warm' } },
+      kitchen: { floor: { materialId: 'fl:tile_stone' }, walls: { materialId: 'wl:paint_warm' } },
+      living: { floor: { materialId: 'fl:oak_light' }, walls: { materialId: 'wl:paint_warm' } },
       hall: { floor: { materialId: 'fl:tile_stone', tile: [0.6, 0.6] }, walls: { materialId: 'wl:paint_greige' } },
       bath: { floor: { materialId: 'fl:tile_terrazzo' }, walls: { materialId: 'wl:tile_white', tile: [0.3, 0.6] } },
       storage: { floor: { materialId: 'fl:oak_light' }, walls: { materialId: 'wl:paint_white' } },
@@ -70,6 +71,7 @@ export const STYLE_PRESETS: Record<StyleId, StylePreset> = {
     rooms: {
       bedroom: { floor: { materialId: 'fl:concrete' }, walls: { materialId: 'wl:gloss_white', roughness: 0.22 } },
       kitchen: { floor: { materialId: 'fl:concrete' }, walls: { materialId: 'wl:gloss_white', roughness: 0.22 } },
+      living: { floor: { materialId: 'fl:concrete' }, walls: { materialId: 'wl:gloss_white', roughness: 0.22 } },
       hall: { floor: { materialId: 'fl:tile_dark', tile: [0.6, 0.6] }, walls: { materialId: 'wl:concrete' } },
       bath: { floor: { materialId: 'fl:tile_dark', tile: [0.6, 0.6] }, walls: { materialId: 'wl:concrete', roughness: 0.3 } },
       storage: { floor: { materialId: 'fl:concrete' }, walls: { materialId: 'wl:gloss_white' } },

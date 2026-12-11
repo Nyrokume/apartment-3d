@@ -94,12 +94,12 @@
   "id": "a-bath-sconce",
   "kind": "sconce",
   "group": "accent",
-  "label": "Санузел: бра над зеркалом",
+  "label": "Санузел: бра над зеркалом у раковины",
   "room": "bath",
   "position": {
-   "x": 6.08,
-   "y": 0.88,
-   "z": 1.98
+   "x": 5.3,
+   "y": 0.06,
+   "z": 1.95
   },
   "color": "#ffd6a0",
   "intensity": 4
@@ -111,14 +111,14 @@
   "label": "Санузел: подсветка зеркала",
   "room": "bath",
   "position": {
-   "x": 6.1,
-   "y": 0.88,
-   "z": 1.08
+   "x": 5.3,
+   "y": 0.05,
+   "z": 1.0
   },
   "color": "#ffd6a0",
   "intensity": 5,
   "length": 0.55,
-  "rotation": 90,
+  "rotation": 0,
   "facing": "down"
  },
  {
@@ -234,11 +234,11 @@
   "id": "a-kit-ceil-2",
   "kind": "chandelier",
   "group": "main",
-  "label": "Кухня: зона отдыха",
-  "room": "kitchen",
+  "label": "Гостиная: люстра",
+  "room": "living",
   "position": {
-   "x": 4.6,
-   "y": 6.0,
+   "x": 4.75,
+   "y": 5.7,
    "z": 2.62
   },
   "color": "#ffd6a0",
@@ -246,27 +246,11 @@
   "itemId": "i79"
  },
  {
-  "id": "a-kit-pendant",
-  "kind": "chandelier",
-  "group": "main",
-  "label": "Кухня: подвес над столом",
-  "room": "kitchen",
-  "position": {
-   "x": 4.7,
-   "y": 4.6,
-   "z": 1.6
-  },
-  "color": "#ffd6a0",
-  "intensity": 12,
-  "itemId": "i70",
-  "castShadow": true
- },
- {
   "id": "a-kit-floor",
   "kind": "floor",
   "group": "accent",
-  "label": "Кухня: торшер",
-  "room": "kitchen",
+  "label": "Гостиная: торшер",
+  "room": "living",
   "position": {
    "x": 4.4,
    "y": 6.9,
@@ -298,10 +282,10 @@
   "kind": "desk",
   "group": "work",
   "label": "Рабочее место: лампа",
-  "room": "bedroom",
+  "room": "loggia",
   "position": {
-   "x": 2.7,
-   "y": 4.52,
+   "x": 2.75,
+   "y": 6.07,
    "z": 1.2
   },
   "color": "#ffd6a0",
@@ -313,10 +297,10 @@
   "kind": "monitor",
   "group": "work",
   "label": "Рабочее место: мониторы",
-  "room": "bedroom",
+  "room": "loggia",
   "position": {
    "x": 2.98,
-   "y": 5.1,
+   "y": 6.525,
    "z": 1.05
   },
   "color": "#9fc4ff",
@@ -328,10 +312,10 @@
   "kind": "led",
   "group": "work",
   "label": "Рабочее место: подсветка полок",
-  "room": "bedroom",
+  "room": "loggia",
   "position": {
    "x": 3.02,
-   "y": 5.1,
+   "y": 6.525,
    "z": 1.74
   },
   "color": "#ffd6a0",
@@ -345,16 +329,62 @@
   "kind": "led",
   "group": "work",
   "label": "Рабочее место: подсветка под столом",
-  "room": "bedroom",
+  "room": "loggia",
   "position": {
-   "x": 2.55,
-   "y": 5.1,
+   "x": 2.7,
+   "y": 6.525,
    "z": 0.7
   },
   "color": "#ffd6a0",
   "intensity": 4,
-  "length": 1.25,
+  "length": 1.0,
   "rotation": 90,
   "facing": "down"
+ },
+ {
+  "id": "a-tv-led",
+  "kind": "led",
+  "group": "led",
+  "label": "Гостиная: подсветка ТВ",
+  "room": "living",
+  "position": {
+   "x": 6.1,
+   "y": 5.7,
+   "z": 1.3
+  },
+  "color": "#ffd6a0",
+  "intensity": 4,
+  "length": 1,
+  "rotation": 90,
+  "facing": "up"
+ },
+ {
+  "id": "a-bed-sconce",
+  "kind": "sconce",
+  "group": "accent",
+  "label": "Комната: бра у кровати",
+  "room": "bedroom",
+  "position": {
+   "x": 0.06,
+   "y": 3.3,
+   "z": 1.6
+  },
+  "color": "#ffd6a0",
+  "intensity": 3
+ },
+ {
+  "id": "a-bed-floor",
+  "kind": "floor",
+  "group": "accent",
+  "label": "Комната: торшер у кресла",
+  "room": "bedroom",
+  "position": {
+   "x": 2.85,
+   "y": 4.85,
+   "z": 1.3
+  },
+  "color": "#ffd6a0",
+  "intensity": 5,
+  "itemId": "a-fl"
  }
 ]

@@ -1,0 +1,1115 @@
+{
+ "rev": 4,
+ "A": {
+  "add": {
+   "a-counter": {
+    "id": "a-counter",
+    "catalogId": "bath_counter",
+    "x": 5,
+    "y": 0.3,
+    "elevation": 0,
+    "rotation": 0,
+    "size": {
+     "w": 1.2,
+     "d": 0.6,
+     "h": 0.9
+    },
+    "materials": {}
+   },
+   "a-sofa": {
+    "id": "a-sofa",
+    "catalogId": "sofa",
+    "x": 3.7,
+    "y": 5.7,
+    "elevation": 0,
+    "rotation": 90,
+    "size": {
+     "w": 2,
+     "d": 0.9,
+     "h": 0.8
+    },
+    "materials": {}
+   },
+   "a-ct": {
+    "id": "a-ct",
+    "catalogId": "coffee_table",
+    "x": 4.75,
+    "y": 5.7,
+    "elevation": 0,
+    "rotation": 0,
+    "size": {
+     "w": 0.6,
+     "d": 0.6,
+     "h": 0.42
+    },
+    "materials": {}
+   },
+   "a-tvu": {
+    "id": "a-tvu",
+    "catalogId": "tv_unit",
+    "x": 5.94,
+    "y": 5.7,
+    "elevation": 0,
+    "rotation": -90,
+    "size": {
+     "w": 1.2,
+     "d": 0.42,
+     "h": 0.5
+    },
+    "materials": {}
+   },
+   "a-tv": {
+    "id": "a-tv",
+    "catalogId": "tv",
+    "x": 6.125,
+    "y": 5.7,
+    "elevation": 1,
+    "rotation": -90,
+    "size": {
+     "w": 1.1,
+     "d": 0.05,
+     "h": 0.64
+    },
+    "materials": {}
+   },
+   "a-arm": {
+    "id": "a-arm",
+    "catalogId": "armchair",
+    "x": 2.7,
+    "y": 4.2,
+    "elevation": 0,
+    "rotation": -90,
+    "size": {
+     "w": 0.82,
+     "d": 0.84,
+     "h": 0.78
+    },
+    "materials": {}
+   },
+   "a-fl": {
+    "id": "a-fl",
+    "catalogId": "floor_lamp",
+    "x": 2.85,
+    "y": 4.85,
+    "elevation": 0,
+    "rotation": 0,
+    "size": {
+     "w": 0.35,
+     "d": 0.35,
+     "h": 1.6
+    },
+    "materials": {}
+   },
+   "a-rad": {
+    "id": "a-rad",
+    "catalogId": "radiator",
+    "x": 0.04,
+    "y": 6.5,
+    "elevation": 0.15,
+    "rotation": 90,
+    "size": {
+     "w": 0.8,
+     "d": 0.08,
+     "h": 0.5
+    },
+    "materials": {}
+   }
+  },
+  "remove": {
+   "i21": {
+    "id": "i21",
+    "catalogId": "shelf_low",
+    "x": 2.6,
+    "y": 6.1,
+    "elevation": 0,
+    "rotation": 0,
+    "size": {
+     "w": 0.9,
+     "d": 0.3,
+     "h": 0.8
+    },
+    "materials": {}
+   },
+   "i22": {
+    "id": "i22",
+    "catalogId": "lounge_chair",
+    "x": 1.6,
+    "y": 6.6,
+    "elevation": 0,
+    "rotation": 10,
+    "size": {
+     "w": 0.75,
+     "d": 0.85,
+     "h": 0.82
+    },
+    "materials": {}
+   },
+   "i23": {
+    "id": "i23",
+    "catalogId": "side_table",
+    "x": 2.4,
+    "y": 6.6,
+    "elevation": 0,
+    "rotation": 0,
+    "size": {
+     "w": 0.4,
+     "d": 0.4,
+     "h": 0.5
+    },
+    "materials": {}
+   },
+   "i36": {
+    "id": "i36",
+    "catalogId": "vanity",
+    "x": 5.92,
+    "y": 0.88,
+    "elevation": 0,
+    "rotation": -90,
+    "size": {
+     "w": 0.6,
+     "d": 0.46,
+     "h": 0.86
+    },
+    "materials": {}
+   },
+   "i54": {
+    "id": "i54",
+    "catalogId": "curtain",
+    "x": 2.05,
+    "y": 5.86,
+    "elevation": 0,
+    "rotation": 180,
+    "size": {
+     "w": 1.6,
+     "d": 0.08,
+     "h": 2.6
+    },
+    "materials": {}
+   },
+   "i65": {
+    "id": "i65",
+    "catalogId": "dining_table",
+    "x": 4.7,
+    "y": 4.6,
+    "elevation": 0,
+    "rotation": 0,
+    "size": {
+     "w": 1.1,
+     "d": 0.75,
+     "h": 0.75
+    },
+    "materials": {}
+   },
+   "i66": {
+    "id": "i66",
+    "catalogId": "chair",
+    "x": 4.42,
+    "y": 3.92,
+    "elevation": 0,
+    "rotation": 0,
+    "size": {
+     "w": 0.45,
+     "d": 0.48,
+     "h": 0.82
+    },
+    "materials": {}
+   },
+   "i67": {
+    "id": "i67",
+    "catalogId": "chair",
+    "x": 4.98,
+    "y": 3.92,
+    "elevation": 0,
+    "rotation": 0,
+    "size": {
+     "w": 0.45,
+     "d": 0.48,
+     "h": 0.82
+    },
+    "materials": {}
+   },
+   "i68": {
+    "id": "i68",
+    "catalogId": "chair",
+    "x": 4.42,
+    "y": 5.28,
+    "elevation": 0,
+    "rotation": 180,
+    "size": {
+     "w": 0.45,
+     "d": 0.48,
+     "h": 0.82
+    },
+    "materials": {}
+   },
+   "i70": {
+    "id": "i70",
+    "catalogId": "pendant_linear",
+    "x": 4.7,
+    "y": 4.6,
+    "elevation": 1.6,
+    "rotation": 0,
+    "size": {
+     "w": 1,
+     "d": 0.06,
+     "h": 0.05
+    },
+    "materials": {}
+   },
+   "i69": {
+    "id": "i69",
+    "catalogId": "chair",
+    "x": 4.98,
+    "y": 5.28,
+    "elevation": 0,
+    "rotation": 180,
+    "size": {
+     "w": 0.45,
+     "d": 0.48,
+     "h": 0.82
+    },
+    "materials": {}
+   }
+  },
+  "change": {
+   "i24": {
+    "was": {
+     "x": 2.85,
+     "y": 6.9
+    },
+    "now": {
+     "x": 0.35,
+     "y": 6.85
+    }
+   },
+   "i35": {
+    "was": {
+     "x": 5.875,
+     "rotation": -90
+    },
+    "now": {
+     "x": 4.7,
+     "rotation": 0
+    }
+   },
+   "i37": {
+    "was": {
+     "x": 6.135,
+     "y": 0.88,
+     "elevation": 1.1,
+     "rotation": -90
+    },
+    "now": {
+     "x": 5.3,
+     "y": 0.015,
+     "elevation": 1.05,
+     "rotation": 0
+    }
+   },
+   "i38": {
+    "was": {
+     "y": 1.39
+    },
+    "now": {
+     "y": 1.15
+    }
+   },
+   "i39": {
+    "was": {
+     "y": 1.99
+    },
+    "now": {
+     "y": 2.04
+    }
+   },
+   "i40": {
+    "was": {
+     "x": 5,
+     "y": 0.03,
+     "elevation": 0.9,
+     "rotation": 0
+    },
+    "now": {
+     "x": 6.12,
+     "y": 0.45,
+     "elevation": 1,
+     "rotation": -90
+    }
+   },
+   "i71": {
+    "was": {
+     "x": 4.95,
+     "y": 6.4,
+     "rotation": 0,
+     "size": {
+      "w": 1.8,
+      "d": 1.4,
+      "h": 0.012
+     }
+    },
+    "now": {
+     "x": 4.3,
+     "y": 5.7,
+     "rotation": 90,
+     "size": {
+      "w": 1.8,
+      "d": 1.2,
+      "h": 0.012
+     }
+    }
+   },
+   "i77": {
+    "was": {
+     "x": 3.5,
+     "y": 6.85
+    },
+    "now": {
+     "x": 5.95,
+     "y": 4.6
+    }
+   },
+   "i79": {
+    "was": {
+     "x": 4.6,
+     "y": 6
+    },
+    "now": {
+     "x": 4.75,
+     "y": 5.7
+    }
+   },
+   "ws-desk": {
+    "was": {
+     "x": 2.8,
+     "y": 5.1,
+     "size": {
+      "w": 1.4,
+      "d": 0.7,
+      "h": 0.75
+     }
+    },
+    "now": {
+     "x": 2.85,
+     "y": 6.525,
+     "size": {
+      "w": 1.1,
+      "d": 0.6,
+      "h": 0.75
+     }
+    }
+   },
+   "ws-chair": {
+    "was": {
+     "x": 2.12,
+     "y": 5.1
+    },
+    "now": {
+     "x": 2.2,
+     "y": 6.525
+    }
+   },
+   "ws-monitor": {
+    "was": {
+     "y": 5.1,
+     "size": {
+      "w": 1.1,
+      "d": 0.25,
+      "h": 0.62
+     }
+    },
+    "now": {
+     "y": 6.525,
+     "size": {
+      "w": 0.9,
+      "d": 0.25,
+      "h": 0.62
+     }
+    }
+   },
+   "ws-keyboard": {
+    "was": {
+     "x": 2.65,
+     "y": 5.1,
+     "size": {
+      "w": 0.8,
+      "d": 0.32,
+      "h": 0.04
+     }
+    },
+    "now": {
+     "x": 2.69,
+     "y": 6.525,
+     "size": {
+      "w": 0.7,
+      "d": 0.32,
+      "h": 0.04
+     }
+    }
+   },
+   "ws-lamp": {
+    "was": {
+     "x": 2.7,
+     "y": 4.52
+    },
+    "now": {
+     "x": 2.75,
+     "y": 6.07
+    }
+   },
+   "ws-pc": {
+    "was": {
+     "x": 2.89,
+     "y": 5.66
+    },
+    "now": {
+     "x": 2.9,
+     "y": 6.9
+    }
+   },
+   "ws-shelf": {
+    "was": {
+     "y": 5.1
+    },
+    "now": {
+     "y": 6.525
+    }
+   },
+   "ws-acoustic": {
+    "was": {
+     "y": 5.1,
+     "size": {
+      "w": 1.2,
+      "d": 0.04,
+      "h": 0.6
+     }
+    },
+    "now": {
+     "y": 6.525,
+     "size": {
+      "w": 1,
+      "d": 0.04,
+      "h": 0.6
+     }
+    }
+   }
+  },
+  "planWasHash": "1yqgdj7:5825"
+ },
+ "B": {
+  "add": {
+   "b-counter": {
+    "id": "b-counter",
+    "catalogId": "bath_counter",
+    "x": 1.155,
+    "y": 2.15,
+    "elevation": 0,
+    "rotation": 180,
+    "size": {
+     "w": 1.2,
+     "d": 0.6,
+     "h": 0.9
+    },
+    "materials": {}
+   },
+   "b-ns2": {
+    "id": "b-ns2",
+    "catalogId": "nightstand",
+    "x": 0.2,
+    "y": 5.5,
+    "elevation": 0,
+    "rotation": 90,
+    "size": {
+     "w": 0.45,
+     "d": 0.4,
+     "h": 0.5
+    },
+    "materials": {}
+   },
+   "b-lamp2": {
+    "id": "b-lamp2",
+    "catalogId": "table_lamp",
+    "x": 0.2,
+    "y": 5.5,
+    "elevation": 0.5,
+    "rotation": 0,
+    "size": {
+     "w": 0.24,
+     "d": 0.24,
+     "h": 0.42
+    },
+    "materials": {}
+   },
+   "b-arm": {
+    "id": "b-arm",
+    "catalogId": "armchair",
+    "x": 0.45,
+    "y": 6.2,
+    "elevation": 0,
+    "rotation": 90,
+    "size": {
+     "w": 0.82,
+     "d": 0.84,
+     "h": 0.78
+    },
+    "materials": {}
+   },
+   "b-fl": {
+    "id": "b-fl",
+    "catalogId": "floor_lamp",
+    "x": 1.1,
+    "y": 6.45,
+    "elevation": 0,
+    "rotation": 0,
+    "size": {
+     "w": 0.35,
+     "d": 0.35,
+     "h": 1.6
+    },
+    "materials": {}
+   }
+  },
+  "remove": {
+   "i25": {
+    "id": "i25",
+    "catalogId": "vanity",
+    "x": 0.23,
+    "y": 1.75,
+    "elevation": 0,
+    "rotation": 90,
+    "size": {
+     "w": 0.6,
+     "d": 0.46,
+     "h": 0.86
+    },
+    "materials": {}
+   },
+   "i57": {
+    "id": "i57",
+    "catalogId": "lounge_chair",
+    "x": 5.1,
+    "y": 6.3,
+    "elevation": 0,
+    "rotation": 200,
+    "size": {
+     "w": 0.75,
+     "d": 0.85,
+     "h": 0.82
+    },
+    "materials": {}
+   },
+   "i58": {
+    "id": "i58",
+    "catalogId": "side_table",
+    "x": 5.95,
+    "y": 6.4,
+    "elevation": 0,
+    "rotation": 0,
+    "size": {
+     "w": 0.4,
+     "d": 0.4,
+     "h": 0.5
+    },
+    "materials": {}
+   },
+   "i60": {
+    "id": "i60",
+    "catalogId": "plant_small",
+    "x": 4.6,
+    "y": 6.7,
+    "elevation": 0,
+    "rotation": 0,
+    "size": {
+     "w": 0.2,
+     "d": 0.2,
+     "h": 0.35
+    },
+    "materials": {}
+   },
+   "i90": {
+    "id": "i90",
+    "catalogId": "chair",
+    "x": 6.05,
+    "y": 3.32,
+    "elevation": 0,
+    "rotation": -90,
+    "size": {
+     "w": 0.45,
+     "d": 0.48,
+     "h": 0.82
+    },
+    "materials": {}
+   },
+   "i91": {
+    "id": "i91",
+    "catalogId": "chair",
+    "x": 6.05,
+    "y": 3.88,
+    "elevation": 0,
+    "rotation": -90,
+    "size": {
+     "w": 0.45,
+     "d": 0.48,
+     "h": 0.82
+    },
+    "materials": {}
+   },
+   "i98": {
+    "id": "i98",
+    "catalogId": "curtain",
+    "x": 5.3,
+    "y": 5.54,
+    "elevation": 0,
+    "rotation": 180,
+    "size": {
+     "w": 1.9,
+     "d": 0.08,
+     "h": 2.6
+    },
+    "materials": {}
+   }
+  },
+  "change": {
+   "i24": {
+    "was": {
+     "y": 1.15
+    },
+    "now": {
+     "y": 1.25
+    }
+   },
+   "i26": {
+    "was": {
+     "x": 0.015,
+     "y": 1.75,
+     "elevation": 1,
+     "rotation": 90,
+     "size": {
+      "w": 0.5,
+      "d": 0.03,
+      "h": 0.8
+     }
+    },
+    "now": {
+     "x": 0.855,
+     "y": 2.435,
+     "elevation": 1.05,
+     "rotation": 180,
+     "size": {
+      "w": 0.6,
+      "d": 0.03,
+      "h": 0.8
+     }
+    }
+   },
+   "i27": {
+    "was": {
+     "x": 0.75,
+     "y": 2.17
+    },
+    "now": {
+     "x": 1.455,
+     "y": 2.175
+    }
+   },
+   "i28": {
+    "was": {
+     "y": 0.95,
+     "elevation": 0.9
+    },
+    "now": {
+     "y": 0.45,
+     "elevation": 1
+    }
+   },
+   "i31": {
+    "was": {
+     "y": 0.9
+    },
+    "now": {
+     "y": 2.05
+    }
+   },
+   "i32": {
+    "was": {
+     "y": 0.9
+    },
+    "now": {
+     "y": 2.05
+    }
+   },
+   "i59": {
+    "was": {
+     "x": 6,
+     "y": 5.95
+    },
+    "now": {
+     "x": 3.45,
+     "y": 6.65
+    }
+   },
+   "i69": {
+    "was": {
+     "x": 2.94,
+     "y": 4.4
+    },
+    "now": {
+     "x": 6.09,
+     "y": 3.75
+    }
+   },
+   "i70": {
+    "was": {
+     "x": 3.125,
+     "y": 4.4
+    },
+    "now": {
+     "x": 6.275,
+     "y": 3.75
+    }
+   },
+   "i78": {
+    "was": {
+     "x": 3.55,
+     "y": 3.44,
+     "rotation": 90
+    },
+    "now": {
+     "x": 4.84,
+     "y": 0.3,
+     "rotation": 0
+    }
+   },
+   "i80": {
+    "was": {
+     "x": 3.55,
+     "y": 3.99,
+     "rotation": 90,
+     "size": {
+      "w": 0.5,
+      "d": 0.6,
+      "h": 0.9
+     }
+    },
+    "now": {
+     "x": 5.415,
+     "y": 0.3,
+     "rotation": 0,
+     "size": {
+      "w": 0.55,
+      "d": 0.6,
+      "h": 0.9
+     }
+    }
+   },
+   "i81": {
+    "was": {
+     "x": 3.55,
+     "y": 4.54,
+     "rotation": 90
+    },
+    "now": {
+     "x": 5.99,
+     "y": 0.3,
+     "rotation": 0
+    }
+   },
+   "i82": {
+    "was": {
+     "x": 3.56,
+     "y": 2.84,
+     "rotation": 90
+    },
+    "now": {
+     "x": 4.24,
+     "y": 0.31,
+     "rotation": 0
+    }
+   },
+   "i83": {
+    "was": {
+     "x": 3.425,
+     "y": 3.44,
+     "rotation": 90
+    },
+    "now": {
+     "x": 4.84,
+     "y": 0.175,
+     "rotation": 0
+    }
+   },
+   "i85": {
+    "was": {
+     "x": 3.425,
+     "y": 3.99,
+     "rotation": 90,
+     "size": {
+      "w": 0.5,
+      "d": 0.35,
+      "h": 0.72
+     }
+    },
+    "now": {
+     "x": 5.415,
+     "y": 0.175,
+     "rotation": 0,
+     "size": {
+      "w": 0.55,
+      "d": 0.35,
+      "h": 0.72
+     }
+    }
+   },
+   "i86": {
+    "was": {
+     "x": 3.475,
+     "y": 4.54,
+     "rotation": 90
+    },
+    "now": {
+     "x": 5.99,
+     "y": 0.225,
+     "rotation": 0
+    }
+   },
+   "i87": {
+    "was": {
+     "x": 5.4,
+     "y": 3.6
+    },
+    "now": {
+     "x": 5.925,
+     "y": 2.55
+    }
+   },
+   "i88": {
+    "was": {
+     "x": 4.75,
+     "y": 3.32
+    },
+    "now": {
+     "x": 5.31,
+     "y": 2.27
+    }
+   },
+   "i89": {
+    "was": {
+     "x": 4.75,
+     "y": 3.88
+    },
+    "now": {
+     "x": 5.31,
+     "y": 2.83
+    }
+   },
+   "i92": {
+    "was": {
+     "x": 5.4,
+     "y": 3.6
+    },
+    "now": {
+     "x": 5.925,
+     "y": 2.55
+    }
+   },
+   "i93": {
+    "was": {
+     "x": 5.1,
+     "y": 0.45,
+     "rotation": 0
+    },
+    "now": {
+     "x": 3.7,
+     "y": 3.75,
+     "rotation": 90
+    }
+   },
+   "i94": {
+    "was": {
+     "x": 5.1,
+     "y": 1.3
+    },
+    "now": {
+     "x": 4.75,
+     "y": 3.75
+    }
+   },
+   "i95": {
+    "was": {
+     "x": 5.1,
+     "y": 1.1,
+     "rotation": 0
+    },
+    "now": {
+     "x": 4.3,
+     "y": 3.75,
+     "rotation": 90
+    }
+   },
+   "i96": {
+    "was": {
+     "x": 6.1,
+     "y": 1.4
+    },
+    "now": {
+     "x": 4.35,
+     "y": 2.6
+    }
+   },
+   "i97": {
+    "was": {
+     "x": 5.3,
+     "y": 5.53
+    },
+    "now": {
+     "x": 4.4,
+     "y": 6.85
+    }
+   },
+   "i100": {
+    "was": {
+     "y": 1
+    },
+    "now": {
+     "y": 0.95
+    }
+   },
+   "i101": {
+    "was": {
+     "x": 4.6,
+     "y": 2.6
+    },
+    "now": {
+     "x": 4.75,
+     "y": 3.75
+    }
+   },
+   "ws-desk": {
+    "was": {
+     "x": 0.35,
+     "y": 6.12,
+     "rotation": 90,
+     "size": {
+      "w": 1.4,
+      "d": 0.7,
+      "h": 0.75
+     }
+    },
+    "now": {
+     "x": 6.025,
+     "y": 6.28,
+     "rotation": -90,
+     "size": {
+      "w": 1.2,
+      "d": 0.55,
+      "h": 0.75
+     }
+    }
+   },
+   "ws-chair": {
+    "was": {
+     "x": 1.03,
+     "y": 6.12,
+     "rotation": -90
+    },
+    "now": {
+     "x": 5.41,
+     "y": 6.28,
+     "rotation": 90
+    }
+   },
+   "ws-monitor": {
+    "was": {
+     "x": 0.17,
+     "y": 6.12,
+     "rotation": 90
+    },
+    "now": {
+     "x": 6.135,
+     "y": 6.28,
+     "rotation": -90
+    }
+   },
+   "ws-keyboard": {
+    "was": {
+     "x": 0.5,
+     "y": 6.12,
+     "rotation": 90,
+     "size": {
+      "w": 0.8,
+      "d": 0.32,
+      "h": 0.04
+     }
+    },
+    "now": {
+     "x": 5.87,
+     "y": 6.28,
+     "rotation": -90,
+     "size": {
+      "w": 0.7,
+      "d": 0.28,
+      "h": 0.04
+     }
+    }
+   },
+   "ws-lamp": {
+    "was": {
+     "x": 0.45,
+     "y": 5.54,
+     "rotation": 90
+    },
+    "now": {
+     "x": 5.9,
+     "y": 5.82,
+     "rotation": -90
+    }
+   },
+   "ws-pc": {
+    "was": {
+     "x": 0.26,
+     "y": 6.68,
+     "rotation": 90
+    },
+    "now": {
+     "x": 6.05,
+     "y": 6.7,
+     "rotation": -90
+    }
+   },
+   "ws-shelf": {
+    "was": {
+     "x": 0.12,
+     "y": 6.12,
+     "rotation": 90
+    },
+    "now": {
+     "x": 6.18,
+     "y": 6.28,
+     "rotation": -90
+    }
+   },
+   "ws-acoustic": {
+    "was": {
+     "x": 0.02,
+     "y": 6.12,
+     "rotation": 90,
+     "size": {
+      "w": 1.2,
+      "d": 0.04,
+      "h": 0.6
+     }
+    },
+    "now": {
+     "x": 6.28,
+     "y": 6.28,
+     "rotation": -90,
+     "size": {
+      "w": 1.1,
+      "d": 0.04,
+      "h": 0.6
+     }
+    }
+   }
+  },
+  "planWasHash": "1lhwxr1:5073"
+ }
+}

@@ -18,9 +18,10 @@ describe("geometry", () => {
 
   it("площади помещений совпадают с тем, что показывал прототип (эталон из скриншотов 01 и 14)", () => {
     const gold: Record<string, Record<string, number>> = {
-      // после перестановки: спальня — левая комната (бывшая кухня), кухня — правая; мокрые зоны на месте
-      A: { storage: 2.94, hall: 4.71, bath: 4.2, bedroom: 13.29, loggia: 3.78, kitchen: 14.03 },
-      B: { bath: 4.3, hall: 4.16, bedroom: 13.67, kitchen: 15.78, loggia: 3.72 },
+      // после перестановки: спальня — левая комната (бывшая кухня), кухня — правая; мокрые зоны на месте.
+      // rev 4 (реальные стояки): кухня — ниша за стеклянной перегородкой, остальное — гостиная
+      A: { storage: 2.94, hall: 4.71, bath: 4.2, bedroom: 13.29, loggia: 3.78, kitchen: 5.797, living: 8.004 },
+      B: { bath: 4.3, hall: 4.16, bedroom: 13.67, kitchen: 4.1, living: 11.495, loggia: 3.72 },
     }
     const p = createDemoProject()
     for (const [v, rooms] of Object.entries(gold))

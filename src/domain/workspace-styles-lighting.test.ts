@@ -158,10 +158,11 @@ describe("рабочее место", () => {
       const kinds = new Set(items.map((i) => i.catalogId))
       for (const k of ["ws_desk", "ws_chair", "ws_monitor", "ws_pc", "ws_lamp", "ws_shelf", "ws_keyboard", "ws_acoustic"]) expect(kinds.has(k), k).toBe(true)
       const desk = items.find((i) => i.catalogId === "ws_desk")!
-      expect(desk.size.w).toBeCloseTo(1.4)
-      expect(desk.size.d).toBeCloseTo(0.7)
+      // на лоджии (глубина ~1.2 м) — компактный стол 110–120 × 55–60
+      expect(desk.size.w).toBeGreaterThanOrEqual(1.1)
+      expect(desk.size.d).toBeGreaterThanOrEqual(0.55)
       const room = roomOf(v, desk.x, desk.y)!
-      expect(room.id).toBe("bedroom")
+      expect(room.id).toBe("loggia")
       for (const i of items) {
         const r = rect(i)
         for (const p of [[r.x0 + 0.01, r.y0 + 0.01], [r.x1 - 0.01, r.y0 + 0.01], [r.x0 + 0.01, r.y1 - 0.01], [r.x1 - 0.01, r.y1 - 0.01]] as P[])

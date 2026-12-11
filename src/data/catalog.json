@@ -1802,5 +1802,39 @@
    "kind": "procedural",
    "builder": "ws_acoustic"
   }
+ },
+ "bath_counter": {
+  "id": "bath_counter",
+  "name": "Столешница с раковиной над стиралкой",
+  "category": "bath",
+  "tags": [
+   "bath"
+  ],
+  "size": {
+   "w": 1.2,
+   "d": 0.6,
+   "h": 0.9
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Тумба и столешница",
+    "default": "fm:oak_light"
+   },
+   "accent": {
+    "label": "Раковина",
+    "default": "fm:ceramic"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "bath_counter"
+  }
  }
 }

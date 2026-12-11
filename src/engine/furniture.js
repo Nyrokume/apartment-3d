@@ -366,6 +366,19 @@ export const CATALOG = {
       box(g, mat('black'), 0.018, 0.018, 0.12, 0, p.h + 0.16, -p.d / 2 + 0.11);
       return g;
     } },
+  bath_counter: { cat: 'bath', name: 'Столешница с раковиной над стиралкой', w: 1.2, d: 0.6, h: 0.9, mats: { main: 'oak_light', accent: 'ceramic' }, slots: { main: 'Тумба и столешница', accent: 'Раковина' },
+    // общая столешница: тумба с раковиной на половине +x, под второй половиной — ниша под стиральную машину
+    build(p, M) {
+      const g = new THREE.Group();
+      const half = p.w / 2, top = 0.04;
+      box(g, M('main'), p.w, top, p.d, 0, p.h - top, 0, 0.01);
+      box(g, M('main'), half - 0.02, p.h - top - 0.1, p.d - 0.04, half / 2 + 0.01, 0.1, 0.01, 0.01);
+      box(g, M('main'), 0.02, p.h - top, p.d - 0.02, -half + 0.01, 0, 0);
+      box(g, M('accent'), Math.min(0.46, half - 0.12), 0.012, p.d - 0.2, half / 2, p.h - 0.002, 0.03, 0.02);
+      cyl(g, mat('black'), 0.012, 0.015, 0.18, half / 2, p.h, -p.d / 2 + 0.07, 10);
+      box(g, mat('black'), 0.018, 0.018, 0.12, half / 2, p.h + 0.16, -p.d / 2 + 0.12);
+      return g;
+    } },
   washer: { cat: 'bath', name: 'Стиральная машина', w: 0.6, d: 0.55, h: 0.85, mats: { main: 'white', accent: 'graphite' }, slots: { main: 'Корпус', accent: 'Люк' },
     build(p, M) {
       const g = new THREE.Group();
@@ -644,7 +657,7 @@ const TYPE_GROUP = {
   k_base: 'kitchen', k_sink: 'kitchen', k_hob: 'kitchen', k_tall: 'kitchen', k_wall: 'kitchen', k_hood: 'kitchen', dining_table: 'kitchen', dining_round: 'kitchen', chair: 'kitchen',
   bed: 'bedroom', bed_single: 'bedroom', nightstand: 'bedroom', wardrobe: 'bedroom',
   sofa: 'living', armchair: 'living', lounge_chair: 'living', tv_unit: 'living', tv: 'living', coffee_table: 'living', side_table: 'living', desk: 'living', office_chair: 'living', bookshelf: 'living',
-  bathtub: 'bath', shower: 'bath', toilet: 'bath', vanity: 'bath', washer: 'bath', towel_rail: 'bath',
+  bathtub: 'bath', shower: 'bath', toilet: 'bath', vanity: 'bath', bath_counter: 'bath', washer: 'bath', towel_rail: 'bath',
   shelf_rack: 'storage', shelf_low: 'storage', bench: 'storage', coat_rack: 'storage', shoe_cabinet: 'storage',
   floor_lamp: 'light', table_lamp: 'light', pendant: 'light', pendant_linear: 'light', ceiling_lamp: 'light',
   art: 'decor', mirror: 'decor', radiator: 'decor', rug: 'textile', curtain: 'textile', plant: 'plants', plant_small: 'plants',
