@@ -1,6 +1,9 @@
 import { beforeEach, describe, expect, it } from "vitest"
 import { createDemoProject } from "@/data"
-import { createProjectStore } from "./projectStore"
+import { createProjectStore, selectLighting, selectLightsOff, selectStyle } from "./projectStore"
+import { normalizeProject } from "@/domain/normalizeProject"
+import { __setFixturesForTest } from "@/engine/styleBridge"
+import type { Project } from "@/domain/types"
 
 let store = createProjectStore(createDemoProject())
 const firstItem = (s: typeof store) => Object.values(s.getState().project.variants.A.items)[0]
@@ -53,5 +56,88 @@ describe("история", () => {
     const it0 = firstItem(store)
     store.getState().moveItem(it0.id, it0.x, it0.y)
     expect(store.getState().stacks.A?.past ?? []).toHaveLength(0)
+  })
+})
+
+describe("стиль и освещение", () => {
+  it("по умолчанию модерн, день, все светильники включены", () => {
+    const s = store.getState()
+    expect(selectStyle(s)).toBe("modern")
+    expect(selectLighting(s)).toBe("day")
+    expect(selectLightsOff(s)).toEqual([])
+    expect(s.dirty).toBe(false)
+  })
+
+  it("setStyle меняет проект, помечает изменённым и не пишет в историю", () => {
+    store.getState().setStyle("hitech")
+    expect(store.getState().project.style).toBe("hitech")
+    expect(store.getState().dirty).toBe(true)
+    expect(store.getState().stacks.A?.past ?? []).toHaveLength(0)
+  })
+
+  it("повторный выбор того же стиля ничего не меняет", () => {
+    store.getState().setStyle("modern")
+    expect(store.getState().dirty).toBe(false)
+  })
+
+  it("отмена правки не возвращает прежний стиль", () => {
+    const { id } = firstItem(store)
+    store.getState().rotateItem(id, 90)
+    store.getState().setStyle("hitech")
+    store.getState().setLighting("night")
+    expect(store.getState().undo()).toBe("Поворот")
+    expect(store.getState().project.style).toBe("hitech")
+    expect(store.getState().project.lighting).toBe("night")
+    store.getState().redo()
+    expect(store.getState().project.style).toBe("hitech")
+  })
+
+  it("старое сохранение без стиля и освещения получает значения по умолчанию", () => {
+    const legacy = { ...createDemoProject(), style: "loft", lighting: 3 } as unknown as Project
+    store.getState().load(legacy)
+    expect(store.getState().project.style).toBe("modern")
+    expect(store.getState().project.lighting).toBe("day")
+    expect(store.getState().project.variants.A.lightsOff).toEqual([])
+    expect(store.getState().dirty).toBe(false)
+  })
+
+  it("сохранённые стиль, освещение и выключенные светильники переживают загрузку", () => {
+    const p = createDemoProject()
+    const saved = JSON.parse(JSON.stringify({ ...p, style: "hitech", lighting: "evening", variants: { ...p.variants, B: { ...p.variants.B, lightsOff: ["l1", "l1", "l2"] } } })) as Project
+    const n = normalizeProject(saved)
+    expect(n.style).toBe("hitech")
+    expect(n.lighting).toBe("evening")
+    expect(n.variants.B.lightsOff).toEqual(["l1", "l2"])
+    expect(n.variants.A.lightsOff).toEqual([])
+  })
+
+  it("выключенные светильники хранятся у каждого варианта отдельно", () => {
+    store.getState().toggleLight("lamp-1")
+    expect(store.getState().project.variants.A.lightsOff).toEqual(["lamp-1"])
+    store.getState().setActiveVariant("B")
+    expect(selectLightsOff(store.getState())).toEqual([])
+    store.getState().toggleLight("lamp-2")
+    expect(store.getState().project.variants.B.lightsOff).toEqual(["lamp-2"])
+    store.getState().setActiveVariant("A")
+    store.getState().toggleLight("lamp-1")
+    expect(store.getState().project.variants.A.lightsOff).toEqual([])
+    expect(store.getState().project.variants.B.lightsOff).toEqual(["lamp-2"])
+    expect(store.getState().stacks.A?.past ?? []).toHaveLength(0)
+  })
+
+  it("группа и «все» работают по списку светильников варианта", () => {
+    __setFixturesForTest("A", [
+      { id: "c1", kind: "ceiling", group: "ceiling", label: "Люстра" },
+      { id: "c2", kind: "ceiling", group: "ceiling", label: "Споты" },
+      { id: "f1", kind: "floor", group: "floor", label: "Торшер" },
+    ])
+    store.getState().setLightGroup("ceiling", false)
+    expect([...(store.getState().project.variants.A.lightsOff ?? [])].sort()).toEqual(["c1", "c2"])
+    store.getState().setLightGroup("ceiling", true)
+    expect(store.getState().project.variants.A.lightsOff).toEqual([])
+    store.getState().setAllLights(false)
+    expect([...(store.getState().project.variants.A.lightsOff ?? [])].sort()).toEqual(["c1", "c2", "f1"])
+    store.getState().setAllLights(true)
+    expect(store.getState().project.variants.A.lightsOff).toEqual([])
   })
 })

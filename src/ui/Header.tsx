@@ -8,6 +8,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { selectCanRedo, selectCanUndo, useProject, useUi, type ViewMode } from "@/store"
+import { LightingSwitch, StyleSwitch } from "./StyleLightControls"
 
 export function ModeSwitch({ compact = false }: { compact?: boolean }) {
   const mode = useUi((s) => s.mode)
@@ -71,13 +72,20 @@ export function UndoRedo() {
   )
 }
 
-function ProjectMenu() {
+function ProjectMenu({ mobile }: { mobile: boolean }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" aria-label="Меню проекта" className="max-md:size-11"><EllipsisIcon /></Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56">
+      <DropdownMenuContent align="end" className="w-64">
+        {mobile && (
+          <div className="flex flex-col gap-2 p-1 pb-2" onKeyDown={(e) => e.key !== "Escape" && e.key !== "Tab" && e.stopPropagation()}>
+            <StyleSwitch large className="w-full" />
+            <LightingSwitch withText className="w-full" />
+          </div>
+        )}
+        {mobile && <DropdownMenuSeparator />}
         <DropdownMenuItem onSelect={exportPng}><ImageIcon />Скачать картинку</DropdownMenuItem>
         <DropdownMenuItem onSelect={exportJson}><DownloadIcon />Скачать проект</DropdownMenuItem>
         <DropdownMenuItem onSelect={importJson}><FolderOpenIcon />Открыть проект…</DropdownMenuItem>
@@ -98,10 +106,12 @@ export function Header({ mobile }: { mobile: boolean }) {
       )}
       {!mobile && <h1 className="truncate text-sm font-medium">{name}</h1>}
       <VariantTabs />
+      {!mobile && <StyleSwitch />}
+      {!mobile && <LightingSwitch />}
       {!mobile && <div className="mx-auto"><ModeSwitch /></div>}
       <div className="ml-auto flex items-center gap-0.5">
         <UndoRedo />
-        <ProjectMenu />
+        <ProjectMenu mobile={mobile} />
       </div>
     </header>
   )
