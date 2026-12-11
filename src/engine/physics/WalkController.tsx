@@ -35,17 +35,26 @@ export function WalkController({ enabled, variant, spawn, onExit, touchControls 
   const exitRef = useRef(onExit)
   useEffect(() => void (exitRef.current = onExit), [onExit])
   const st = useRef({ yaw: sp.yaw ?? Math.PI, pitch: 0, vy: 0, grounded: false, keys: new Set<string>(), jump: false, wasLocked: false })
-  const ctrl = useMemo(() => {
-    const c = world.createCharacterController(0.02)
-    c.setApplyImpulsesToDynamicBodies(true)
-    c.setCharacterMass(70)
-    c.enableAutostep(0.22, 0.15, false)
-    c.enableSnapToGround(0.2)
-    c.setMaxSlopeClimbAngle((50 * Math.PI) / 180)
-    c.setSlideEnabled(true)
-    return c
+  // Контроллер создаётся и освобождается в одном эффекте: при StrictMode/повторном монтировании useMemo отдавал уже освобождённый объект.
+  const ctrlRef = useRef<ReturnType<typeof world.createCharacterController> | null>(null)
+  useEffect(() => {
+    const make = () => {
+      const c = world.createCharacterController(0.02)
+      c.setApplyImpulsesToDynamicBodies(true)
+      c.setCharacterMass(70)
+      c.enableAutostep(0.22, 0.15, false)
+      c.enableSnapToGround(0.2)
+      c.setMaxSlopeClimbAngle((50 * Math.PI) / 180)
+      c.setSlideEnabled(true)
+      return c
+    }
+    const c = make()
+    ctrlRef.current = c
+    return () => {
+      ctrlRef.current = null
+      world.removeCharacterController(c)
+    }
   }, [world])
-  useEffect(() => () => world.removeCharacterController(ctrl), [world, ctrl])
 
   useEffect(() => {
     if (!enabled) return
@@ -136,6 +145,8 @@ export function WalkController({ enabled, variant, spawn, onExit, touchControls 
     s.jump = false
     s.vy -= G * dt
     const want = { x: mx * speed * dt, y: s.vy * dt, z: mz * speed * dt }
+    const ctrl = ctrlRef.current
+    if (!ctrl) return
     ctrl.computeColliderMovement(col, want, rapier.QueryFilterFlags.EXCLUDE_SENSORS)
     const mv = ctrl.computedMovement()
     s.grounded = ctrl.computedGrounded()
@@ -170,7 +181,7 @@ function TouchControls({ onJump }: { onJump: () => void }) {
   const origin = useRef<{ id: number; x: number; y: number } | null>(null)
   const R = 48
   return (
-    <Html fullscreen style={{ pointerEvents: "none" }} zIndexRange={[20, 0]}>
+    <Html fullscreen calculatePosition={(_o, _c, s) => [s.width / 2, s.height / 2]} style={{ pointerEvents: "none" }} zIndexRange={[20, 0]}>
       <div
         style={{ position: "absolute", left: 24, bottom: 96, width: 120, height: 120, borderRadius: 60, background: "rgba(0,0,0,.25)", pointerEvents: "auto", touchAction: "none" }}
         onPointerDown={(e) => { origin.current = { id: e.pointerId, x: e.clientX, y: e.clientY }; (e.target as HTMLElement).setPointerCapture(e.pointerId) }}
