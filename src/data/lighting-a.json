@@ -10,7 +10,7 @@
    "y": 0.95,
    "z": 2.62
   },
-  "color": "#ffd6a0",
+  "color": "#ffcb9a",
   "intensity": 10,
   "itemId": "i27"
  },
@@ -42,7 +42,7 @@
    "y": 0.8,
    "z": 2.62
   },
-  "color": "#ffd6a0",
+  "color": "#ffcb9a",
   "intensity": 10,
   "itemId": "i33"
  },
@@ -57,7 +57,7 @@
    "y": 1.7,
    "z": 2.62
   },
-  "color": "#ffd6a0",
+  "color": "#ffcb9a",
   "intensity": 10,
   "itemId": "i34"
  },
@@ -72,7 +72,7 @@
    "y": 0.34,
    "z": 1.9
   },
-  "color": "#ffd6a0",
+  "color": "#ffbf87",
   "intensity": 4
  },
  {
@@ -86,7 +86,7 @@
    "y": 1.0,
    "z": 2.62
   },
-  "color": "#ffd6a0",
+  "color": "#ffcb9a",
   "intensity": 10,
   "itemId": "i42"
  },
@@ -101,7 +101,7 @@
    "y": 0.06,
    "z": 1.95
   },
-  "color": "#ffd6a0",
+  "color": "#ffbf87",
   "intensity": 4
  },
  {
@@ -132,7 +132,7 @@
    "y": 6.5,
    "z": 1.75
   },
-  "color": "#ffd6a0",
+  "color": "#ffbf87",
   "intensity": 4
  },
  {
@@ -163,7 +163,7 @@
    "y": 2.9,
    "z": 2.62
   },
-  "color": "#ffd6a0",
+  "color": "#ffcb9a",
   "intensity": 14,
   "itemId": "i56",
   "castShadow": true
@@ -179,7 +179,7 @@
    "y": 5.0,
    "z": 2.62
   },
-  "color": "#ffd6a0",
+  "color": "#ffcb9a",
   "intensity": 10,
   "itemId": "i57"
  },
@@ -194,7 +194,7 @@
    "y": 3.225,
    "z": 0.85
   },
-  "color": "#ffd6a0",
+  "color": "#ffbf87",
   "intensity": 3,
   "itemId": "i48"
  },
@@ -226,7 +226,7 @@
    "y": 3.4,
    "z": 2.62
   },
-  "color": "#ffd6a0",
+  "color": "#ffcb9a",
   "intensity": 10,
   "itemId": "i78"
  },
@@ -241,7 +241,7 @@
    "y": 5.7,
    "z": 2.62
   },
-  "color": "#ffd6a0",
+  "color": "#ffcb9a",
   "intensity": 10,
   "itemId": "i79"
  },
@@ -256,7 +256,7 @@
    "y": 6.9,
    "z": 1.3
   },
-  "color": "#ffd6a0",
+  "color": "#ffbf87",
   "intensity": 5,
   "itemId": "i74"
  },
@@ -288,7 +288,7 @@
    "y": 6.07,
    "z": 1.2
   },
-  "color": "#ffd6a0",
+  "color": "#ffbf87",
   "intensity": 5,
   "itemId": "ws-lamp"
  },
@@ -369,7 +369,7 @@
    "y": 3.3,
    "z": 1.6
   },
-  "color": "#ffd6a0",
+  "color": "#ffbf87",
   "intensity": 3
  },
  {
@@ -383,7 +383,7 @@
    "y": 4.85,
    "z": 1.3
   },
-  "color": "#ffd6a0",
+  "color": "#ffbf87",
   "intensity": 5,
   "itemId": "a-fl"
  }

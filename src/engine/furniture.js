@@ -33,13 +33,13 @@ export const CATALOG = {
   // ---------- Комната ----------
   sofa: { cat: 'living', name: 'Диван', w: 2.0, d: 0.9, h: 0.8, mats: { main: 'fabric_beige', accent: 'black' }, slots: { main: 'Обивка', accent: 'Ножки' },
     build(p, M) {
-      const g = new THREE.Group(), arm = 0.16, legH = 0.1;
+      const g = new THREE.Group(), arm = 0.12, legH = 0.12;
       legs(g, M('accent'), p.w, p.d, legH, 0.08, 0.02);
       box(g, M('main'), p.w, 0.24, p.d, 0, legH, 0, 0.04);
       const n = p.w > 1.7 ? 3 : 2, cw = (p.w - 2 * arm) / n;
       for (let i = 0; i < n; i++) box(g, M('main'), cw - 0.01, 0.15, p.d - 0.26, -p.w / 2 + arm + cw * (i + 0.5), legH + 0.24, 0.1, 0.05);
       box(g, M('main'), p.w - 2 * arm, p.h - legH - 0.24, 0.22, 0, legH + 0.24, -p.d / 2 + 0.11, 0.06);
-      for (const s of [-1, 1]) box(g, M('main'), arm, Math.min(0.62, p.h) - legH, p.d, s * (p.w / 2 - arm / 2), legH, 0, 0.06);
+      for (const s of [-1, 1]) box(g, M('main'), arm, Math.min(0.58, p.h) - legH, p.d, s * (p.w / 2 - arm / 2), legH, 0, 0.05);
       box(g, mat('terracotta'), 0.42, 0.4, 0.12, -p.w / 2 + arm + 0.3, legH + 0.36, -p.d / 2 + 0.3, 0.05).rotation.x = -0.25;
       return g;
     } },
@@ -76,6 +76,7 @@ export const CATALOG = {
       const pw = (p.w - 0.2) / 2;
       for (const s of [-1, 1]) box(g, mat('white'), pw, 0.14, 0.38, s * (pw / 2 + 0.03), 0.56, -p.d / 2 + 0.38, 0.06);
       box(g, M('main'), p.w + 0.04, p.h - 0.04, 0.1, 0, 0.04, -p.d / 2 + 0.05, 0.05);
+      box(g, mat('fabric_graphite'), p.w - 0.1, p.h - 0.5, 0.03, 0, 0.45, -p.d / 2 + 0.11, 0.015); // мягкая панель изголовья
       return g;
     } },
   bed_single: { cat: 'living', name: 'Кровать односпальная', w: 0.9, d: 2.05, h: 0.9, mats: { main: 'oak_light', accent: 'linen' }, slots: { main: 'Каркас', accent: 'Текстиль' },
@@ -199,9 +200,11 @@ export const CATALOG = {
       const g = new THREE.Group();
       box(g, mat('black'), p.w, 0.1, p.d - 0.08, 0, 0, -0.04);
       box(g, M('main'), p.w - 0.004, p.h - 0.14, p.d - 0.02, 0, 0.1, -0.01);
-      box(g, M('accent'), p.w, 0.04, p.d + 0.02, 0, p.h - 0.04, 0);
+      box(g, M('accent'), p.w, 0.038, p.d + 0.02, 0, p.h - 0.038, 0, 0.003); // столешница 38 мм со скруглённой кромкой
+      box(g, mat('black'), p.w, 0.006, 0.006, 0, p.h - 0.044, p.d / 2 + 0.004); // теневой шов под кромкой
       if (!opt.noDrawers) for (const k of [0.33, 0.62]) box(g, mat('graphite'), p.w - 0.01, 0.004, 0.01, 0, 0.1 + (p.h - 0.14) * k, p.d / 2 - 0.015);
-      box(g, mat('black'), p.w * 0.5, 0.012, 0.012, 0, p.h - 0.08, p.d / 2 - 0.01);
+      box(g, mat('black'), p.w - 0.004, 0.018, 0.012, 0, p.h - 0.082, p.d / 2 - 0.016); // фасады без ручек: J-профиль
+      box(g, mat('concrete'), p.w, 0.55, 0.01, 0, p.h, -p.d / 2 + 0.005); // фартук (микроцемент) до верхних шкафов
       return g;
     } },
   k_sink: { cat: 'kitchen', name: 'Модуль с мойкой', w: 0.8, d: 0.6, h: 0.9, mats: { main: 'oak_light', accent: 'graphite' }, slots: { main: 'Фасады', accent: 'Столешница' },
@@ -225,10 +228,10 @@ export const CATALOG = {
     build(p, M) {
       const g = new THREE.Group();
       box(g, mat('black'), p.w, 0.1, p.d - 0.08, 0, 0, -0.04);
-      box(g, M('main'), p.w, p.h - 0.1, p.d, 0, 0.1, 0);
-      box(g, mat('graphite'), p.w - 0.01, 0.005, 0.01, 0, 0.1 + (p.h - 0.1) * 0.38, p.d / 2);
-      box(g, M('accent'), 0.015, 0.4, 0.02, p.w / 2 - 0.05, 0.95, p.d / 2 + 0.01);
-      box(g, M('accent'), 0.015, 0.3, 0.02, p.w / 2 - 0.05, 0.5, p.d / 2 + 0.01);
+      // встроенный холодильник: фасад в одной плоскости с нижними модулями (их фасад на d/2 − 0.02 от центра 0.6-модуля)
+      box(g, M('main'), p.w - 0.004, p.h - 0.1, p.d - 0.04, 0, 0.1, -0.02);
+      box(g, mat('graphite'), p.w - 0.01, 0.005, 0.01, 0, 0.1 + (p.h - 0.1) * 0.38, p.d / 2 - 0.035);
+      box(g, M('accent'), 0.014, p.h - 0.3, 0.012, p.w / 2 - 0.009, 0.2, p.d / 2 - 0.04); // вертикальный профиль вместо ручек
       return g;
     } },
   k_wall: { cat: 'kitchen', name: 'Верхний модуль', w: 0.8, d: 0.35, h: 0.72, elev: 1.45, mats: { main: 'white', accent: 'black' }, slots: { main: 'Фасады', accent: 'Подсветка/ручки' },
@@ -292,7 +295,10 @@ export const CATALOG = {
   mirror: { cat: 'hall', name: 'Зеркало', w: 0.5, d: 0.03, h: 1.4, elev: 0.5, mats: { main: 'black' }, slots: { main: 'Рама' },
     build(p, M) {
       const g = new THREE.Group();
-      box(g, M('main'), p.w, p.h, p.d, 0, 0, 0, 0.01);
+      if (p.h <= 1.0) { // зеркало санузла: парит на основании, по контуру — LED-подсветка
+        box(g, smat('lampOn'), p.w, p.h, 0.004, 0, 0, -p.d / 2 + 0.002);
+        box(g, M('main'), p.w - 0.04, p.h - 0.04, p.d - 0.004, 0, 0.02, 0.002);
+      } else box(g, M('main'), p.w, p.h, p.d, 0, 0, 0, 0.01);
       box(g, smat('mirror'), p.w - 0.03, p.h - 0.03, 0.005, 0, 0.015, p.d / 2);
       return g;
     } },
@@ -352,7 +358,7 @@ export const CATALOG = {
       const g = new THREE.Group();
       box(g, mat('white'), p.w, p.h, 0.14, 0, 0, -p.d / 2 + 0.07); // инсталляция в габарите: коллайдер = w×d
       box(g, M('accent'), 0.2, 0.12, 0.01, 0, p.h - 0.25, -p.d / 2 + 0.145);
-      box(g, M('main'), p.w - 0.02, 0.36, p.d - 0.14, 0, 0.06, 0.07, 0.12);
+      box(g, M('main'), p.w - 0.02, 0.2, p.d - 0.16, 0, 0.22, 0.08, 0.09); // подвесная чаша: пол под ней свободен
       box(g, M('main'), p.w, 0.025, p.d - 0.12, 0, 0.42, 0.06, 0.012);
       return g;
     } },
@@ -371,7 +377,7 @@ export const CATALOG = {
     build(p, M) {
       const g = new THREE.Group();
       const half = p.w / 2, top = 0.04;
-      box(g, M('main'), p.w, top, p.d, 0, p.h - top, 0, 0.01);
+      box(g, mat('marble'), p.w + 0.02, top, p.d + 0.02, 0, p.h - top, 0.01, 0.004); // столешница-камень со свесом над стиралкой
       box(g, M('main'), half - 0.02, p.h - top - 0.1, p.d - 0.04, half / 2 + 0.01, 0.1, 0.01, 0.01);
       box(g, M('main'), 0.02, p.h - top, p.d - 0.02, -half + 0.01, 0, 0);
       box(g, M('accent'), Math.min(0.46, half - 0.12), 0.012, p.d - 0.2, half / 2, p.h - 0.002, 0.03, 0.02);
@@ -484,7 +490,8 @@ export const CATALOG = {
       const g = new THREE.Group();
       const m = variant(g, 'modern');
       box(m, M('main'), p.w, 0.035, p.d, 0, p.h - 0.035, 0, 0.015);
-      for (const sx of [-1, 1]) for (const sz of [-1, 1]) cyl(m, M('accent'), 0.026, 0.017, p.h - 0.035, sx * (p.w / 2 - 0.09), 0, sz * (p.d / 2 - 0.09), 16);
+      for (const sx of [-1, 1]) box(m, mat('black_metal'), 0.04, p.h - 0.035, p.d - 0.08, sx * (p.w / 2 - 0.06), 0, 0, 0.004); // боковые опоры-панели
+      box(m, M('accent'), p.w - 0.16, 0.3, 0.018, 0, p.h - 0.335, -p.d / 2 + 0.06); // царга-экран
       box(m, M('main'), 0.42, 0.1, p.d - 0.14, p.w / 2 - 0.28, p.h - 0.135, 0, 0.02);
       const h = variant(g, 'hitech');
       box(h, M('main'), p.w, 0.025, p.d, 0, p.h - 0.025, 0, 0.003);

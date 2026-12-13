@@ -198,7 +198,7 @@ registerEnforcer('lighting', (scene, gl) => {
       const { f } = fixtureOf(o)
       const on = f ? !engineState.off.has(f.id) : true
       m.emissive.set(lightColor(f, f?.kind))
-      m.emissiveIntensity = mode === 'day' ? 0.35 : on ? 0.8 + 4 * k : 0
+      m.emissiveIntensity = mode === 'day' ? 0.35 : on ? 0.6 + 2.5 * k : 0 // ночью без слепящих плафонов
     } else if (m.userData.screen) {
       const { f } = fixtureOf(o)
       const on = f ? !engineState.off.has(f.id) : true
