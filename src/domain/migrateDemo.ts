@@ -1,13 +1,15 @@
 import step2 from '@/data/demo-migration-2.json'
 import step3 from '@/data/demo-migration-3.json'
 import step4 from '@/data/demo-migration-4.json'
+import step5 from '@/data/demo-migration-5.json'
 import apartmentA from '@/data/apartment-a.json'
 import apartmentB from '@/data/apartment-b.json'
 import type { Item, Plan, Project } from './types'
 
 /** Ревизия данных демо-квартиры. 1 — до рабочего места, 2 — с рабочим местом, 3 — рабочее место в спальне-гостиной у окна в A и B,
- * 4 — реальные стояки: кухня в нише за стеклянной перегородкой, гостиная, рабочее место на лоджии, французские двери, санузел. */
-export const DEMO_REV = 4
+ * 4 — реальные стояки: кухня в нише за стеклянной перегородкой, гостиная, рабочее место на лоджии, французские двери, санузел,
+ * 5 — проходимость: дверь кладовой A открывается внутрь кладовой, диван A и журнальный столик B отодвинуты от проходов, торшер B не перекрывает проход. */
+export const DEMO_REV = 5
 
 type Patch = {
   add: Record<string, Item>
@@ -19,7 +21,7 @@ type Patch = {
 type Step = { rev: number } & Record<string, Patch | number>
 
 /** Шаги по порядку: каждый переводит сохранение из ревизии rev − 1 в rev. Новый шаг — новый файл (scripts/make-demo-migration.mjs). */
-export const DEMO_STEPS: readonly Step[] = [step2 as unknown as Step, step3 as unknown as Step, step4 as unknown as Step]
+export const DEMO_STEPS: readonly Step[] = [step2 as unknown as Step, step3 as unknown as Step, step4 as unknown as Step, step5 as unknown as Step]
 
 const CURRENT_PLANS: Record<string, Plan> = { A: apartmentA.plan as unknown as Plan, B: apartmentB.plan as unknown as Plan }
 

@@ -120,9 +120,34 @@ function pip(x: number, y: number, poly: readonly (readonly [number, number])[])
   return c
 }
 
-/** Внутри квартиры (любое помещение, включая лоджию). */
+/**
+ * Прямоугольники дверных проёмов (дверь/проход) на всю толщину стены с запасом: контуры помещений идут по внутренним
+ * граням стен, и полоса стены в проёме не принадлежит ни одному помещению. Без них страховка прогулки
+ * (WalkController: «вне квартиры — шаг отменяется») не пускала капсулу через дверь между помещениями с зазором-стеной.
+ */
+const doorwayCache = new WeakMap<object, [number, number][][]>()
+export function doorwayPolygons(v: Pick<Variant, "plan">): [number, number][][] {
+  const hit = doorwayCache.get(v.plan)
+  if (hit) return hit
+  const p = v.plan, out: [number, number][][] = []
+  for (const o of Object.values(p.openings)) {
+    if (o.kind !== "door" && o.kind !== "passage") continue
+    const w = p.walls[o.wallId]
+    if (!w) continue
+    const A = p.corners[w.a], B = p.corners[w.b]
+    const L = Math.hypot(B.x - A.x, B.y - A.y)
+    if (L < 0.02) continue
+    const ux = (B.x - A.x) / L, uy = (B.y - A.y) / L, nx = -uy, ny = ux, h = w.thickness / 2 + 0.08
+    const P = (s: number, n: number): [number, number] => [A.x + ux * s + nx * n, A.y + uy * s + ny * n]
+    out.push([P(o.offset, -h), P(o.offset + o.width, -h), P(o.offset + o.width, h), P(o.offset, h)])
+  }
+  doorwayCache.set(v.plan, out)
+  return out
+}
+
+/** Внутри квартиры: любое помещение (включая лоджию) или дверной проём между ними. */
 export function insideApartment(v: Pick<Variant, "plan">, x: number, y: number) {
-  return Object.values(v.plan.rooms).some((r) => pip(x, y, r.polygon as never))
+  return Object.values(v.plan.rooms).some((r) => pip(x, y, r.polygon as never)) || doorwayPolygons(v).some((q) => pip(x, y, q))
 }
 
 /** Луч в плане (x, y) против повёрнутого прямоугольника коробки; расстояние до входа или Infinity. */

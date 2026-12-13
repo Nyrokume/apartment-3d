@@ -1206,8 +1206,8 @@
   "i94": {
    "id": "i94",
    "catalogId": "coffee_table",
-   "x": 4.75,
-   "y": 3.75,
+   "x": 4.7,
+   "y": 3.95,
    "elevation": 0,
    "rotation": 0,
    "size": {
@@ -1234,8 +1234,8 @@
   "i96": {
    "id": "i96",
    "catalogId": "floor_lamp",
-   "x": 4.35,
-   "y": 2.6,
+   "x": 4.3,
+   "y": 2.55,
    "elevation": 0,
    "rotation": 0,
    "size": {

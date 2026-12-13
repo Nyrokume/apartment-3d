@@ -183,10 +183,10 @@ registerEnforcer('lighting', (scene, gl) => {
         return
       }
       if ((light as THREE.DirectionalLight).isDirectionalLight) {
-        light.intensity = mode === 'day' ? 2.6 : mode === 'evening' ? 0.12 : 0.04
+        light.intensity = mode === 'day' ? 2.9 : mode === 'evening' ? 0.12 : 0.05
         light.color.set(mode === 'day' ? p.light.sun : '#7f93c2')
       } else if ((light as THREE.HemisphereLight).isHemisphereLight) {
-        light.intensity = mode === 'day' ? 0.85 : mode === 'evening' ? 0.12 : 0.035
+        light.intensity = mode === 'day' ? 0.75 : mode === 'evening' ? 0.12 : 0.04
       }
       return
     }

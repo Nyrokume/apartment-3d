@@ -218,7 +218,7 @@ function fabricNormal() {
 }
 const NORMAL_PATTERNS = new Set(['planks', 'herringbone', 'chevron', 'microcement', 'plaster', 'tile', 'terrazzo', 'slats', 'brick']);
 
-const ROUGH = { tile: 0.35, planks: 0.6, herringbone: 0.6, chevron: 0.6, terrazzo: 0.45, paint: 0.92, slats: 0.7 };
+const ROUGH = { tile: 0.3, planks: 0.52, herringbone: 0.52, chevron: 0.52, terrazzo: 0.4, paint: 0.9, slats: 0.65 };
 const surfCache = new Map();
 // Материал поверхности по спецификации (UV поверхностей заданы в метрах)
 export function surfaceMaterial(spec) {
@@ -300,7 +300,7 @@ const special = {};
 export function smat(name) {
   if (special[name]) return special[name];
   const defs = {
-    glass: () => new THREE.MeshPhysicalMaterial({ color: 0xdfeef2, roughness: 0.05, metalness: 0, transparent: true, opacity: 0.22, depthWrite: false }),
+    glass: () => new THREE.MeshPhysicalMaterial({ color: 0xe4f0f2, roughness: 0.02, metalness: 0, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide, specularIntensity: 1, envMapIntensity: 1.6, clearcoat: 0.6, clearcoatRoughness: 0.05 }),
     screen: () => new THREE.MeshStandardMaterial({ color: 0x0c0d10, roughness: 0.2, metalness: 0.3 }),
     lampOn: () => new THREE.MeshStandardMaterial({ color: 0xfff1d6, emissive: 0xffd9a0, emissiveIntensity: 1.6, roughness: 0.6 }),
     water: () => new THREE.MeshPhysicalMaterial({ color: 0xcfe6ea, roughness: 0.05, transparent: true, opacity: 0.6 }),

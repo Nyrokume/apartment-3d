@@ -350,7 +350,7 @@ export const CATALOG = {
   toilet: { cat: 'bath', name: 'Унитаз подвесной', w: 0.38, d: 0.6, h: 0.8, mats: { main: 'ceramic', accent: 'black' }, slots: { main: 'Керамика', accent: 'Кнопка' },
     build(p, M) {
       const g = new THREE.Group();
-      box(g, mat('white'), p.w + 0.1, p.h, 0.14, 0, 0, -p.d / 2 + 0.07);
+      box(g, mat('white'), p.w, p.h, 0.14, 0, 0, -p.d / 2 + 0.07); // инсталляция в габарите: коллайдер = w×d
       box(g, M('accent'), 0.2, 0.12, 0.01, 0, p.h - 0.25, -p.d / 2 + 0.145);
       box(g, M('main'), p.w - 0.02, 0.36, p.d - 0.14, 0, 0.06, 0.07, 0.12);
       box(g, M('main'), p.w, 0.025, p.d - 0.12, 0, 0.42, 0.06, 0.012);

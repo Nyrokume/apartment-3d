@@ -145,8 +145,8 @@ export function buildPlanGroups(ctx) {
           }
           const sk = Math.min(sp.skirting?.h || 0, h);
           if (sk > 0.005) {
-            const km = new THREE.Mesh(new THREE.BoxGeometry(len, sk, 0.014), paintMaterial(sp.skirting.color, 0.5));
-            km.position.set(0, -h / 2 + sk / 2, z + sign * 0.007); km.userData.face = f; km.receiveShadow = true; m.add(km);
+            const km = new THREE.Mesh(new THREE.BoxGeometry(len, sk, 0.016), paintMaterial(sp.skirting.color, 0.38));
+            km.position.set(0, -h / 2 + sk / 2, z + sign * 0.008); km.userData.face = f; km.receiveShadow = true; m.add(km);
           }
         }
         if (selKey && faceKey(f) === selKey) {

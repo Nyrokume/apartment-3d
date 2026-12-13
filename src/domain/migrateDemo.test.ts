@@ -65,7 +65,7 @@ describe("миграция демо-квартиры", () => {
   it("rev 4: план заменяется, только если сохранённый план — старый демо-план (по хешу); правленый не трогается", () => {
     const fresh = createDemoProject()
     for (const v of ["A", "B"]) {
-      const h = (DEMO_STEPS[DEMO_STEPS.length - 1][v] as unknown as Patch & { planWasHash?: string }).planWasHash
+      const h = (DEMO_STEPS.find((s) => s.rev === 4)![v] as unknown as Patch & { planWasHash?: string }).planWasHash
       expect(h).toBeTruthy()
       expect(planHash(fresh.variants[v].plan)).not.toBe(h)
     }
@@ -77,7 +77,7 @@ describe("миграция демо-квартиры", () => {
   it("правки пользователя не теряются", () => {
     const p = savedAt(3)
     const a = p.variants.A.items as Record<string, Item>
-    const step = DEMO_STEPS[DEMO_STEPS.length - 1].A as unknown as Patch
+    const step = DEMO_STEPS.find((s) => s.rev === 4)!.A as unknown as Patch
     const removedId = Object.keys(step.remove)[0]
     const movedId = Object.keys(step.change).find((id) => a[id] && "x" in step.change[id].now)!
     a[removedId] = { ...a[removedId], x: 9.1 }

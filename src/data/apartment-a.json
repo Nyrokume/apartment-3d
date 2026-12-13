@@ -253,7 +253,7 @@
     "height": 2.05,
     "sill": 0,
     "hinge": "end",
-    "swing": -1,
+    "swing": 1,
     "openAngle": 90
    },
    "w-kitchen-north:0": {
@@ -1439,7 +1439,7 @@
    "id": "a-sofa",
    "catalogId": "sofa",
    "x": 3.7,
-   "y": 5.7,
+   "y": 5.95,
    "elevation": 0,
    "rotation": 90,
    "size": {
