@@ -1,5 +1,6 @@
 import { useMemo } from "react"
 import { LampIcon, MoonIcon, SunIcon, SunsetIcon } from "lucide-react"
+import { cn } from "cn"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
@@ -23,10 +24,11 @@ export function StyleSwitch({ className, large = false }: { className?: string; 
       value={style}
       onValueChange={(v) => isStyleId(v) && setStyle(v as StyleId)}
       aria-label="Стиль интерьера"
-      className={className}
+      // На телефоне и узком планшете 4 стиля стоят сеткой 2×2 в меню проекта.
+      className={cn(large && "grid grid-cols-2", className)}
     >
       {STYLE_IDS.map((id) => (
-        <ToggleGroupItem key={id} value={id} aria-label={STYLE_LABELS[id]} className={large ? "h-10 flex-1" : undefined}>
+        <ToggleGroupItem key={id} value={id} aria-label={STYLE_LABELS[id]} className={large ? "h-10 min-w-0 flex-1 px-1.5" : undefined}>
           {STYLE_LABELS[id]}
         </ToggleGroupItem>
       ))}

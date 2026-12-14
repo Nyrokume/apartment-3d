@@ -10,6 +10,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { selectCanRedo, selectCanUndo, useProject, useUi, type ViewMode } from "@/store"
 import { LightingSwitch, StyleSwitch } from "./StyleLightControls"
 import { lockPointer } from "@/engine/runtime"
+import { useMedia } from "@/hooks/useMedia"
 
 const coarse = typeof matchMedia !== "undefined" && matchMedia("(pointer: coarse)").matches
 
@@ -80,7 +81,7 @@ export function UndoRedo() {
   )
 }
 
-function ProjectMenu({ mobile }: { mobile: boolean }) {
+function ProjectMenu({ mobile, stylesInMenu = mobile }: { mobile: boolean; stylesInMenu?: boolean }) {
   const mode = useUi((s) => s.mode)
   const setPhotoOpen = useUi((s) => s.setPhotoOpen)
   return (
@@ -89,13 +90,13 @@ function ProjectMenu({ mobile }: { mobile: boolean }) {
         <Button variant="ghost" size="icon" aria-label="Меню проекта" className="max-md:size-11"><EllipsisIcon /></Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-64">
-        {mobile && (
+        {stylesInMenu && (
           <div className="flex flex-col gap-2 p-1 pb-2" onKeyDown={(e) => e.key !== "Escape" && e.key !== "Tab" && e.stopPropagation()}>
             <StyleSwitch large className="w-full" />
             <LightingSwitch withText className="w-full" />
           </div>
         )}
-        {mobile && <DropdownMenuSeparator />}
+        {stylesInMenu && <DropdownMenuSeparator />}
         <DropdownMenuItem onSelect={exportPng}><ImageIcon />Скачать картинку</DropdownMenuItem>
         <DropdownMenuItem disabled={mode === "plan"} onSelect={() => setPhotoOpen(true)}><ApertureIcon />Фото-рендер…</DropdownMenuItem>
         <DropdownMenuItem onSelect={exportJson}><DownloadIcon />Скачать проект</DropdownMenuItem>
@@ -110,6 +111,8 @@ function ProjectMenu({ mobile }: { mobile: boolean }) {
 export function Header({ mobile }: { mobile: boolean }) {
   const name = useProject((s) => s.project.name)
   const toggleLeft = useUi((s) => s.toggleLeft)
+  // С 4 стилями шапка помещается от ~1100 px; на 768–1099 px стиль выбирают в меню проекта.
+  const narrow = useMedia("(max-width: 1099px)")
   return (
     <header className="flex h-14 shrink-0 items-center gap-2 border-b bg-background px-2 md:h-12 md:gap-3 md:px-3">
       {!mobile && (
@@ -117,12 +120,12 @@ export function Header({ mobile }: { mobile: boolean }) {
       )}
       {!mobile && <h1 className="truncate text-sm font-medium">{name}</h1>}
       <VariantTabs />
-      {!mobile && <StyleSwitch />}
+      {!mobile && !narrow && <StyleSwitch />}
       {!mobile && <LightingSwitch />}
       {!mobile && <div className="mx-auto"><ModeSwitch /></div>}
       <div className="ml-auto flex items-center gap-0.5">
         <UndoRedo />
-        <ProjectMenu mobile={mobile} />
+        <ProjectMenu mobile={mobile} stylesInMenu={mobile || narrow} />
       </div>
     </header>
   )
