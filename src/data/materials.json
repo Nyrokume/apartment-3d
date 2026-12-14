@@ -458,5 +458,131 @@
   "color2": "#b9bca9",
   "id": "wl:limewash_sage",
   "name": "Известковая краска шалфей"
+ },
+ "fl:ash_wide": {
+  "kind": "procedural",
+  "color": "#dcc6a3",
+  "roughness": 0.62,
+  "pattern": "wideplank",
+  "color2": "#dcc6a3",
+  "id": "fl:ash_wide",
+  "name": "Ясень — широкая доска 24 см"
+ },
+ "fl:tatami": {
+  "kind": "procedural",
+  "color": "#cdbf8c",
+  "roughness": 0.9,
+  "pattern": "tatami",
+  "color2": "#3d3a30",
+  "id": "fl:tatami",
+  "name": "Татами"
+ },
+ "fl:chevron_warm": {
+  "kind": "procedural",
+  "color": "#b8875a",
+  "roughness": 0.55,
+  "pattern": "chevron",
+  "color2": "#8e6440",
+  "id": "fl:chevron_warm",
+  "name": "Французская ёлка, тёплый дуб"
+ },
+ "fl:terracotta": {
+  "kind": "procedural",
+  "color": "#b9714f",
+  "roughness": 0.75,
+  "pattern": "terracotta",
+  "color2": "#e2d3c0",
+  "id": "fl:terracotta",
+  "name": "Терракота 20×20"
+ },
+ "fl:porcelain_xl": {
+  "kind": "procedural",
+  "color": "#d6d6d3",
+  "roughness": 0.3,
+  "pattern": "slab",
+  "color2": "#a9a9a6",
+  "id": "fl:porcelain_xl",
+  "name": "Керамогранит 120×120, тонкий шов"
+ },
+ "fl:slab_dark": {
+  "kind": "procedural",
+  "color": "#3e3f42",
+  "roughness": 0.28,
+  "pattern": "slab",
+  "color2": "#606166",
+  "id": "fl:slab_dark",
+  "name": "Слэб графит 120×120"
+ },
+ "wl:concrete_panel": {
+  "kind": "procedural",
+  "color": "#aeaba5",
+  "roughness": 0.85,
+  "pattern": "formwork",
+  "color2": "#97948e",
+  "id": "wl:concrete_panel",
+  "name": "Бетон в опалубке"
+ },
+ "wl:slab_concrete": {
+  "kind": "procedural",
+  "color": "#b5b3ae",
+  "roughness": 0.3,
+  "pattern": "slab",
+  "color2": "#8f8d88",
+  "id": "wl:slab_concrete",
+  "name": "Керамогранит под бетон 120×240"
+ },
+ "wl:limewash": {
+  "kind": "procedural",
+  "color": "#ebe4d8",
+  "roughness": 0.95,
+  "pattern": "limewash",
+  "color2": "#d6cdbd",
+  "id": "wl:limewash",
+  "name": "Известковая краска"
+ },
+ "wl:washi": {
+  "kind": "procedural",
+  "color": "#f1ebdf",
+  "roughness": 0.95,
+  "pattern": "washi",
+  "color2": "#d9cfbd",
+  "id": "wl:washi",
+  "name": "Обои «васи»"
+ },
+ "wl:kitkat": {
+  "kind": "procedural",
+  "color": "#d8d0c3",
+  "roughness": 0.22,
+  "pattern": "kitkat",
+  "color2": "#bcb2a3",
+  "id": "wl:kitkat",
+  "name": "Плитка «кит-кат» 2.5×10"
+ },
+ "wl:tadelakt": {
+  "kind": "procedural",
+  "color": "#e6d8c4",
+  "roughness": 0.45,
+  "pattern": "tadelakt",
+  "color2": "#d2c0a7",
+  "id": "wl:tadelakt",
+  "name": "Таделакт"
+ },
+ "wl:linen_paper": {
+  "kind": "procedural",
+  "color": "#e8dfd0",
+  "roughness": 0.95,
+  "pattern": "linen",
+  "color2": "#d3c7b3",
+  "id": "wl:linen_paper",
+  "name": "Обои под лён"
+ },
+ "wl:zellige": {
+  "kind": "procedural",
+  "color": "#e7ddcc",
+  "roughness": 0.18,
+  "pattern": "zellige",
+  "color2": "#d8ccb8",
+  "id": "wl:zellige",
+  "name": "Зеллиж 10×10"
  }
 }

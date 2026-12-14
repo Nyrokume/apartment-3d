@@ -105,10 +105,10 @@ export const STYLE_BUILDS = {
     },
     japandi(p, M) { // низкая платформа-татами с выступающей рамой, реечное изголовье
       const g = new THREE.Group(), wd = mat('ash');
-      B(g, wd, p.w + 0.1, 0.14, p.d + 0.04, 0, 0, 0.02, 0.01);
+      B(g, wd, p.w, 0.14, p.d, 0, 0, 0, 0.01); // платформа строго в габарите коллайдера
       bedding(g, p, 0.14, M, 0.05);
-      const n = Math.round((p.w + 0.1) / 0.07), list = [];
-      for (let i = 0; i < n; i++) list.push([0.04, Math.min(0.75, p.h) - 0.14, 0.03, -(p.w + 0.1) / 2 + 0.02 + i * ((p.w + 0.06) / (n - 1)), 0.14, -p.d / 2 + 0.02]);
+      const n = Math.round(p.w / 0.07), list = [];
+      for (let i = 0; i < n; i++) list.push([0.04, Math.min(0.75, p.h) - 0.14, 0.03, -p.w / 2 + 0.02 + i * ((p.w - 0.04) / (n - 1)), 0.14, -p.d / 2 + 0.02]);
       MB(g, wd, list);
       return g;
     },
@@ -267,7 +267,7 @@ export const STYLE_BUILDS = {
       B(g, mat('charcoal'), p.w, 0.03, p.d + 0.02, 0, p.h - 0.03);
       B(g, mat('charcoal'), 0.14, 0.025, 0.012, p.w / 2 - 0.12, p.h - 0.07, p.d / 2 - 0.01);
       if (!opt.noDrawers) MB(g, mat('charcoal'), [[0.14, 0.02, 0.012, p.w / 2 - 0.12, 0.1 + (p.h - 0.14) * 0.5, p.d / 2 - 0.01]]);
-      B(g, mat('stone_grey'), p.w, 0.5, 0.01, 0, p.h, -p.d / 2 + 0.005);
+      B(g, mat('tile_kitkat'), p.w, 0.5, 0.01, 0, p.h, -p.d / 2 + 0.005); // фартук: «кит-кат» 2.5×10
       return g; },
     organic(p, M, opt = {}) { const g = new THREE.Group(); // рифлёные дубовые фасады, травертин со скруглённой кромкой, латунные кнобы
       B(g, mat('oak'), p.w, 0.1, p.d - 0.08, 0, 0, -0.04);
@@ -277,7 +277,7 @@ export const STYLE_BUILDS = {
       MC(g, mat('oak'), list, 6);
       B(g, mat('travertine'), p.w, 0.04, p.d + 0.03, 0, p.h - 0.04, 0.005, 0.015);
       C(g, mat('bronze'), 0.016, 0.016, 0.025, p.w / 2 - 0.08, p.h - 0.14, p.d / 2 - 0.005, 12).rotation.x = PI / 2;
-      B(g, mat('travertine'), p.w, 0.55, 0.012, 0, p.h, -p.d / 2 + 0.006);
+      B(g, mat('tile_zellige'), p.w, 0.55, 0.012, 0, p.h, -p.d / 2 + 0.006); // фартук: зеллиж 10×10
       return g; },
   },
   k_tall: {

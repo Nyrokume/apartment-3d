@@ -1,6 +1,7 @@
 // Сгенерировано из прототипа (apartment-3d/js/main.js, строки 79–350): построение стен, проёмов, полов,
 // подписей и размеров. Глобальное состояние прототипа заменено контекстом ctx.
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { surfaceMaterial, paintMaterial, mat, smat } from './textures.js';
 
 const DEG = Math.PI / 180;
@@ -9,6 +10,41 @@ const fmt = (n, d = 2) => Number(n).toLocaleString('ru-RU', { minimumFractionDig
 const capMat = new THREE.MeshStandardMaterial({ color: '#36353a', roughness: 0.9 });
 const extMat = new THREE.MeshStandardMaterial({ color: '#d9d4cc', roughness: 0.95 });
 const frameMat = mat('black');
+// --- отделка по стилям: свои плинтус, карниз, наличники, подоконник и потолок; видимость — styleVariant (engine/styles.ts) ---
+const finMats = {};
+const finMat = (k) => finMats[k] || (finMats[k] = {
+  gap: new THREE.MeshStandardMaterial({ color: '#0d0d0f', roughness: 0.9 }),
+  led: new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#e4ecff', emissiveIntensity: 0.7, roughness: 0.4 }),
+  alu: new THREE.MeshStandardMaterial({ color: '#9a9ca0', metalness: 0.8, roughness: 0.35 }),
+  plasterW: new THREE.MeshStandardMaterial({ color: '#e9dfcf', roughness: 0.8 }),
+  ash: mat('ash'), travertine: mat('travertine'), graphite: mat('graphite'),
+}[k]);
+const fin = (parent, style) => { const g = new THREE.Group(); g.userData.styleVariant = style; parent.add(g); return g; };
+const finBox = (g, m, w, h, d, x, y, z, ud) => { const k = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); k.position.set(x, y, z); k.receiveShadow = true; if (ud) k.userData = ud; g.add(k); return k; };
+const finRod = (g, m, len, r, x, y, z, ud) => { const k = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 10), m); k.rotation.z = Math.PI / 2; k.position.set(x, y, z); if (ud) k.userData = ud; g.add(k); return k; };
+// Отделка Хай-тек/Джапанди/Органик: мелкие детали стены/потолка сливаются в один меш на (стиль, материал) — +draw calls ≈ число материалов, а не граней.
+// Модерн не трогаем (плинтус из данных с привязкой к грани для выбора). Слитые меши «прозрачны» для клика — попадание уходит в стену.
+function mergeFinishes(root) {
+  root.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4().copy(root.matrixWorld).invert(), buckets = new Map();
+  root.traverse((o) => {
+    const st = o.parent?.userData.styleVariant;
+    if (!o.isMesh || !st || st === 'modern' || o.parent.parent === root && o.parent.userData.merged) return;
+    const key = st + '|' + o.material.uuid;
+    if (!buckets.has(key)) buckets.set(key, { st, m: o.material, list: [] });
+    buckets.get(key).list.push(o);
+  });
+  const groups = {};
+  for (const { st, m, list } of buckets.values()) {
+    if (list.length < 2) continue;
+    const geos = list.map((o) => { const g = o.geometry.clone(); g.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld)); return g; });
+    const merged = mergeGeometries(geos, false); geos.forEach((g) => g.dispose());
+    if (!merged) continue;
+    list.forEach((o) => { o.parent.remove(o); o.geometry.dispose(); });
+    if (!groups[st]) { groups[st] = new THREE.Group(); groups[st].userData = { styleVariant: st, merged: true }; root.add(groups[st]); }
+    const mesh = new THREE.Mesh(merged, m); mesh.receiveShadow = true; mesh.raycast = () => {}; groups[st].add(mesh);
+  }
+}
 const selOverlayMat = new THREE.MeshBasicMaterial({ color: ACC, transparent: true, opacity: 0.08, depthWrite: false, side: THREE.DoubleSide });
 const selEdgeMat = new THREE.LineBasicMaterial({ color: ACC, depthTest: false });
 export function disposeGroup(g) {
@@ -74,10 +110,22 @@ export function buildPlanGroups(ctx) {
         const cg = new THREE.ShapeGeometry(sh); cg.rotateX(Math.PI / 2);
         const c = new THREE.Mesh(cg, paintMaterial(r.ceilingColor || '#f4f2ee', 1));
         c.material.side = THREE.DoubleSide; c.position.y = plan.ceiling; c.userData.ceiling = true; G.floors.add(c);
+        if (r.poly.length === 4) {
+          // Джапанди: ясеневые балки 6×8 см с шагом 0.8 м поперёк длинной стороны (только прямоугольные помещения)
+          const xs = r.poly.map((q) => q[0]), ys = r.poly.map((q) => q[1]);
+          const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), along = x1 - x0 >= y1 - y0;
+          const L = along ? x1 - x0 : y1 - y0, S = along ? y1 - y0 : x1 - x0, n = Math.floor(L / 0.8);
+          const bg = fin(G.floors, 'japandi');
+          for (let i = 1; i <= n; i++) {
+            const u = (along ? x0 : y0) + (L / (n + 1)) * i;
+            finBox(bg, finMat('ash'), along ? 0.06 : S, 0.08, along ? S : 0.06, along ? u : (x0 + x1) / 2, plan.ceiling - 0.04, along ? (y0 + y1) / 2 : u);
+          }
+        }
       }
       if (view.labels) G.labels.add(makeLabel(r));
       if (view.dims && view.mode === 'plan') addRoomDims(r);
     });
+    mergeFinishes(G.floors);
     plan.walls.forEach((w, wi) => buildWall(w, wi, H));
     (plan.extras || []).forEach((e) => {
       if (e.type === 'shaft') {
@@ -145,9 +193,27 @@ export function buildPlanGroups(ctx) {
           }
           const sk = Math.min(sp.skirting?.h || 0, h);
           if (sk > 0.005) {
-            const km = new THREE.Mesh(new THREE.BoxGeometry(len, sk, 0.016), paintMaterial(sp.skirting.color, 0.38));
-            km.position.set(0, -h / 2 + sk / 2, z + sign * 0.008); km.userData.face = f; km.receiveShadow = true; m.add(km);
+            const b = -h / 2, ud = { face: f };
+            // Модерн: плинтус из данных (высота/цвет помещения)
+            finBox(fin(m, 'modern'), paintMaterial(sp.skirting.color, 0.38), len, sk, 0.016, 0, b + sk / 2, z + sign * 0.008, ud);
+            // Хай-тек: теневой плинтус — утопленная тёмная щель 4 см с алюминиевой кромкой
+            const hg = fin(m, 'hitech'); finBox(hg, finMat('gap'), len, 0.04, 0.004, 0, b + 0.02, z + sign * 0.002, ud); finBox(hg, finMat('alu'), len, 0.004, 0.006, 0, b + 0.042, z + sign * 0.003, ud);
+            // Джапанди: низкая ясеневая рейка 5 см
+            finBox(fin(m, 'japandi'), finMat('ash'), len, 0.05, 0.012, 0, b + 0.025, z + sign * 0.006, ud);
+            // Органик: высокий плинтус 10 см под цвет штукатурки со скруглённым верхом
+            const og = fin(m, 'organic'); finBox(og, finMat('plasterW'), len, 0.1, 0.014, 0, b + 0.05, z + sign * 0.007, ud); finRod(og, finMat('plasterW'), len, 0.008, 0, b + 0.1, z + sign * 0.008, ud);
           }
+        }
+        if (y0 + h >= H - 1e-3 && H >= state.plan.ceiling - 0.01) {
+          const top = h / 2, zf = sign * (t / 2), ud = { face: f };
+          // Хай-тек: теневой шов у потолка + LED-линия
+          const hg = fin(m, 'hitech'); finBox(hg, finMat('gap'), len, 0.02, 0.004, 0, top - 0.01, zf + sign * 0.002, ud); finBox(hg, finMat('led'), len, 0.008, 0.006, 0, top - 0.024, zf + sign * 0.003, ud);
+          // Органик: мягкий карниз-галтель R 5 см
+          finRod(fin(m, 'organic'), finMat('plasterW'), len, 0.05, 0, top, zf, ud);
+        }
+        if (y0 < 2.1 - 0.03 && y0 + h > 2.1 + 0.03 && H >= 2.3) {
+          // Джапанди: ясеневая рейка-нагэси на высоте 2.10 м
+          finBox(fin(m, 'japandi'), finMat('ash'), len, 0.04, 0.014, 0, 2.1 - y0 - h / 2, sign * (t / 2 + 0.007), { face: f });
         }
         if (selKey && faceKey(f) === selKey) {
           const ov = new THREE.Mesh(new THREE.PlaneGeometry(len, h), selOverlayMat);
@@ -171,6 +237,7 @@ export function buildPlanGroups(ctx) {
       const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(ax, H + 0.02, ay), new THREE.Vector3(bx, H + 0.02, by)]);
       const l = new THREE.Line(g, new THREE.LineBasicMaterial({ color: ACC, depthTest: false })); l.renderOrder = 999; wallGroup.add(l);
     }
+    mergeFinishes(wallGroup);
     G.walls.add(wallGroup);
   }
 
@@ -190,7 +257,13 @@ export function buildPlanGroups(ctx) {
         for (let i = 1; i < n; i++) add(frameMat, 0.04, hh, 0.07, -W / 2 + (W / n) * i, o.sill, 0);
         add(smat('glass'), W - 0.1, Math.max(0.01, hh - 0.1), 0.012, 0, o.sill + 0.05, 0);
         const zs = roomPlus ? 1 : roomMinus ? -1 : 0;
-        if (zs && o.sill > 0.1) add(paintMaterial('#f4f2ee', 0.5), W + 0.08, 0.03, t / 2 + 0.08, 0, o.sill - 0.03, zs * (t / 4 + 0.04));
+        if (zs && o.sill > 0.1) {
+          const sz = zs * (t / 4 + 0.04), sd = t / 2 + 0.08;
+          finBox(fin(g, 'modern'), paintMaterial('#f4f2ee', 0.5), W + 0.08, 0.03, sd, 0, o.sill - 0.015, sz);
+          finBox(fin(g, 'hitech'), finMat('graphite'), W + 0.02, 0.02, sd - 0.03, 0, o.sill - 0.01, sz - zs * 0.015); // тонкая тёмная плита заподлицо
+          finBox(fin(g, 'japandi'), finMat('ash'), W + 0.12, 0.04, sd + 0.02, 0, o.sill - 0.02, sz + zs * 0.01); // массив ясеня с выносом
+          const os = fin(g, 'organic'); finBox(os, finMat('travertine'), W + 0.1, 0.035, sd, 0, o.sill - 0.0175, sz); finRod(os, finMat('travertine'), W + 0.1, 0.0175, 0, o.sill - 0.0175, sz + zs * sd / 2); // травертин со скруглённой кромкой
+        }
       }
       parent.add(g); return;
     }
@@ -206,13 +279,18 @@ export function buildPlanGroups(ctx) {
     if (!rightN) add(jm, 0.04, head, t + 0.02, W / 2 + 0.02, 0, 0);
     if (o.height < H) add(jm, W + 0.08, 0.04, t + 0.02, 0, o.height, 0);
     if (o.type === 'door' || isEntr) {
-      const cw = 0.07, cd = 0.015;
-      for (const s of [-1, 1]) {
-        const z = s * (t / 2 + cd / 2);
-        if (!leftN) add(jm, cw, head, cd, -W / 2 - cw / 2, 0, z);
-        if (!rightN) add(jm, cw, head, cd, W / 2 + cw / 2, 0, z);
-        if (o.height + cw < H) add(jm, W + (leftN ? 0 : cw) + (rightN ? 0 : cw), cw, cd, ((rightN ? 0 : cw) - (leftN ? 0 : cw)) / 2, o.height, z);
-      }
+      // наличники по стилям: Модерн 7 см; Хай-тек — скрытый короб, только теневая кромка; Джапанди — узкий ясень; Органик — широкий 9 см под штукатурку
+      const casing = (m, cw, cd, style) => {
+        const cg = isEntr ? g : fin(g, style);
+        for (const s of [-1, 1]) {
+          const z = s * (t / 2 + cd / 2);
+          if (!leftN) finBox(cg, m, cw, head, cd, -W / 2 - cw / 2, head / 2, z);
+          if (!rightN) finBox(cg, m, cw, head, cd, W / 2 + cw / 2, head / 2, z);
+          if (o.height + cw < H) finBox(cg, m, W + (leftN ? 0 : cw) + (rightN ? 0 : cw), cw, cd, ((rightN ? 0 : cw) - (leftN ? 0 : cw)) / 2, o.height + cw / 2, z);
+        }
+      };
+      if (isEntr) casing(jm, 0.07, 0.015, null);
+      else { casing(jm, 0.07, 0.015, 'modern'); casing(finMat('gap'), 0.008, 0.004, 'hitech'); casing(finMat('ash'), 0.05, 0.02, 'japandi'); casing(finMat('plasterW'), 0.09, 0.02, 'organic'); }
       const swing = o.swing || 1, hingeStart = (o.hinge || 'start') === 'start';
       const hx = hingeStart ? -W / 2 : W / 2, dir = hingeStart ? 1 : -1, a = doorAngle(o) * DEG;
       const hz = swing * (t / 2);

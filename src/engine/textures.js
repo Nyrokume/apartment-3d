@@ -159,6 +159,108 @@ export const PATTERNS = {
     }
     grid(ctx, n, 2, 2, c2, 2);
   } },
+  // ---------- узоры отделки по стилям ----------
+  // Джапанди: широкая доска из ясеня (0.24 × 2.2 м), почти без фаски
+  wideplank: { size: [2.4, 2.4], paint(ctx, n, c1) {
+    const rows = 10, rowH = n / rows, L = n * 0.92;
+    for (let r = 0; r < rows; r++) {
+      let x = -((r * 0.41) % 1) * L;
+      while (x < n) {
+        ctx.fillStyle = shade(c1, (rnd() - 0.5) * 0.05); ctx.fillRect(x, r * rowH, L, rowH);
+        grain(ctx, x, r * rowH, L, rowH, false, 0.05);
+        ctx.fillStyle = 'rgba(60,40,20,0.18)'; ctx.fillRect(x, r * rowH, 1, rowH);
+        x += L;
+      }
+      ctx.fillStyle = 'rgba(60,40,20,0.16)'; ctx.fillRect(0, r * rowH, n, 1);
+    }
+  } },
+  // Джапанди: татами 0.9 × 1.8 м — плетение и тёмный кант по длинным сторонам
+  tatami: { size: [1.8, 1.8], paint(ctx, n, c1, c2) {
+    const w = n / 2;
+    for (let i = 0; i < 2; i++) {
+      ctx.fillStyle = shade(c1, (i - 0.5) * 0.04); ctx.fillRect(i * w, 0, w, n);
+      for (let y = 0; y < n; y += 3) { ctx.fillStyle = 'rgba(70,60,20,' + (0.05 + rnd() * 0.06) + ')'; ctx.fillRect(i * w, y, w, 1); }
+      ctx.fillStyle = c2; ctx.fillRect(i * w, 0, n * 0.022, n); ctx.fillRect(i * w + w - n * 0.022, 0, n * 0.022, n);
+    }
+  } },
+  // Органик: терракота 20 × 20 см, живой разнотон, широкий светлый шов
+  terracotta: { size: [0.6, 0.6], paint(ctx, n, c1, c2) {
+    ctx.fillStyle = c2; ctx.fillRect(0, 0, n, n);
+    const k = 3, w = n / k, g = n * 0.012;
+    for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) {
+      ctx.fillStyle = shade(c1, (hash2(i, j) - 0.5) * 0.18); ctx.fillRect(i * w + g, j * w + g, w - 2 * g, w - 2 * g);
+      for (let q = 0; q < 40; q++) { ctx.fillStyle = 'rgba(90,40,20,' + rnd() * 0.08 + ')'; ctx.beginPath(); ctx.arc(i * w + g + rnd() * (w - 2 * g), j * w + g + rnd() * (w - 2 * g), 2 + rnd() * 10, 0, 7); ctx.fill(); }
+    }
+  } },
+  // Хай-тек: бетон в опалубке — щиты 1.2 × 1.2 м, швы и отверстия от стяжек
+  formwork: { size: [2.4, 2.4], paint(ctx, n, c1, c2) {
+    noise(ctx, n, c1, c2, 2200);
+    const w = n / 2;
+    ctx.fillStyle = 'rgba(40,40,40,0.35)'; for (let i = 0; i <= 2; i++) { ctx.fillRect(i * w - 1, 0, 2, n); ctx.fillRect(0, i * w - 1, n, 2); }
+    for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) for (const [a, b] of [[0.2, 0.2], [0.8, 0.2], [0.2, 0.8], [0.8, 0.8]]) {
+      ctx.fillStyle = 'rgba(30,30,30,0.55)'; ctx.beginPath(); ctx.arc(i * w + a * w, j * w + b * w, n * 0.008, 0, 7); ctx.fill();
+    }
+  } },
+  // Джапанди: известковая краска — мягкие широкие мазки кистью
+  limewash: { size: [2.2, 2.2], paint(ctx, n, c1, c2) {
+    ctx.fillStyle = c1; ctx.fillRect(0, 0, n, n);
+    for (let i = 0; i < 900; i++) {
+      const x = rnd() * n, y = rnd() * n, r = 20 + rnd() * 70, a = rnd() * 6.3;
+      ctx.strokeStyle = rnd() < 0.55 ? c2 : shade(c1, 0.06); ctx.globalAlpha = 0.025 + rnd() * 0.035; ctx.lineWidth = 6 + rnd() * 18;
+      for (const dx of [-n, 0, n]) for (const dy of [-n, 0, n]) { ctx.beginPath(); ctx.arc(x + dx, y + dy, r, a, a + 0.8 + rnd()); ctx.stroke(); }
+    }
+    ctx.globalAlpha = 1;
+  } },
+  // Джапанди: обои «васи» — волокна бумаги и стыки рулонов 0.9 м
+  washi: { size: [0.9, 0.9], paint(ctx, n, c1, c2) {
+    ctx.fillStyle = c1; ctx.fillRect(0, 0, n, n);
+    for (let i = 0; i < 1400; i++) {
+      const x = rnd() * n, y = rnd() * n, l = 10 + rnd() * 50, a = rnd() * 6.3;
+      ctx.strokeStyle = rnd() < 0.5 ? c2 : '#ffffff'; ctx.globalAlpha = 0.08 + rnd() * 0.1; ctx.lineWidth = 0.6 + rnd();
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + Math.cos(a) * l * 0.5 + (rnd() - 0.5) * 8, y + Math.sin(a) * l * 0.5, x + Math.cos(a) * l, y + Math.sin(a) * l); ctx.stroke();
+    }
+    ctx.globalAlpha = 1; ctx.fillStyle = 'rgba(120,100,70,0.12)'; ctx.fillRect(0, 0, 2, n);
+  } },
+  // Органик: таделакт — гладкая штукатурка с мягкими пятнами и следами шпателя
+  tadelakt: { size: [2.4, 2.4], paint(ctx, n, c1, c2) {
+    noise(ctx, n, c1, c2, 700);
+    for (let i = 0; i < 260; i++) {
+      const x = rnd() * n, y = rnd() * n, w = 40 + rnd() * 120;
+      ctx.fillStyle = rnd() < 0.5 ? shade(c1, 0.05) : c2; ctx.globalAlpha = 0.03 + rnd() * 0.04;
+      for (const dx of [-n, 0, n]) for (const dy of [-n, 0, n]) { ctx.beginPath(); ctx.ellipse(x + dx, y + dy, w, w * 0.25, rnd() * 3, 0, 7); ctx.fill(); }
+    }
+    ctx.globalAlpha = 1;
+  } },
+  // Джапанди: «кит-кат» — вертикальные пальчиковые плитки 2.5 × 10 см
+  kitkat: { size: [0.3, 0.3], paint(ctx, n, c1, c2) {
+    ctx.fillStyle = c2; ctx.fillRect(0, 0, n, n);
+    const cols = 12, rows = 3, w = n / cols, h = n / rows, g = Math.max(1, n * 0.004);
+    for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+      ctx.fillStyle = shade(c1, (hash2(i, j, 3) - 0.5) * 0.06); ctx.fillRect(i * w + g, j * h + g, w - 2 * g, h - 2 * g);
+      ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.fillRect(i * w + g, j * h + g, (w - 2 * g) * 0.3, h - 2 * g);
+    }
+  } },
+  // Органик: зеллиж 10 × 10 см — ручная глазурь, разнотон, блики
+  zellige: { size: [0.4, 0.4], paint(ctx, n, c1, c2) {
+    ctx.fillStyle = c2; ctx.fillRect(0, 0, n, n);
+    const k = 4, w = n / k, g = n * 0.006;
+    for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) {
+      const x = i * w + g, y = j * w + g, s = w - 2 * g;
+      const grd = ctx.createRadialGradient(x + s * (0.3 + rnd() * 0.4), y + s * (0.3 + rnd() * 0.4), 2, x + s / 2, y + s / 2, s * 0.8);
+      const base = shade(c1, (hash2(i, j, 5) - 0.5) * 0.16);
+      grd.addColorStop(0, shade(base, 0.08)); grd.addColorStop(1, shade(base, -0.06));
+      ctx.fillStyle = grd; ctx.fillRect(x, y, s, s);
+    }
+  } },
+  // Хай-тек: крупный слэб с тонким швом и едва заметными прожилками (размер — из tile, по умолчанию 1.2 × 2.4 м)
+  slab: { size: (s) => (s.tile ? [s.tile[0] * 2, s.tile[1] * 2] : [2.4, 4.8]), paint(ctx, n, c1, c2) {
+    ctx.fillStyle = c1; ctx.fillRect(0, 0, n, n);
+    for (let i = 0; i < 26; i++) {
+      ctx.strokeStyle = c2; ctx.globalAlpha = 0.06 + rnd() * 0.1; ctx.lineWidth = 0.8 + rnd() * 1.5;
+      const x = rnd() * n, y = rnd() * n; ctx.beginPath(); ctx.moveTo(x, y); ctx.bezierCurveTo(x + rnd() * 120 - 60, y + 80, x + rnd() * 160 - 80, y + 200, x + rnd() * 200 - 100, y + 320); ctx.stroke();
+    }
+    ctx.globalAlpha = 1; grid(ctx, n, 2, 2, shade(c1, -0.25), 1.2);
+  } },
 };
 
 const texCache = new Map();
@@ -166,7 +268,7 @@ function patternTexture(pattern, c1, c2) {
   const key = `${pattern}|${c1}|${c2}`;
   if (texCache.has(key)) return texCache.get(key);
   seed = 11 + pattern.length * 31;
-  const [c, ctx] = canvas(pattern === 'planks' || pattern === 'herringbone' ? 1024 : 512);
+  const [c, ctx] = canvas(pattern === 'planks' || pattern === 'herringbone' || pattern === 'wideplank' || pattern === 'tatami' ? 1024 : 512);
   PATTERNS[pattern].paint(ctx, c.width, c1, c2);
   const t = new THREE.CanvasTexture(c);
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
@@ -202,7 +304,7 @@ function patternNormal(pattern, c1, c2) {
   const key = pattern + '|' + c1 + '|' + c2;
   if (normalCache.has(key)) return normalCache.get(key);
   let t = null;
-  try { t = normalFromCanvas(patternTexture(pattern, c1, c2).image, pattern === 'microcement' || pattern === 'plaster' ? 1.2 : 2.5); } catch { t = null; }
+  try { t = normalFromCanvas(patternTexture(pattern, c1, c2).image, pattern === 'microcement' || pattern === 'plaster' || pattern === 'limewash' || pattern === 'tadelakt' || pattern === 'washi' ? 1.2 : 2.5); } catch { t = null; }
   normalCache.set(key, t); return t;
 }
 let fabricN = null;
@@ -216,9 +318,9 @@ function fabricNormal() {
   }
   fabricN = normalFromCanvas(c, 3); fabricN.repeat.set(12, 12); return fabricN;
 }
-const NORMAL_PATTERNS = new Set(['planks', 'herringbone', 'chevron', 'microcement', 'plaster', 'tile', 'terrazzo', 'slats', 'brick']);
+const NORMAL_PATTERNS = new Set(['planks', 'herringbone', 'chevron', 'microcement', 'plaster', 'tile', 'terrazzo', 'slats', 'brick', 'wideplank', 'tatami', 'terracotta', 'formwork', 'tadelakt', 'kitkat', 'zellige', 'slab', 'limewash', 'washi', 'linen']);
 
-const ROUGH = { tile: 0.3, planks: 0.52, herringbone: 0.52, chevron: 0.52, terrazzo: 0.4, paint: 0.9, slats: 0.65 };
+const ROUGH = { tile: 0.3, planks: 0.52, herringbone: 0.52, chevron: 0.52, terrazzo: 0.4, paint: 0.9, slats: 0.65, wideplank: 0.6, tatami: 0.9, terracotta: 0.75, formwork: 0.85, limewash: 0.95, washi: 0.95, tadelakt: 0.45, kitkat: 0.22, zellige: 0.18, slab: 0.28, linen: 0.95 };
 const surfCache = new Map();
 // Материал поверхности по спецификации (UV поверхностей заданы в метрах)
 export function surfaceMaterial(spec) {
@@ -290,6 +392,8 @@ export const PALETTE = {
   travertine_dark: { name: 'Травертин (чаша)', color: '#bba584', rough: 0.5 },
   bronze: { name: 'Бронза брашированная', color: '#8f7350', rough: 0.45, metal: 0.85 },
   fabric_clay: { name: 'Ткань глина', color: '#c49a7c', rough: 0.95 },
+  tile_kitkat: { name: 'Плитка «кит-кат»', color: '#d9d2c6', rough: 0.22, tex: 'kitkat' },
+  tile_zellige: { name: 'Зеллиж', color: '#e6dccb', rough: 0.18, tex: 'zellige' },
 };
 
 const matCache = new Map();
