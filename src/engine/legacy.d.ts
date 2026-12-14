@@ -17,6 +17,7 @@ declare module "@/engine/textures.js" {
   export function paintMaterial(color: string, rough?: number): import("three").MeshStandardMaterial
   export function mat(key: string): import("three").MeshStandardMaterial
   export const PALETTE: Record<string, { name: string; color: string; rough: number; metal?: number; tex?: string }>
+  export const PATTERNS: Record<string, unknown>
 }
 declare module "@/engine/data.js" {
   export function normFloor(s: unknown): Record<string, unknown>
