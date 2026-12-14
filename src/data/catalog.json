@@ -1836,5 +1836,455 @@
    "kind": "procedural",
    "builder": "bath_counter"
   }
+ },
+ "floor_cushion": {
+  "id": "floor_cushion",
+  "name": "Напольная подушка дзабутон",
+  "category": "living",
+  "tags": [
+   "textile"
+  ],
+  "size": {
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.12
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Ткань",
+    "default": "fm:linen"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "floor_cushion"
+  }
+ },
+ "ikebana": {
+  "id": "ikebana",
+  "name": "Икебана в керамической чаше",
+  "category": "decor",
+  "tags": [
+   "decor"
+  ],
+  "size": {
+   "w": 0.3,
+   "d": 0.2,
+   "h": 0.55
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Чаша",
+    "default": "fm:charcoal"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "ikebana"
+  }
+ },
+ "bonsai": {
+  "id": "bonsai",
+  "name": "Бонсай",
+  "category": "decor",
+  "tags": [
+   "plants"
+  ],
+  "size": {
+   "w": 0.35,
+   "d": 0.25,
+   "h": 0.4
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Чаша",
+    "default": "fm:charcoal"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "bonsai"
+  }
+ },
+ "shoji_screen": {
+  "id": "shoji_screen",
+  "name": "Ширма-сёдзи",
+  "category": "living",
+  "tags": [
+   "decor"
+  ],
+  "size": {
+   "w": 1.2,
+   "d": 0.04,
+   "h": 1.7
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Рама",
+    "default": "fm:ash"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "shoji_screen"
+  }
+ },
+ "paper_lamp": {
+  "id": "paper_lamp",
+  "name": "Бумажный напольный фонарь",
+  "category": "decor",
+  "tags": [
+   "light"
+  ],
+  "size": {
+   "w": 0.45,
+   "d": 0.45,
+   "h": 0.9
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Основание",
+    "default": "fm:ash"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "paper_lamp"
+  }
+ },
+ "vase": {
+  "id": "vase",
+  "name": "Ваза глиняная",
+  "category": "decor",
+  "tags": [
+   "decor"
+  ],
+  "size": {
+   "w": 0.22,
+   "d": 0.22,
+   "h": 0.45
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Глина",
+    "default": "fm:terracotta"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "vase"
+  }
+ },
+ "books": {
+  "id": "books",
+  "name": "Стопка книг",
+  "category": "decor",
+  "tags": [
+   "decor"
+  ],
+  "size": {
+   "w": 0.3,
+   "d": 0.22,
+   "h": 0.12
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Обложки",
+    "default": "fm:linen"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "books"
+  }
+ },
+ "wave_shelf": {
+  "id": "wave_shelf",
+  "name": "Стеллаж с волнистыми полками",
+  "category": "living",
+  "tags": [
+   "storage"
+  ],
+  "size": {
+   "w": 1.0,
+   "d": 0.32,
+   "h": 1.6
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Дерево",
+    "default": "fm:oak"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "wave_shelf"
+  }
+ },
+ "arch_mirror": {
+  "id": "arch_mirror",
+  "name": "Арочное зеркало",
+  "category": "hall",
+  "tags": [
+   "decor"
+  ],
+  "size": {
+   "w": 0.6,
+   "d": 0.03,
+   "h": 1.6
+  },
+  "elevation": 0.1,
+  "placement": "wall",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Рама",
+    "default": "fm:bronze"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "arch_mirror"
+  }
+ },
+ "pebble_table": {
+  "id": "pebble_table",
+  "name": "Столик-галька из травертина",
+  "category": "living",
+  "tags": [
+   "living"
+  ],
+  "size": {
+   "w": 0.9,
+   "d": 0.6,
+   "h": 0.35
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Камень",
+    "default": "fm:travertine"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "pebble_table"
+  }
+ },
+ "round_rug": {
+  "id": "round_rug",
+  "name": "Ковёр круглый",
+  "category": "decor",
+  "tags": [
+   "textile"
+  ],
+  "size": {
+   "w": 1.8,
+   "d": 1.8,
+   "h": 0.012
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Цвет",
+    "default": "fm:fabric_beige"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "round_rug"
+  }
+ },
+ "slat_panel": {
+  "id": "slat_panel",
+  "name": "Реечная стеновая панель",
+  "category": "living",
+  "tags": [
+   "decor"
+  ],
+  "size": {
+   "w": 1.2,
+   "d": 0.04,
+   "h": 2.4
+  },
+  "elevation": 0,
+  "placement": "wall",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Рейки",
+    "default": "fm:oak"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "slat_panel"
+  }
+ },
+ "sculpt_lamp": {
+  "id": "sculpt_lamp",
+  "name": "Скульптурная настольная лампа",
+  "category": "decor",
+  "tags": [
+   "light"
+  ],
+  "size": {
+   "w": 0.3,
+   "d": 0.3,
+   "h": 0.5
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Основание",
+    "default": "fm:travertine"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "sculpt_lamp"
+  }
+ },
+ "blinds": {
+  "id": "blinds",
+  "name": "Рулонная штора",
+  "category": "living",
+  "tags": [
+   "textile"
+  ],
+  "size": {
+   "w": 1.2,
+   "d": 0.06,
+   "h": 1.5
+  },
+  "elevation": 0.9,
+  "placement": "wall",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Ткань",
+    "default": "fm:linen"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "blinds"
+  }
+ },
+ "olive_tree": {
+  "id": "olive_tree",
+  "name": "Оливковое дерево в глиняном горшке",
+  "category": "decor",
+  "tags": [
+   "plants"
+  ],
+  "size": {
+   "w": 0.55,
+   "d": 0.55,
+   "h": 1.7
+  },
+  "elevation": 0,
+  "placement": "floor",
+  "resizable": {
+   "w": true,
+   "d": true,
+   "h": true
+  },
+  "slots": {
+   "main": {
+    "label": "Горшок",
+    "default": "fm:terracotta"
+   }
+  },
+  "source": {
+   "kind": "procedural",
+   "builder": "olive_tree"
+  }
  }
 }

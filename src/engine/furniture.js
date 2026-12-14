@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mat, smat } from './textures.js';
+import { installStyleAssets } from './styleAssets.js';
 
 const geo = (w, h, d, r) => (r > 0 ? new RoundedBoxGeometry(w, h, d, 3, Math.max(0.001, Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001))) : new THREE.BoxGeometry(w, h, d));
 function box(g, m, w, h, d, x = 0, y = 0, z = 0, r = 0) {
@@ -704,4 +705,5 @@ const TYPE_GROUP = {
   art: 'decor', mirror: 'decor', radiator: 'decor', rug: 'textile', curtain: 'textile', plant: 'plants', plant_small: 'plants',
   ws_desk: 'workspace', ws_chair: 'workspace', ws_monitor: 'workspace', ws_pc: 'workspace', ws_lamp: 'workspace', ws_shelf: 'workspace', ws_keyboard: 'workspace', ws_acoustic: 'workspace',
 };
-for (const [t, c] of Object.entries(CATALOG)) c.grp = TYPE_GROUP[t] || 'decor';
+installStyleAssets(CATALOG); // модели стилей и новые предметы (styleAssets.js)
+for (const [t, c] of Object.entries(CATALOG)) c.grp = TYPE_GROUP[t] || c.grp || 'decor';

@@ -22,3 +22,9 @@ declare module "@/engine/data.js" {
   export function normFloor(s: unknown): Record<string, unknown>
   export function normWall(s: unknown): Record<string, unknown>
 }
+declare module "@/engine/styleAssets.js" {
+  type Build = (p: { w: number; d: number; h: number; elev?: number; ceiling?: number }, M: (slot: string) => unknown, opt?: unknown) => import("three").Group | null
+  export const STYLE_BUILDS: Record<string, Record<string, Build>>
+  export const NEW_ITEMS: Record<string, { name: string; w: number; d: number; h: number; elev?: number; build: Build }>
+  export function installStyleAssets(catalog: Record<string, unknown>): void
+}
