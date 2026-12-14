@@ -281,6 +281,15 @@ export const PALETTE = {
   gloss_white: { name: 'Белый глянец', color: '#f4f5f6', rough: 0.12 },
   black_metal: { name: 'Чёрный металл', color: '#18191b', rough: 0.35, metal: 0.85 },
   glass_smoked: { name: 'Стекло тонированное', color: '#2a2e33', rough: 0.05, metal: 0.5 },
+  // Джапанди и Органик
+  ash: { name: 'Ясень светлый', color: '#dcc7a6', rough: 0.7, tex: 'wood' },
+  charcoal: { name: 'Уголь матовый', color: '#34302c', rough: 0.8 },
+  stone_grey: { name: 'Камень серый матовый', color: '#bdb6ab', rough: 0.6 },
+  ceramic_matte: { name: 'Керамика матовая', color: '#efebe4', rough: 0.5 },
+  travertine: { name: 'Травертин', color: '#d8c6ae', rough: 0.55, tex: 'microcement' },
+  travertine_dark: { name: 'Травертин (чаша)', color: '#bba584', rough: 0.5 },
+  bronze: { name: 'Бронза брашированная', color: '#8f7350', rough: 0.45, metal: 0.85 },
+  fabric_clay: { name: 'Ткань глина', color: '#c49a7c', rough: 0.95 },
 };
 
 const matCache = new Map();

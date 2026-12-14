@@ -15,6 +15,12 @@ function cyl(g, m, rt, rb, h, x = 0, y = 0, z = 0, seg = 24) {
 function legs(g, m, w, d, h, inset = 0.05, r = 0.018) {
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) cyl(g, m, r, r * 0.8, h, sx * (w / 2 - inset), 0, sz * (d / 2 - inset), 10);
 }
+// Плоская «таблетка» (прямоугольник со скруглёнными торцами радиуса w/2) в плоскости XY, лицом в +Z.
+function pill(g, m, w, h, y, z) {
+  const r = Math.min(w, h) / 2, sh = new THREE.Shape(), hy = h / 2 - r;
+  sh.moveTo(-w / 2, -hy); sh.lineTo(-w / 2, hy); sh.absarc(0, hy, r, Math.PI, 0, true); sh.lineTo(w / 2, -hy); sh.absarc(0, -hy, r, 0, Math.PI, true);
+  const mesh = new THREE.Mesh(new THREE.ShapeGeometry(sh, 16), m); mesh.position.set(0, y + h / 2, z); g.add(mesh); return mesh;
+}
 function variant(g, name) { const v = new THREE.Group(); v.userData.styleVariant = name; g.add(v); return v; }
 function lampLight(g, y, intensity = 0.6, dist = 3.5) {
   const l = new THREE.PointLight(0xffd6a0, intensity, dist, 2); l.position.set(0, y, 0); l.userData.lamp = true; g.add(l); return l;
@@ -295,11 +301,23 @@ export const CATALOG = {
   mirror: { cat: 'hall', name: 'Зеркало', w: 0.5, d: 0.03, h: 1.4, elev: 0.5, mats: { main: 'black' }, slots: { main: 'Рама' },
     build(p, M) {
       const g = new THREE.Group();
-      if (p.h <= 1.0) { // зеркало санузла: парит на основании, по контуру — LED-подсветка
-        box(g, smat('lampOn'), p.w, p.h, 0.004, 0, 0, -p.d / 2 + 0.002);
-        box(g, M('main'), p.w - 0.04, p.h - 0.04, p.d - 0.004, 0, 0.02, 0.002);
-      } else box(g, M('main'), p.w, p.h, p.d, 0, 0, 0, 0.01);
-      box(g, smat('mirror'), p.w - 0.03, p.h - 0.03, 0.005, 0, 0.015, p.d / 2);
+      if (p.h <= 1.0) { // зеркало санузла с подсветкой; форма по стилю
+        const m = variant(g, 'modern'); // прямоугольное, парит на основании, LED по контуру
+        box(m, smat('lampOn'), p.w, p.h, 0.004, 0, 0, -p.d / 2 + 0.002);
+        box(m, M('main'), p.w - 0.04, p.h - 0.04, p.d - 0.004, 0, 0.02, 0.002);
+        box(m, smat('mirror'), p.w - 0.03, p.h - 0.03, 0.005, 0, 0.015, p.d / 2);
+        const r = Math.min(p.w, p.h) / 2;
+        const j = variant(g, 'japandi'); // круглое в тонкой раме из ясеня, тёплый ореол
+        for (const [mm, rr, z, t] of [[smat('lampOn'), r, -p.d / 2 + 0.003, 0.004], [mat('ash'), r - 0.02, 0, p.d - 0.006], [smat('mirror'), r - 0.035, p.d / 2 - 0.001, 0.004]]) {
+          const c = cyl(j, mm, rr, rr, t, 0, 0, 0, 40); c.rotation.x = Math.PI / 2; c.position.set(0, p.h / 2, z);
+        }
+        const o = variant(g, 'organic'); // «таблетка» со скруглёнными торцами, ореол
+        pill(o, smat('lampOn'), p.w - 0.06, p.h, 0, -p.d / 2 + 0.004);
+        pill(o, smat('mirror'), p.w - 0.1, p.h - 0.04, 0.02, p.d / 2 - 0.002);
+      } else {
+        box(g, M('main'), p.w, p.h, p.d, 0, 0, 0, 0.01);
+        box(g, smat('mirror'), p.w - 0.03, p.h - 0.03, 0.005, 0, 0.015, p.d / 2);
+      }
       return g;
     } },
   shoe_cabinet: { cat: 'hall', name: 'Обувница', w: 0.9, d: 0.3, h: 0.9, mats: { main: 'cashmere', accent: 'black' }, slots: { main: 'Корпус', accent: 'Ручки' },
@@ -342,6 +360,9 @@ export const CATALOG = {
       box(g, smat('water'), p.w - 0.14, 0.01, p.d - 0.14, 0, p.h - 0.005, 0, 0.004);
       cyl(g, M('accent'), 0.015, 0.015, 0.25, -p.w / 2 + 0.12, p.h, -p.d / 2 + 0.04, 10);
       box(g, M('accent'), 0.02, 0.02, 0.15, -p.w / 2 + 0.12, p.h + 0.23, -p.d / 2 + 0.1);
+      // стеклянная шторка у смесителя: 0.75 × 1.3 м, тонкий профиль (цвет профиля — по стилю через палитру)
+      box(g, smat('glass'), 0.75, 1.3, 0.008, -p.w / 2 + 0.43, p.h, p.d / 2 - 0.04);
+      box(g, M('accent'), 0.012, 1.3, 0.02, -p.w / 2 + 0.06, p.h, p.d / 2 - 0.04);
       return g;
     } },
   shower: { cat: 'bath', name: 'Душевая', w: 0.9, d: 0.9, h: 2.0, mats: { main: 'ceramic', accent: 'black' }, slots: { main: 'Поддон', accent: 'Профиль' },
@@ -358,6 +379,7 @@ export const CATALOG = {
       const g = new THREE.Group();
       box(g, mat('white'), p.w, p.h, 0.14, 0, 0, -p.d / 2 + 0.07); // инсталляция в габарите: коллайдер = w×d
       box(g, M('accent'), 0.2, 0.12, 0.01, 0, p.h - 0.25, -p.d / 2 + 0.145);
+      box(g, mat('marble'), p.w, 0.02, 0.16, 0, p.h, -p.d / 2 + 0.08); // полка на инсталляции (камень/ясень/травертин по стилю)
       box(g, M('main'), p.w - 0.02, 0.2, p.d - 0.16, 0, 0.22, 0.08, 0.09); // подвесная чаша: пол под ней свободен
       box(g, M('main'), p.w, 0.025, p.d - 0.12, 0, 0.42, 0.06, 0.012);
       return g;
@@ -380,9 +402,21 @@ export const CATALOG = {
       box(g, mat('marble'), p.w + 0.02, top, p.d + 0.02, 0, p.h - top, 0.01, 0.004); // столешница-камень со свесом над стиралкой
       box(g, M('main'), half - 0.02, p.h - top - 0.1, p.d - 0.04, half / 2 + 0.01, 0.1, 0.01, 0.01);
       box(g, M('main'), 0.02, p.h - top, p.d - 0.02, -half + 0.01, 0, 0);
-      box(g, M('accent'), Math.min(0.46, half - 0.12), 0.012, p.d - 0.2, half / 2, p.h - 0.002, 0.03, 0.02);
-      cyl(g, mat('black'), 0.012, 0.015, 0.18, half / 2, p.h, -p.d / 2 + 0.07, 10);
-      box(g, mat('black'), 0.018, 0.018, 0.12, half / 2, p.h + 0.16, -p.d / 2 + 0.12);
+      // Модерн/Хай-тек: встроенная прямоугольная раковина, высокий смеситель на столешнице
+      const m = variant(g, 'modern');
+      box(m, M('accent'), Math.min(0.46, half - 0.12), 0.012, p.d - 0.2, half / 2, p.h - 0.002, 0.03, 0.02);
+      cyl(m, mat('black'), 0.012, 0.015, 0.18, half / 2, p.h, -p.d / 2 + 0.07, 10);
+      box(m, mat('black'), 0.018, 0.018, 0.12, half / 2, p.h + 0.16, -p.d / 2 + 0.12);
+      // Джапанди: накладная круглая чаша из матовой керамики, настенный чёрный излив
+      const j = variant(g, 'japandi');
+      cyl(j, M('accent'), 0.2, 0.16, 0.13, half / 2, p.h, 0.04, 28);
+      cyl(j, smat('water'), 0.18, 0.18, 0.004, half / 2, p.h + 0.12, 0.04, 24);
+      box(j, mat('black'), 0.02, 0.02, 0.2, half / 2, p.h + 0.2, -p.d / 2 + 0.1);
+      // Органик: интегрированная овальная чаша в травертине, высокий смеситель из брашированной бронзы
+      const o = variant(g, 'organic');
+      const bowl = cyl(o, mat('travertine_dark'), 0.22, 0.22, 0.006, half / 2, p.h - 0.002, 0.04, 32); bowl.scale.z = 0.68;
+      cyl(o, mat('bronze'), 0.014, 0.017, 0.3, half / 2, p.h, -p.d / 2 + 0.07, 12);
+      const sp = cyl(o, mat('bronze'), 0.011, 0.011, 0.16, half / 2, 0, 0, 10); sp.rotation.x = Math.PI / 2; sp.position.set(half / 2, p.h + 0.29, -p.d / 2 + 0.14);
       return g;
     } },
   washer: { cat: 'bath', name: 'Стиральная машина', w: 0.6, d: 0.55, h: 0.85, mats: { main: 'white', accent: 'graphite' }, slots: { main: 'Корпус', accent: 'Люк' },

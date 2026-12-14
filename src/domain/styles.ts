@@ -1,4 +1,4 @@
-// Пресеты стилей «Модерн» и «Хай-тек»: отделка по ролям помещений, подмены материалов мебели, варианты моделей и цвет света.
+// Пресеты стилей «Модерн», «Хай-тек», «Джапанди» и «Органик»: отделка по ролям помещений, подмены материалов мебели, варианты моделей и цвет света.
 import type { StyleId } from './styleId'
 
 /** Роль помещения = id комнаты в данных A и B. */
@@ -22,6 +22,8 @@ export interface StylePreset {
   ceiling: { color: string }
   /** Цвет плинтуса, если стиль его меняет. */
   skirting?: string
+  /** Семейство моделей: какой вариант модели показывать, если у предмета нет варианта этого стиля (по умолчанию modern). */
+  family?: StyleId
   furniture: {
     /** Подмена материалов мебели: fm:исходный → fm:стиль. Применяется ко всем слотам всех предметов. */
     materials: Record<string, string>
@@ -53,7 +55,7 @@ export const STYLE_PRESETS: Record<StyleId, StylePreset> = {
       kitchen: { floor: { materialId: 'fl:tile_stone' }, walls: { materialId: 'wl:paint_warm' } },
       living: { floor: { materialId: 'fl:oak_light' }, walls: { materialId: 'wl:paint_warm' } },
       hall: { floor: { materialId: 'fl:tile_stone', tile: [0.6, 0.6] }, walls: { materialId: 'wl:paint_greige' } },
-      bath: { floor: { materialId: 'fl:tile_terrazzo' }, walls: { materialId: 'wl:tile_white', tile: [0.3, 0.6] } },
+      bath: { floor: { materialId: 'fl:tile_terrazzo' }, walls: { materialId: 'wl:tile_white', tile: [0.6, 1.2] } },
       storage: { floor: { materialId: 'fl:oak_light' }, walls: { materialId: 'wl:paint_white' } },
       loggia: { floor: { materialId: 'fl:tile_stone', tile: [0.6, 0.6] }, walls: { materialId: 'wl:paint_white' } },
     },
@@ -97,6 +99,80 @@ export const STYLE_PRESETS: Record<StyleId, StylePreset> = {
       variants: variants('hitech'),
     },
     light: { kelvin: 4000, ledKelvin: 4000, intensity: 1.1, sun: '#ffffff' },
+  },
+  // Джапанди: японский минимализм + скандинавский уют. Светлый ясень, рисовая бумага, грейж, шалфей, уголь;
+  // всё матовое (шероховатость 0.7–0.95), чёрные матовые смесители, низкая мебель, свет 2700 K.
+  japandi: {
+    id: 'japandi',
+    label: 'Джапанди',
+    description: 'Светлый ясень, рисовая бумага #f3eee6, грейж #b5a896, шалфей, уголь #34302c, матовая керамика, чёрный металл, свет 2700 K',
+    rooms: {
+      bedroom: { floor: { materialId: 'fl:ash_light' }, walls: { materialId: 'wl:paint_rice' } },
+      kitchen: { floor: { materialId: 'fl:ash_light' }, walls: { materialId: 'wl:paint_rice' } },
+      living: { floor: { materialId: 'fl:ash_light' }, walls: { materialId: 'wl:paint_rice' } },
+      hall: { floor: { materialId: 'fl:tile_slate', tile: [0.6, 0.6] }, walls: { materialId: 'wl:limewash_sage' } },
+      bath: { floor: { materialId: 'fl:tile_slate', tile: [0.6, 0.6] }, walls: { materialId: 'wl:tile_greige', tile: [0.6, 1.2] } },
+      storage: { floor: { materialId: 'fl:ash_light' }, walls: { materialId: 'wl:paint_rice' } },
+      loggia: { floor: { materialId: 'fl:ash_light' }, walls: { materialId: 'wl:paint_rice' } },
+    },
+    ceiling: { color: '#f6f3ee' },
+    skirting: '#d9c7a8',
+    family: 'modern',
+    furniture: {
+      materials: {
+        'fm:oak_light': 'fm:ash',
+        'fm:oak': 'fm:ash',
+        'fm:walnut': 'fm:charcoal',
+        'fm:graphite': 'fm:charcoal',
+        'fm:cashmere': 'fm:linen',
+        'fm:fabric_graphite': 'fm:fabric_sage',
+        'fm:terracotta': 'fm:charcoal',
+        'fm:cognac': 'fm:ash',
+        'fm:chrome': 'fm:black',
+        'fm:brass': 'fm:black',
+        'fm:marble': 'fm:ash',
+        'fm:concrete': 'fm:stone_grey',
+        'fm:ceramic': 'fm:ceramic_matte',
+      },
+      variants: variants('modern'),
+    },
+    light: { kelvin: 2700, ledKelvin: 2700, intensity: 0.95, sun: '#fff1df' },
+  },
+  // Органик (organic modern / тёплый минимализм): штукатурка и известь, травертин, тёплый дуб и орех, букле,
+  // глина, брашированная бронза, мягкие скруглённые формы, свет 2700–3000 K.
+  organic: {
+    id: 'organic',
+    label: 'Органик',
+    description: 'Тёплая штукатурка #ebe2d5, травертин #d8c6ae, дуб и орех, букле, глина #c49a7c, брашированная бронза, свет 2800 K',
+    rooms: {
+      bedroom: { floor: { materialId: 'fl:oak' }, walls: { materialId: 'wl:plaster_warm' } },
+      kitchen: { floor: { materialId: 'fl:travertine', tile: [0.6, 0.6] }, walls: { materialId: 'wl:plaster_warm' } },
+      living: { floor: { materialId: 'fl:oak' }, walls: { materialId: 'wl:plaster_warm' } },
+      hall: { floor: { materialId: 'fl:travertine', tile: [0.6, 0.6] }, walls: { materialId: 'wl:plaster_warm' } },
+      bath: { floor: { materialId: 'fl:travertine', tile: [0.6, 0.6] }, walls: { materialId: 'wl:plaster_warm', roughness: 0.6 } },
+      storage: { floor: { materialId: 'fl:oak' }, walls: { materialId: 'wl:paint_warm' } },
+      loggia: { floor: { materialId: 'fl:travertine', tile: [0.6, 0.6] }, walls: { materialId: 'wl:plaster_warm' } },
+    },
+    ceiling: { color: '#f3ede4' },
+    skirting: '#e3d8c8',
+    family: 'modern',
+    furniture: {
+      materials: {
+        'fm:oak_light': 'fm:oak',
+        'fm:oak': 'fm:walnut',
+        'fm:graphite': 'fm:travertine',
+        'fm:concrete': 'fm:travertine',
+        'fm:marble': 'fm:travertine',
+        'fm:chrome': 'fm:bronze',
+        'fm:brass': 'fm:bronze',
+        'fm:fabric_graphite': 'fm:fabric_beige',
+        'fm:fabric_grey': 'fm:fabric_beige',
+        'fm:fabric_sage': 'fm:fabric_clay',
+        'fm:cashmere': 'fm:linen',
+      },
+      variants: variants('modern'),
+    },
+    light: { kelvin: 2800, ledKelvin: 2700, intensity: 1, sun: '#ffeed8' },
   },
 }
 

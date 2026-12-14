@@ -344,5 +344,119 @@
   "color": "#c39a68",
   "color2": "#2e2823",
   "roughness": 0.6
+ },
+ "fm:ash": {
+  "kind": "procedural",
+  "color": "#dcc7a6",
+  "roughness": 0.7,
+  "pattern": "planks",
+  "color2": "#dcc7a6",
+  "id": "fm:ash",
+  "name": "Ясень светлый"
+ },
+ "fm:charcoal": {
+  "kind": "paint",
+  "color": "#34302c",
+  "roughness": 0.8,
+  "id": "fm:charcoal",
+  "name": "Уголь матовый"
+ },
+ "fm:stone_grey": {
+  "kind": "paint",
+  "color": "#bdb6ab",
+  "roughness": 0.6,
+  "id": "fm:stone_grey",
+  "name": "Камень серый матовый"
+ },
+ "fm:ceramic_matte": {
+  "kind": "paint",
+  "color": "#efebe4",
+  "roughness": 0.5,
+  "id": "fm:ceramic_matte",
+  "name": "Керамика матовая"
+ },
+ "fm:travertine": {
+  "kind": "procedural",
+  "color": "#d8c6ae",
+  "roughness": 0.55,
+  "pattern": "microcement",
+  "color2": "#c4ae92",
+  "id": "fm:travertine",
+  "name": "Травертин"
+ },
+ "fm:bronze": {
+  "kind": "paint",
+  "color": "#8f7350",
+  "roughness": 0.45,
+  "id": "fm:bronze",
+  "name": "Бронза брашированная"
+ },
+ "fm:fabric_clay": {
+  "kind": "paint",
+  "color": "#c49a7c",
+  "roughness": 0.95,
+  "id": "fm:fabric_clay",
+  "name": "Ткань глина"
+ },
+ "fl:ash_light": {
+  "kind": "procedural",
+  "color": "#dcc6a3",
+  "roughness": 0.7,
+  "pattern": "planks",
+  "color2": "#dcc6a3",
+  "id": "fl:ash_light",
+  "name": "Ясень светлый"
+ },
+ "fl:tile_slate": {
+  "kind": "procedural",
+  "color": "#7b756d",
+  "roughness": 0.6,
+  "pattern": "tile",
+  "color2": "#5c5751",
+  "id": "fl:tile_slate",
+  "name": "Керамогранит графитовый 60×60"
+ },
+ "fl:travertine": {
+  "kind": "procedural",
+  "color": "#d7c4a9",
+  "roughness": 0.5,
+  "pattern": "tile",
+  "color2": "#b9a385",
+  "id": "fl:travertine",
+  "name": "Травертин 60×60"
+ },
+ "wl:paint_rice": {
+  "kind": "paint",
+  "color": "#f3eee6",
+  "roughness": 0.93,
+  "id": "wl:paint_rice",
+  "name": "Рисовая бумага"
+ },
+ "wl:tile_greige": {
+  "kind": "procedural",
+  "color": "#d9d2c6",
+  "roughness": 0.7,
+  "pattern": "tile",
+  "color2": "#b5a896",
+  "id": "wl:tile_greige",
+  "name": "Плитка грейж 60×120"
+ },
+ "wl:plaster_warm": {
+  "kind": "procedural",
+  "color": "#ebe2d5",
+  "roughness": 0.85,
+  "pattern": "plaster",
+  "color2": "#ddd1c0",
+  "id": "wl:plaster_warm",
+  "name": "Штукатурка тёплая"
+ },
+ "wl:limewash_sage": {
+  "kind": "procedural",
+  "color": "#c9cbbb",
+  "roughness": 0.9,
+  "pattern": "plaster",
+  "color2": "#b9bca9",
+  "id": "wl:limewash_sage",
+  "name": "Известковая краска шалфей"
  }
 }

@@ -109,7 +109,11 @@ registerEnforcer('style', (scene) => {
   styleKey = key
   scene.traverse((o) => {
     const v = o.userData.styleVariant
-    if (v) o.visible = v === st
+    if (v) {
+      // своя модель стиля, если у предмета она есть; иначе — модель семейства (Джапанди/Органик → Модерн)
+      const own = o.parent?.children.some((c) => c.userData.styleVariant === st)
+      o.visible = v === (own ? st : (STYLE_PRESETS[st]?.family ?? 'modern'))
+    }
     if ((o as THREE.Mesh).isMesh && o.name !== 'sel') styleMesh(o as THREE.Mesh)
   })
 })
